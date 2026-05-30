@@ -9,13 +9,13 @@
  * Domain Path: /languages
  * License: GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
- * Version: 1.0.0
+ * Version: 1.0.1
  * 
  *
  * @package wpsyncsheets-import-export-posts-and-pages
  * @author      Creative Werk Designs
  * @category    Plugin
- * @copyright   Copyright (c) 2021 Creative Werk Designs
+ * @copyright   Copyright (c) 2026 Creative Werk Designs
  */
 
 if (!defined('ABSPATH')) {
@@ -29,7 +29,7 @@ if ( null === $iepap_core_is_active ) {
 }
 
 if ( ! $iepap_core_is_active && ! IEPAP_CORE_Dependencies::iepap_core_is_plugin_active( 'wpsyncsheets-for-core/wpsyncsheets-for-core.php' ) ) {
-	define('IEPAP_CORE_VERSION', '1.0.0');
+	define('IEPAP_CORE_VERSION', '1.0.1');
 	define('IEPAP_CORE_URL', plugin_dir_url(__FILE__));
 	define('IEPAP_CORE_DIR', plugin_dir_path(__FILE__));
 	define('IEPAP_CORE_PLUGIN_SECURITY', 1);
