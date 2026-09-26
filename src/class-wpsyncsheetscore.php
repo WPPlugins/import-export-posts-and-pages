@@ -80,6 +80,7 @@ final class WPSyncSheetsCore
 		require_once IEPAP_CORE_PLUGIN_PATH . '/includes/class-iepap-core-plugin-settings.php';
 		require_once IEPAP_CORE_PLUGIN_PATH . '/includes/class-iepap-core-notification.php';
 		require_once IEPAP_CORE_PLUGIN_PATH . '/feedback/class-iepap-core-usersfeedback.php';
+		require_once IEPAP_CORE_PLUGIN_PATH . '/setup-wizard/class-iepap-core-setup-wizard.php';
 		$this->iepap_include_module_files();
 		$this->iepap_core_include_import_files();
 	}

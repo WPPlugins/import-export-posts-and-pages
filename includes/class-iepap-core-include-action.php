@@ -16,18 +16,30 @@ class IEPAP_CORE_Include_Action {
 	 * Include compatibility files.
 	 */
 	public function iepap_core_include_compatibility_files() {
+		// The compatibility files only need to be loaded once per request.
+		static $iepap_core_included = false;
+		if ( $iepap_core_included ) {
+			return;
+		}
+		$iepap_core_included = true;
 		require_once IEPAP_CORE_PLUGIN_PATH . '/includes/posts/class-iepap-core-utils.php';
-		foreach ( glob( IEPAP_CORE_PLUGIN_PATH . '/includes/posts/compatibility/*.php' ) as $filename ) {
-			include $filename;
+		foreach ( (array) glob( IEPAP_CORE_PLUGIN_PATH . '/includes/posts/compatibility/*.php' ) as $filename ) {
+			include_once $filename;
 		}
 	}
 	/**
 	 * Include User compatibility files.
 	 */
 	public function iepap_include_user_compatibility_files() {
+		// The compatibility files only need to be loaded once per request.
+		static $iepap_user_included = false;
+		if ( $iepap_user_included ) {
+			return;
+		}
+		$iepap_user_included = true;
 		require_once IEPAP_CORE_PLUGIN_PATH . '/includes/user/class-iepap-user-utils.php';
-		foreach ( glob( IEPAP_CORE_PLUGIN_PATH . '/includes/user/compatibility/*.php' ) as $filename ) {
-			include $filename;
+		foreach ( (array) glob( IEPAP_CORE_PLUGIN_PATH . '/includes/user/compatibility/*.php' ) as $filename ) {
+			include_once $filename;
 		}
 	}
 	/**
@@ -36,6 +48,7 @@ class IEPAP_CORE_Include_Action {
 	public function iepap_core_include_post_hook() {
 		add_action( 'save_post', 'IEPAP_CORE_Setting::iepap_core_save_edit_post', 9999, 3 );
 		add_action( 'wp_trash_post', 'IEPAP_CORE_Setting::iepap_core_wcgs_trash', 10 );
+		add_action( 'before_delete_post', 'IEPAP_CORE_Setting::iepap_core_delete_post', 10, 1 );
 	}
 
 

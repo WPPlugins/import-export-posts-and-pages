@@ -51,6 +51,7 @@ abstract class IEPAP_CORE_Google_API {
 	 */
 	public static function iepap_core_option( $key = '', $type = '' ) {
 		$value = get_option( $key, null );
+		// An existing option always wins, even when it is intentionally empty.
 		if ( null !== $value ) {
 			return $value;
 		}
@@ -59,6 +60,12 @@ abstract class IEPAP_CORE_Google_API {
 		if ( ! empty( $legacy_key ) ) {
 			$legacy_value = get_option( $legacy_key, null );
 			if ( null !== $legacy_value ) {
+				// One-time migration of the legacy value to the new key.
+				update_option( $key, $legacy_value );
+				// Keep "active_*" flags, they may belong to another WPSyncSheets plugin.
+				if ( 0 !== strpos( $legacy_key, 'active_' ) ) {
+					delete_option( $legacy_key );
+				}
 				return $legacy_value;
 			}
 		}

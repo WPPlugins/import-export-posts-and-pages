@@ -117,8 +117,8 @@ class IEPAP_Core_Plugin_Settings
 		global $admin_page_hooks, $_parent_pages;
 		if (!isset($admin_page_hooks['wpsyncsheets_lite'])) {
 			$wpsscore_page = add_menu_page(
-				esc_attr__('WPSyncSheets Lite', 'import-export-posts-and-pages'),
-				'WPSyncSheets Lite',
+				__('WPSyncSheets Lite', 'import-export-posts-and-pages'),
+				__('WPSyncSheets Lite', 'import-export-posts-and-pages'),
 				'manage_options',
 				'wpsyncsheets_lite',
 				'',
@@ -126,7 +126,7 @@ class IEPAP_Core_Plugin_Settings
 				90
 			);
 		}
-		add_submenu_page('wpsyncsheets_lite', 'WPSyncSheets Lite For Core', 'For Core', 'manage_options', 'wpsyncsheets-for-core', __CLASS__ . '::iepap_core_plugin_page', 1);
+		add_submenu_page('wpsyncsheets_lite', __('WPSyncSheets Lite For Core', 'import-export-posts-and-pages'), __('For Core', 'import-export-posts-and-pages'), 'manage_options', 'wpsyncsheets-for-core', __CLASS__ . '::iepap_core_plugin_page', 1);
 		self::remove_duplicate_submenu_page();
 	}
 	/**
@@ -145,22 +145,106 @@ class IEPAP_Core_Plugin_Settings
 		$page = isset($_GET['page']) ? sanitize_text_field(wp_unslash($_GET['page'])) : '';// phpcs:ignore
 		// @codingStandardsIgnoreStart.
 		if ($page && $page === "wpsyncsheets-for-core") {
+			// Setup Wizard assets are enqueued by IEPAP_CORE_Setup_Wizard::enqueue_assets() in wizard mode only.
+			// Loading them on the settings page leaks wizard styles and binds duplicate API handlers.
+			if ( class_exists( 'IEPAP_CORE_Setup_Wizard_State' ) && ( ! IEPAP_CORE_Setup_Wizard_State::is_completed() || isset( $_GET['wizard'] ) ) ) {
+				return;
+			}
+			wp_enqueue_script( 'jquery' );
 			// @codingStandardsIgnoreEnd.
-			wp_register_script('iepap-core-wp-adminui-script', IEPAP_CORE_URL . 'assets/js/iepap-core-ui.js', array(), IEPAP_CORE_VERSION, true);
+			wp_register_script('iepap-core-wp-adminui-script', IEPAP_CORE_URL . 'assets/js/iepap-core-ui.js', array('jquery'),IEPAP_CORE_VERSION, true);
 			wp_enqueue_script('iepap-core-wp-adminui-script');
 			wp_register_style('iepap-core-wp-adminui-style', IEPAP_CORE_URL . 'assets/css/iepap-core-ui.css', false, IEPAP_CORE_VERSION);
 			wp_enqueue_style('iepap-core-wp-adminui-style');
-			wp_register_style('iepap-core-wp-admin-style', IEPAP_CORE_URL . 'assets/css/iepap-core-admin-style.css', false, IEPAP_CORE_VERSION);
+			wp_register_style('iepap-core-wp-admin-style', IEPAP_CORE_URL . 'assets/css/iepap-core-admin-style.css', false, IEPAP_CORE_VERSION . '-' . filemtime( IEPAP_CORE_PLUGIN_PATH . '/assets/css/iepap-core-admin-style.css' ));
 			wp_enqueue_style('iepap-core-wp-admin-style');
-			wp_register_script('iepap-core-wp-admin-script', IEPAP_CORE_URL . 'assets/js/iepap-core-admin-script.js', array(), IEPAP_CORE_VERSION, true);
+			wp_register_script('iepap-core-wp-admin-script', IEPAP_CORE_URL . 'assets/js/iepap-core-admin-script.js', array('jquery'),IEPAP_CORE_VERSION . '-' . filemtime( IEPAP_CORE_PLUGIN_PATH . '/assets/js/iepap-core-admin-script.js' ), true);
 			wp_localize_script(
 				'iepap-core-wp-admin-script',
 				'iepap_core_ajax_object',
 				array(
 					'ajaxurl' => admin_url('admin-ajax.php'),
 					'iepap_core_nonce_token' => wp_create_nonce('iepap_core_nonce'),
+					'setupWizardNonce' => wp_create_nonce('iepap_core_setup_wizard_nonce'),
 					'adminSettingsPageUrl' => admin_url('admin.php?page=wpsyncsheets-for-core'),
 					'adminSpinnerUrl' => admin_url('images/spinner.gif'),
+					// API Integration tab messages (used in alert(), confirm() and .text(), so not HTML-escaped).
+					'apiI18n' => array(
+						'tokenMissing'          => __('Connection security token is missing. Please reload the page and try again.', 'import-export-posts-and-pages'),
+						'connecting'            => __('Connecting...', 'import-export-posts-and-pages'),
+						'connectFailed'         => __('Failed to connect with Google.', 'import-export-posts-and-pages'),
+						'connectInitFailed'     => __('Failed to initialize Google connection. Please try again.', 'import-export-posts-and-pages'),
+						'connectWithGoogle'     => __('Connect with Google', 'import-export-posts-and-pages'),
+						'savingCredentials'     => __('Saving credentials...', 'import-export-posts-and-pages'),
+						'saveCredentialsFailed' => __('Failed to save credentials.', 'import-export-posts-and-pages'),
+						'saveCredentialsRetry'  => __('Failed to save credentials. Please try again.', 'import-export-posts-and-pages'),
+						'authorizeConnect'      => __('Authorize & Connect', 'import-export-posts-and-pages'),
+						'disconnectConfirm'     => __('Are you sure you want to disconnect Google Sheets? This will remove the saved credentials and authentication tokens.', 'import-export-posts-and-pages'),
+						'disconnecting'         => __('Disconnecting...', 'import-export-posts-and-pages'),
+						'disconnectFailed'      => __('Failed to disconnect.', 'import-export-posts-and-pages'),
+						'disconnectRetry'       => __('Failed to disconnect. Please try again.', 'import-export-posts-and-pages'),
+						'disconnect'            => __('Disconnect', 'import-export-posts-and-pages'),
+					),
+					// Settings, sync and import messages. alert()/confirm() strings are not HTML-escaped; strings inserted into markup are.
+					'i18n' => array(
+						// Settings validation.
+						'enterSpreadsheetName'      => __('Please enter a spreadsheet name.', 'import-export-posts-and-pages'),
+						'selectSpreadsheet'         => __('Please select a spreadsheet.', 'import-export-posts-and-pages'),
+						'selectSheet'               => __('Please select at least one sheet.', 'import-export-posts-and-pages'),
+						'selectSheetHeaders'        => __('Please select at least one sheet header.', 'import-export-posts-and-pages'),
+						'enableCrudOption'          => __('Please enable at least one of these options: Insert, Update, or Delete.', 'import-export-posts-and-pages'),
+						'resetConfirm'              => __('Are you sure you want to reset settings?', 'import-export-posts-and-pages'),
+						'error'                     => __('Error', 'import-export-posts-and-pages'),
+						'close'                     => __('Close', 'import-export-posts-and-pages'),
+						'nonceError'                => __('Security check failed. Please reload the page and try again.', 'import-export-posts-and-pages'),
+						'permissionError'           => __('You do not have permission to perform this action.', 'import-export-posts-and-pages'),
+						'saveSettingsFirst'         => __('Please save your settings first and try again.', 'import-export-posts-and-pages'),
+						'apiLimit'                  => __('Your Google Sheets API limit has been reached. Please take a look at our FAQ.', 'import-export-posts-and-pages'),
+						'syncFailed'                => __('Synchronization failed. Please try again.', 'import-export-posts-and-pages'),
+						// Sync.
+						'dateBlank'                 => __('From date and To date cannot be blank.', 'import-export-posts-and-pages'),
+						'dateOrder'                 => __('From date cannot be later than To date.', 'import-export-posts-and-pages'),
+						'noPostsFound'              => __('No posts found for synchronization.', 'import-export-posts-and-pages'),
+						'sheetNotExistSync'         => __('The sheet does not exist in your spreadsheet. To sync posts, save your settings first and try again.', 'import-export-posts-and-pages'),
+						'syncSuccess'               => __('All posts were synchronized successfully.', 'import-export-posts-and-pages'),
+						/* translators: 1: Number of posts synchronized so far, 2: Total number of posts, 3: Sheet name */
+						'synchronizingProgress'     => esc_html__('Synchronizing %3$s: %1$s / %2$s', 'import-export-posts-and-pages'),
+						'synchronizing'             => esc_html__('Synchronizing...', 'import-export-posts-and-pages'),
+						// Clear spreadsheet.
+						'clearConfirm'              => __('Are you sure you want to clear the spreadsheet? This will remove all your post data from the spreadsheet, and only the sheet headers will remain.', 'import-export-posts-and-pages'),
+						'clearSuccess'              => __('Spreadsheet cleared successfully.', 'import-export-posts-and-pages'),
+						'sheetNotExistClear'        => __('The sheet does not exist in your spreadsheet. To clear the spreadsheet, save your settings first and try again.', 'import-export-posts-and-pages'),
+						'spreadsheetMismatch'       => __('The selected spreadsheet does not match your post data and sheet headers. Please create a new spreadsheet or select a different one.', 'import-export-posts-and-pages'),
+						// Import.
+						'importConfirm'             => __('Are you sure?', 'import-export-posts-and-pages'),
+						'checking'                  => esc_html__('Checking...', 'import-export-posts-and-pages'),
+						'importing'                 => esc_html__('Importing...', 'import-export-posts-and-pages'),
+						'checkApiSettings'          => __('Please check your Google API settings.', 'import-export-posts-and-pages'),
+						'spreadsheetNotExistImport' => __('The selected spreadsheet does not exist. Please save your settings first and try again.', 'import-export-posts-and-pages'),
+						/* translators: %s: Number of posts */
+						'insertDocuments'           => esc_html__('Posts to insert: %s', 'import-export-posts-and-pages'),
+						/* translators: %s: Number of posts */
+						'updateDocuments'           => esc_html__('Posts to update: %s', 'import-export-posts-and-pages'),
+						/* translators: %s: Number of posts */
+						'deleteDocuments'           => esc_html__('Posts to delete: %s', 'import-export-posts-and-pages'),
+						'importColumnsHint'         => __('To perform the import function, make sure you have added 1 to the respective columns of the spreadsheet.', 'import-export-posts-and-pages'),
+						'importSuccess'             => __('All posts were imported successfully.', 'import-export-posts-and-pages'),
+						'saveSettingsRetry'         => __('Please save your settings and try again later.', 'import-export-posts-and-pages'),
+						/* translators: %s: Post title header name */
+						'addPostName'               => __('Please add a %s to insert a post.', 'import-export-posts-and-pages'),
+						/* translators: 1: Post title header name, 2: Post title header name in lowercase */
+						'enableTitleHeader'         => __('Please enable the %1$s header and add a %2$s to insert a post.', 'import-export-posts-and-pages'),
+						'postTitleLower'            => __('post title', 'import-export-posts-and-pages'),
+						'documentTitle'             => __('Post Title', 'import-export-posts-and-pages'),
+						'removePostId'              => __('Please make sure you have removed the Post ID from the first column of the spreadsheet.', 'import-export-posts-and-pages'),
+						'addPostId'                 => __('Please make sure you have added the Post ID to the first column of the spreadsheet.', 'import-export-posts-and-pages'),
+						'postNotExists'             => __('Post does not exist.', 'import-export-posts-and-pages'),
+						// Tooltips.
+						'viewSpreadsheet'           => esc_html__('View Spreadsheet', 'import-export-posts-and-pages'),
+						'clearSpreadsheet'          => esc_html__('Clear Spreadsheet', 'import-export-posts-and-pages'),
+						'downloadSpreadsheet'       => esc_html__('Download Spreadsheet', 'import-export-posts-and-pages'),
+						'dragDrop'                  => esc_html__('Drag & Drop', 'import-export-posts-and-pages'),
+					),
 				)
 			);
 			wp_enqueue_script('iepap-core-wp-admin-script');
@@ -170,15 +254,15 @@ class IEPAP_Core_Plugin_Settings
 
 		wp_add_inline_style(
 			'wp-admin',
-			'#toplevel_page_wpsyncsheets .wp-menu-image img {
+			'#toplevel_page_wpsyncsheets_lite .wp-menu-image img {
 	            width: 20px;
 	            height: auto;
 	            filter: brightness(100);
 	        }
-	        #toplevel_page_wpsyncsheets:hover .wp-menu-image img {
+	        #toplevel_page_wpsyncsheets_lite:hover .wp-menu-image img {
 	            filter: unset;
 	        }
-	        #toplevel_page_wpsyncsheets.wp-has-current-submenu .wp-menu-image img {
+	        #toplevel_page_wpsyncsheets_lite.wp-has-current-submenu .wp-menu-image img {
 	            filter: brightness(100) !important;
 	        }'
 		);
@@ -207,6 +291,24 @@ class IEPAP_Core_Plugin_Settings
 	public static function iepap_core_plugin_page()
 	{
 
+		if ( class_exists( 'IEPAP_CORE_Setup_Wizard_State' ) && ( ! IEPAP_CORE_Setup_Wizard_State::is_completed() || isset( $_GET['wizard'] ) ) ) {
+			IEPAP_CORE_Setup_Wizard_State::initialize();
+			// Sync step from query parameter if present
+			if ( isset( $_GET['step'] ) ) {
+				$step = sanitize_key( $_GET['step'] );
+				$step = method_exists( 'IEPAP_CORE_Setup_Wizard', 'get_allowed_step' ) ? IEPAP_CORE_Setup_Wizard::get_allowed_step( $step ) : $step;
+				$allowed_steps = array( 'api', 'database', 'post-type', 'mapping', 'settings', 'testing', 'complete' );
+				if ( in_array( $step, $allowed_steps, true ) ) {
+					IEPAP_CORE_Setup_Wizard_State::update_state( array(
+						'current_step' => $step,
+					) );
+				}
+			}
+			$state = IEPAP_CORE_Setup_Wizard_State::get_state();
+			include IEPAP_CORE_PLUGIN_PATH . '/setup-wizard/views/wizard.php';
+			return;
+		}
+
 		$iepap_core_error = '';
 		$iepap_core_token_error = false;
 		$iepap_core_error_general = '';
@@ -214,7 +316,7 @@ class IEPAP_Core_Plugin_Settings
 			// Google API Settings Tab.
 			if (isset($_POST['submit']) || isset($_POST['revoke'])) {
 				if (!isset($_POST['iepap_core_api_settings']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['iepap_core_api_settings'])), 'save_api_settings')) {
-					$iepap_core_error = '<div class="error token_error"><p><strong class="err-msg">' . esc_html__('Error: Sorry, your nonce did not verify.', 'import-export-posts-and-pages') . '</strong></p></div>';
+					$iepap_core_error = '<div class=""><strong class="err-msg">' . esc_html__('Error: Security check failed. Please reload the page and try again.', 'import-export-posts-and-pages') . '</strong></div>';
 				} else {
 					if (isset($_POST['client_token'])) {
 						$iepap_core_clienttoken = sanitize_text_field(wp_unslash($_POST['client_token']));
@@ -256,7 +358,7 @@ class IEPAP_Core_Plugin_Settings
 				!hash_equals($iepap_core_saved_state, $iepap_core_state_data['token']) ||
 				!wp_verify_nonce($iepap_core_state_data['nonce'], 'iepap_core_google_auth')
 			) {
-				$iepap_core_error = '<div class="error token_error"><p><strong class="err-msg">' . esc_html__('Error: The authorization request could not be validated.', 'import-export-posts-and-pages') . '</strong></p></div>';
+				$iepap_core_error = '<div class=""><strong class="err-msg">' . esc_html__('Error: The authorization request could not be validated.', 'import-export-posts-and-pages') . '</strong></div>';
 			} else {
 				$iepap_core_token_value = $iepap_core_code;
 				$iepap_core_google_settings = IEPAP_CORE_Setting::iepap_core_option('iepap_core_google_settings');
@@ -274,15 +376,19 @@ class IEPAP_Core_Plugin_Settings
 		if (isset($_GET['tab']) && 'post-settings' === (string) sanitize_text_field(wp_unslash($_GET['tab']))) {
 			if (isset($_POST['submit'])) {
 				if (!isset($_POST['iepap_core_general_settings']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['iepap_core_general_settings'])), 'save_general_settings')) {
-					$iepap_core_error_general = '<strong class="err-msg">' . esc_html__('Error: Sorry, your nonce did not verify.', 'import-export-posts-and-pages') . '</strong>';
+					$iepap_core_error_general = '<strong class="err-msg">' . esc_html__('Error: Security check failed. Please reload the page and try again.', 'import-export-posts-and-pages') . '</strong>';
 				} else {
 					IEPAP_CORE_Setting::iepap_core_update_settings();
+					// Show sheet creation/update failures in the standard alert instead of the success message.
+					if (property_exists('IEPAP_CORE_Setting', 'iepap_core_settings_error') && '' !== (string) IEPAP_CORE_Setting::$iepap_core_settings_error) {
+						$iepap_core_error_general = '<strong class="err-msg">' . esc_html(IEPAP_CORE_Setting::$iepap_core_settings_error) . '</strong>';
+					}
 				}
 			}
 		} elseif (isset($_GET['tab']) && 'general-settings' === (string) sanitize_text_field(wp_unslash($_GET['tab']))) {
 			if (isset($_POST['submit'])) {
 				if (!isset($_POST['iepap_core_general_settings']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['iepap_core_general_settings'])), 'save_general_settings')) {
-					$iepap_core_error_general = '<div class="error token_error"><p><strong class="err-msg">' . esc_html__('Error: Sorry, your nonce did not verify.', 'import-export-posts-and-pages') . '</strong>';
+					$iepap_core_error_general = '<div class=""><strong class="err-msg">' . esc_html__('Error: Security check failed. Please reload the page and try again.', 'import-export-posts-and-pages') . '</strong>';
 				} else {
 					IEPAP_CORE_General::iepap_core_update_general_settings();
 				}
@@ -291,64 +397,98 @@ class IEPAP_Core_Plugin_Settings
 
 		$iepap_core_google_settings_value = IEPAP_CORE_Setting::iepap_core_option('iepap_core_google_settings');
 
-		if (!empty($iepap_core_google_settings_value[2])) {
+		$oauth_mode = IEPAP_CORE_Google_API_Functions::iepap_core_get_oauth_mode();
+		if ( 'direct' === $oauth_mode ) {
+			$has_token = ! empty( self::$instance_api->iepap_core_option( 'iepap_core_google_accessToken' ) );
+		} else {
+			$has_token = ! empty( $iepap_core_google_settings_value[2] );
+		}
+
+		if ($has_token) {
 			if (!self::$instance_api->checkcredenatials()) {
 				$iepap_core_error = self::$instance_api->getClient(1);
 				if ('Invalid token format' === (string) $iepap_core_error) {
-					$iepap_core_error = '<div class="error token_error"><p><strong class="err-msg">' . esc_html__('Error: Invalid Token - Revoke Token with below settings and try again.', 'import-export-posts-and-pages') . '</strong></p></div>';
+					$iepap_core_error = '<div class=""><strong class="err-msg">' . esc_html__('Error: Invalid token. Disconnect and connect your Google account again.', 'import-export-posts-and-pages') . '</strong></div>';
+				} elseif (!is_string($iepap_core_error) || '' === trim($iepap_core_error)) {
+					$iepap_core_error = '<div class=""><strong class="err-msg">' . esc_html__('Error: Could not connect to Google Sheets. Please disconnect and connect again.', 'import-export-posts-and-pages') . '</strong></div>';
 				} else {
 					/* translators: %s: Error message */
-					$iepap_core_error = '<div class="error token_error"><p><strong class="err-msg">' . sprintf(esc_html__('Error: %s', 'import-export-posts-and-pages'), esc_html($iepap_core_error)) . '</strong></p></div>';
+					$iepap_core_error = '<div class=""><strong class="err-msg">' . sprintf(esc_html__('Error: %s', 'import-export-posts-and-pages'), esc_html($iepap_core_error)) . '</strong></div>';
 				}
 				$iepap_core_token_error = true;
 			}
 		}
 
 
-		if (empty($iepap_core_error) && $enable && isset($iepap_core_google_settings_value[2]) && !empty($iepap_core_google_settings_value[2])) {
+		if (empty($iepap_core_error) && $enable && $has_token) {
 			try {
+				// Fetched once per request and reused by the settings views below.
 				$spreadsheets_list = self::$instance_api->get_spreadsheet_listing();
-
-				$spreadsheetid = IEPAP_CORE_Setting::iepap_core_option('iepap_core_spreadsheet');
-				if (!empty($spreadsheetid)) {
-					$iepap_core_response = self::$instance_api->get_sheet_listing($spreadsheetid);
-					$iepap_core_existingsheetsnames = self::$instance_api->get_sheet_list($iepap_core_response);
+				if ( false === $spreadsheets_list ) {
+					throw new \Exception( (string) self::$instance_api::$last_error );
 				}
-			} catch (Exception $e) {
 
-				$error = json_decode($e->getMessage(), true);
+				// Verify the Sheets API is enabled with a lightweight probe. A successful probe is cached for
+				// 10 minutes per connection so each settings page load does not repeat the extra Google request.
+				$iepap_core_probe_key = 'iepap_core_sheets_api_probe_' . md5( wp_json_encode( array( $oauth_mode, $iepap_core_google_settings_value ) ) );
+				if ( 'ok' !== get_transient( $iepap_core_probe_key ) ) {
+					$test_sheet = self::$instance_api->get_sheet_listing( 'wpss-core-sheets-api-connection-test' );
+					$error_msg  = ( false === $test_sheet ) ? (string) self::$instance_api::$last_error : '';
+					$error      = ( '' !== $error_msg ) ? json_decode( $error_msg, true ) : null;
+					$reason     = '';
+					if ( is_array( $error ) && isset( $error['error'] ) && is_array( $error['error'] ) ) {
+						$errors = ( isset( $error['error']['errors'] ) && is_array( $error['error']['errors'] ) ) ? $error['error']['errors'] : array();
+						foreach ( $errors as $err ) {
+							$reason = ( is_array( $err ) && isset( $err['reason'] ) ) ? (string) $err['reason'] : '';
+						}
+					} elseif ( is_array( $error ) && isset( $error['error'] ) && is_scalar( $error['error'] ) ) {
+						$reason = (string) $error['error'];
+					}
+
+					// Ignore 400/404 sheet-specific validation errors; only capture 403 API-disabled errors
+					if ( 'accessNotConfigured' === (string) $reason || 'SERVICE_DISABLED' === (string) $reason || strpos( $error_msg, 'SERVICE_DISABLED' ) !== false || strpos( $error_msg, 'disabled' ) !== false || strpos( $error_msg, 'accessNotConfigured' ) !== false ) {
+						throw new \Exception( $error_msg );
+					}
+					set_transient( $iepap_core_probe_key, 'ok', 10 * MINUTE_IN_SECONDS );
+				}
+			} catch (\Exception $e) {
+
+				$error_msg = (string) $e->getMessage();
+				$error = ( '' !== $error_msg ) ? json_decode($error_msg, true) : null;
 				$reason = '';
 
-				if (is_array($error['error'])) {
-					$errors = isset($error['error']['errors']) ? $error['error']['errors'] : array();
-					foreach ($errors as $err) {
-						$reason = isset($err['reason']) ? $err['reason'] : '';
+				if (is_array($error) && isset($error['error']) && is_array($error['error'])) {
+					$errors = (isset($error['error']['errors']) && is_array($error['error']['errors'])) ? $error['error']['errors'] : array();
+					foreach ( $errors as $err ) {
+						$reason = ( is_array( $err ) && isset( $err['reason'] ) ) ? (string) $err['reason'] : '';
 					}
-				} else {
-					$reason = $error['error'];
+				} elseif (is_array($error) && isset($error['error']) && is_scalar($error['error'])) {
+					$reason = (string) $error['error'];
 				}
 				if ('insufficientPermissions' === (string) $reason) {
-					$iepap_core_error = '<div class="error token_error"><p><strong class="err-msg">' . esc_html__('Error: Insufficient Permissions - Revoke Token with below settings and when generating access token select all the permissions.', 'import-export-posts-and-pages') . '</strong></p></div>';
+					$iepap_core_error = '<div class=""><strong class="err-msg">' . esc_html__('Error: Insufficient permissions. Disconnect, then connect again and allow all requested permissions.', 'import-export-posts-and-pages') . '</strong></div>';
 				}
-				if ('accessNotConfigured' === (string) $reason) {
-					$iepap_core_error = sprintf(
-						'<div class="error token_error"><p><strong class="err-msg">%1$s <a target="_blank" href="%2$s" style="color:#000;" rel="noopener noreferrer">%3$s</a> %4$s</strong></p></div>',
-						esc_html__('Error: Access not Configured - Please enable Google Sheets API and Google Drive API. Follow the', 'import-export-posts-and-pages'),
-						esc_url(self::$doc_sheet_setting),
-						esc_html__('Google Sheets API Settings documentation', 'import-export-posts-and-pages'),
-						esc_html__('to enable APIs.', 'import-export-posts-and-pages')
-					);
+				if ('accessNotConfigured' === (string) $reason || 'SERVICE_DISABLED' === (string) $reason || strpos( $error_msg, 'SERVICE_DISABLED' ) !== false || strpos( $error_msg, 'disabled' ) !== false || strpos( $error_msg, 'accessNotConfigured' ) !== false) {
+					$iepap_core_error = '<div class=""><strong class="err-msg">' . sprintf(
+						/* translators: %s: Link to the Google Sheets API Settings documentation */
+						esc_html__('Error: Access not configured. Please enable the Google Sheets API and Google Drive API. Follow the %s to enable the APIs.', 'import-export-posts-and-pages'),
+						'<a target="_blank" href="' . esc_url(self::$doc_sheet_setting) . '" style="color:#000;" rel="noopener noreferrer">' . esc_html__('Google Sheets API Settings documentation', 'import-export-posts-and-pages') . '</a>'
+					) . '</strong></div>';
 				}
 				if ('forbidden' === (string) $reason) {
-					$iepap_core_error = '<div class="error token_error"><p><strong class="err-msg">' . esc_html__('The connected Google account does not have access to the saved spreadsheet. Please use a different spreadsheet.', 'import-export-posts-and-pages') . '</strong></p></div>';
+					$iepap_core_error = '<div class=""><strong class="err-msg">' . esc_html__('The connected Google account does not have access to the saved spreadsheet. Please use a different spreadsheet.', 'import-export-posts-and-pages') . '</strong></div>';
 				}
 				if (empty($iepap_core_error) && '' !== (string) $reason) {
-					$iepap_core_error = '<div class="error token_error"><p><strong class="err-msg">' . esc_html__('Error: Invalid Credentials - Reset settings and try again.', 'import-export-posts-and-pages') . '</strong></p></div>';
+					$iepap_core_error = '<div class=""><strong class="err-msg">' . esc_html__('Error: Invalid credentials. Disconnect and connect again.', 'import-export-posts-and-pages') . '</strong></div>';
 				}
+				if (empty($iepap_core_error)) {
+					$iepap_core_error = '<div class=""><strong class="err-msg">' . esc_html__('Error: Could not connect to Google Sheets. Please disconnect and connect again.', 'import-export-posts-and-pages') . '</strong></div>';
+				}
+				$iepap_core_token_error = true;
 			}
 		}
 		$show_settings = false;
-		if (false === (bool) $iepap_core_token_error && $enable && !empty($iepap_core_google_settings_value[2])) {
+		if (false === (bool) $iepap_core_token_error && $enable && $has_token) {
 			$show_settings = true;
 		}
 
@@ -357,16 +497,29 @@ class IEPAP_Core_Plugin_Settings
 			$disbledbtn = 'disabled';
 		}
 
-		$show_tab = 'dashboard';
-		$get_tab = isset($_GET['navtab']) ? sanitize_text_field(wp_unslash($_GET['navtab'])) : '';
-
-		if (true === $show_settings || 'iepap-core-nav-settings' === $get_tab) {
-			$show_tab = 'settings';
+		$get_tab = '';
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		if ( isset( $_GET['tab'] ) ) {
+			$get_tab = sanitize_key( wp_unslash( $_GET['tab'] ) );
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		} elseif ( isset( $_GET['navtab'] ) ) {
+			$get_tab = sanitize_key( wp_unslash( $_GET['navtab'] ) );
 		}
-		if (!isset($iepap_core_google_settings_value[0]) || empty($iepap_core_google_settings_value[0]) || 'iepap-core-nav-dashboard' === $get_tab) {
+
+		$show_tab = 'dashboard';
+
+		if ( 'iepap-core-nav-dashboard' === $get_tab || 'dashboard' === $get_tab ) {
 			$show_tab = 'dashboard';
-		} else if ($iepap_core_token_error || !isset($iepap_core_google_settings_value[2]) || empty($iepap_core_google_settings_value[2]) || 'iepap-core-nav-googleapi' === $get_tab) {
+		} elseif ( 'iepap-core-nav-googleapi' === $get_tab || 'googleapi' === $get_tab || 'api' === $get_tab || $iepap_core_token_error || isset( $_GET['error'] ) ) {
 			$show_tab = 'api';
+		} elseif ( ( 'iepap-core-nav-settings' === $get_tab || 'settings' === $get_tab || in_array( $get_tab, array( 'post-settings', 'user-settings', 'general-settings' ), true ) ) && $show_settings ) {
+			$show_tab = 'settings';
+		} elseif ( 'iepap-core-nav-freevspro' === $get_tab || 'freevspro' === $get_tab ) {
+			$show_tab = 'freevspro';
+		} elseif ( true === $show_settings ) {
+			$show_tab = 'settings';
+		} else {
+			$show_tab = 'dashboard';
 		}
 
 		?>
@@ -376,11 +529,22 @@ class IEPAP_Core_Plugin_Settings
 			<div class="iepap_core_order_top_header"> <!-- ONLY this will be hidden -->
 				<div class="iepap_core_top_header_content_wrapper">
 					<p class="iepap_core_top_header_text">
-						<?php esc_html_e("You're using our free version. To unlock more features,", 'import-export-posts-and-pages'); ?>
-						<a href="<?php echo esc_url(IEPAP_CORE_PRO_VERSION_BUY_URL); ?>" target="_blank"
-							rel="noopener noreferrer">
-							<?php esc_html_e('upgrade to pro', 'import-export-posts-and-pages'); ?> &rarr;
-						</a>
+						<?php
+						echo wp_kses(
+							sprintf(
+								/* translators: %s: Upgrade URL */
+								__('You\'re using our free version. To unlock more features, <a href="%s" target="_blank" rel="noopener noreferrer">upgrade to Pro</a> &rarr;', 'import-export-posts-and-pages'),
+								esc_url(IEPAP_CORE_PRO_VERSION_BUY_URL)
+							),
+							array(
+								'a' => array(
+									'href'   => array(),
+									'target' => array(),
+									'rel'    => array(),
+								),
+							)
+						);
+						?>
 					</p>
 				</div>
 				<button type="button" class="iepap_core_close_btn" onclick="iepapCoreCloseTopHeader()">&times;</button>
@@ -442,12 +606,15 @@ class IEPAP_Core_Plugin_Settings
 											<?php esc_html_e('API Integration', 'import-export-posts-and-pages'); ?>
 										</button>
 									</li>
-									<?php if (true === (bool) $show_settings) { ?>
-										<li>
+										<li class="<?php echo $show_settings ? '' : 'iepap-core-settings-disabled-wrap'; ?>" <?php echo $show_settings ? '' : 'title="' . esc_attr__( 'Please connect the API integration first.', 'import-export-posts-and-pages' ) . '"'; ?>>
 											<button type="button" class="navtablinks iepap-core-nav-settings <?php
 											if ('settings' === $show_tab) {
 												echo ' active';
-											} ?>" onclick="iepapCoreNavTab(event, 'iepap-core-nav-settings')">
+											}
+											if ( ! $show_settings ) {
+												echo ' disabled';
+											}
+											?>" <?php echo $show_settings ? 'onclick="iepapCoreNavTab(event, \'iepap-core-nav-settings\')"' : 'disabled="disabled" aria-disabled="true"'; ?>>
 												<svg width="21" height="20" viewBox="0 0 21 20" fill="none"
 													xmlns="http://www.w3.org/2000/svg">
 													<path
@@ -457,9 +624,12 @@ class IEPAP_Core_Plugin_Settings
 												<?php esc_html_e('Settings', 'import-export-posts-and-pages'); ?>
 											</button>
 										</li>
-									<?php } ?>
 									<li>
-										<button type="button" class="navtablinks iepap-core-nav-freevspro"
+										<button type="button" class="navtablinks iepap-core-nav-freevspro <?php
+										if ('freevspro' === $show_tab) {
+											echo ' active';
+										}
+										?>"
 											onclick="iepapCoreNavTab(event, 'iepap-core-nav-freevspro')">
 											<svg width="21" height="21" viewBox="0 0 18 18" fill="none"
 												xmlns="http://www.w3.org/2000/svg">
@@ -475,7 +645,10 @@ class IEPAP_Core_Plugin_Settings
 						</div>
 						<div class="iepap-core-header-right">
 							<ul class="iepap-core-header-links">
-								<li class="version"><span>V<?php echo esc_html(IEPAP_CORE_VERSION); ?></span></li>
+								<li class="version"><span><?php
+								/* translators: %s: Plugin version */
+								echo esc_html(sprintf(__('V%s', 'import-export-posts-and-pages'), IEPAP_CORE_VERSION));
+								?></span></li>
 								<li id="wpsscoreBtn">
 									<a target="_blank" href="<?php echo esc_url(self::$documentation); ?>"
 										rel="noopener noreferrer">
@@ -512,13 +685,13 @@ class IEPAP_Core_Plugin_Settings
 												fill="#464D58" />
 										</svg>
 										<span
-											class="tooltip-text"><?php esc_html_e('Change Log', 'import-export-posts-and-pages'); ?></span>
+											class="tooltip-text"><?php esc_html_e('Changelog', 'import-export-posts-and-pages'); ?></span>
 									</a>
 								</li>
 							</ul>
 							<div class="whatsNew-block">
 								<div class="block-header">
-									<h3><?php esc_html_e('Change Log', 'import-export-posts-and-pages'); ?></h3>
+									<h3><?php esc_html_e('Changelog', 'import-export-posts-and-pages'); ?></h3>
 									<button type="button" class="close-block">
 										<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
 											stroke="currentColor" aria-hidden="true" class="h-6 w-6">
@@ -563,7 +736,7 @@ class IEPAP_Core_Plugin_Settings
 								<div class="welcome-wpsyncsheets-section">
 									<div class="welcome-data">
 										<div class="welcome-title">
-											<span><?php esc_html_e('Welcome To WPSyncSheets', 'import-export-posts-and-pages'); ?></span>
+											<span><?php esc_html_e('Welcome to WPSyncSheets', 'import-export-posts-and-pages'); ?></span>
 										</div>
 										<p>
 											<?php esc_html_e('WPSyncSheets Lite For Core is designed to simplify your workflow by syncing your WordPress data, such as posts and pages, directly with Google Sheets. To explore all its features, check out the official documentation and video tutorials.', 'import-export-posts-and-pages'); ?>
@@ -583,10 +756,10 @@ class IEPAP_Core_Plugin_Settings
 								<div class="setup-guide-section">
 									<div class="setup-guide-data">
 										<div class="setup-guide-title">
-											<span><?php esc_html_e('Set up Guide', 'import-export-posts-and-pages'); ?></span>
+											<span><?php esc_html_e('Setup Guide', 'import-export-posts-and-pages'); ?></span>
 										</div>
 										<p>
-											<?php esc_html_e('Sync WordPress data with Google Sheets in real-time - effortlessly and accurately.', 'import-export-posts-and-pages'); ?>
+											<?php esc_html_e('Sync WordPress data with Google Sheets in real time, effortlessly and accurately.', 'import-export-posts-and-pages'); ?>
 										</p>
 									</div>
 									<div class="setup-content-data">
@@ -609,7 +782,7 @@ class IEPAP_Core_Plugin_Settings
 													</li>
 													<li><a href="<?php echo esc_url('https://docs.wpsyncsheets.com/wpss-core-faq/#rangeexceed'); ?>"
 															target="_blank"
-															rel="noopener noreferrer"><?php esc_html_e('How to resolve range exceeds grid limits?', 'import-export-posts-and-pages'); ?></a>
+															rel="noopener noreferrer"><?php esc_html_e('How to resolve "range exceeds grid limits"?', 'import-export-posts-and-pages'); ?></a>
 													</li>
 												</ul>
 											</div>
@@ -681,7 +854,7 @@ class IEPAP_Core_Plugin_Settings
 													</h1>
 												</div>
 												<p class="text">
-													<?php esc_html_e('Sync WooCommerce submissions with Google Sheets. Automate data management through real-time imports and exports.', 'import-export-posts-and-pages'); ?>
+													<?php esc_html_e('Sync WooCommerce orders, products, and customers with Google Sheets. Automate data management through real-time imports and exports.', 'import-export-posts-and-pages'); ?>
 												</p>
 
 												<div class="import-export-button-section">
@@ -737,7 +910,7 @@ class IEPAP_Core_Plugin_Settings
 											</div>
 											<div class="import-export-box-border">
 												<div class="import-export-pro-content">
-													<h1><?php esc_html_e('WPSyncSheets For GravityForms', 'import-export-posts-and-pages'); ?>
+													<h1><?php esc_html_e('WPSyncSheets For Gravity Forms', 'import-export-posts-and-pages'); ?>
 													</h1>
 												</div>
 												<p class="text">
@@ -886,170 +1059,175 @@ class IEPAP_Core_Plugin_Settings
 				}
 				?>>
 					<div id="googleapi-settings" class="iepap-core-navtabcontent">
-						<div class="iepap-core-top-subtext generalSetting-section">
-							<div class="generalSetting-left">
-								<h4><?php echo esc_html__('Google API Settings', 'import-export-posts-and-pages'); ?></h4>
-								<p><?php echo esc_html__('Google APIs allow you to embed Google Services in your online site. To connect Google Drive and Google Sheets with your WordPress website, you need to generate dedicated API keys. To begin the process, kindly log in to your Gmail Account and follow the link to initiate the setup ', 'import-export-posts-and-pages'); ?><a
-										href="<?php echo esc_url(self::$doc_sheet_setting); ?>" target="_blank"
-										rel="noopener noreferrer"><?php echo esc_html__('click here', 'import-export-posts-and-pages'); ?>.</a>
-								</p>
-							</div>
-						</div>
-						<form method="post"
-							action="<?php echo esc_url(admin_url('admin.php?page=wpsyncsheets-for-core')); ?>">
-							<?php wp_nonce_field('save_api_settings', 'iepap_core_api_settings'); ?>
-							<div id="universal-message-container core">
-								<div class="generalSetting-section">
-									<div class="integrationtabform">
-										<div class="options">
-											<ul class="form-table">
-												<li>
-													<label>
-														<?php echo esc_html__('Client ID', 'import-export-posts-and-pages'); ?>
-													</label>
-													<div class="forminp forminp-text">
-														<input type="text" id="client_id" name="client_id"
-															value="<?php echo isset($iepap_core_google_settings_value[0]) ? esc_attr($iepap_core_google_settings_value[0]) : ''; ?>"
-															size="80" class="googlesettinginput"
-															placeholder="<?php echo esc_attr__('Enter Client ID', 'import-export-posts-and-pages'); ?>"
-															<?php
-															if (!empty($iepap_core_google_settings_value[0])) {
-																echo 'readonly';
-															}
-															?> />
-													</div>
-												</li>
-												<li>
-													<label>
-														<?php echo esc_html__('Client Secret Key', 'import-export-posts-and-pages'); ?>
-													</label>
-													<div class="forminp forminp-text">
-														<input type="text" id="client_secret" name="client_secret"
-															value="<?php echo isset($iepap_core_google_settings_value[1]) ? esc_attr($iepap_core_google_settings_value[1]) : ''; ?>"
-															size="80" class="googlesettinginput"
-															placeholder="<?php echo esc_attr__('Enter Client Secret', 'import-export-posts-and-pages'); ?>"
-															<?php
-															if (!empty($iepap_core_google_settings_value[1])) {
-																echo 'readonly';
-															}
-															?> />
-													</div>
-												</li>
-												<?php
-												if (!empty($iepap_core_google_settings_value[0]) && !empty($iepap_core_google_settings_value[1])) {
-													$iepap_core_token_value = $iepap_core_google_settings_value[2];
-													?>
-													<li>
-														<label><?php echo esc_html__('Client Token', 'import-export-posts-and-pages'); ?></label>
-														<?php
-														if (empty($iepap_core_token_value) && !isset($_GET['code'])) {
-															$iepap_core_auth_url = self::$instance_api->getClient();
-															IEPAP_CORE_Setting::iepap_core_update_option('iepap_core_share_enable', true);
-															?>
-															<div id="authbtn">
-																<a href="<?php echo esc_url($iepap_core_auth_url); ?>" id="authlink"
-																	target="_blank" rel="noopener noreferrer">
-																	<div class="iepap-core-button iepap-core-button-secondary">
-																		<?php echo esc_html__('Click here to generate an Authentication Token', 'import-export-posts-and-pages'); ?>
-																	</div>
-																</a>
-															</div>
-															<?php
-														}
-														$iepap_core_code = '';
-														$iepap_core_google_settings_value = IEPAP_CORE_Setting::iepap_core_option('iepap_core_google_settings');
-														?>
-														<div id="authtext" <?php
-														if (!empty($iepap_core_token_value) || $iepap_core_code) {
-															echo 'class = "forminp forminp-text iepap-core-authtext" ';
-														} else {
-															echo 'class="forminp forminp-text"';
-														}
-														?>><input type="text" name="client_token"
-																value="<?php echo $iepap_core_token_value ? esc_attr($iepap_core_token_value) : esc_attr($iepap_core_code); ?>"
-																size="80"
-																placeholder="<?php echo esc_attr__('Please enter authentication code', 'import-export-posts-and-pages'); ?>"
-																id="client_token" class="googlesettinginput" <?php
-																if (!empty($iepap_core_google_settings_value[2])) {
-																	echo 'readonly';
-																}
-																?> />
-														</div>
-													</li>
-												<?php }
-												if (!empty($iepap_core_token_value)) { ?>
-													<li>
-														<label></label>
-														<div><input type="submit" name="revoke" id="revoke"
-																value="<?php echo esc_attr__('Revoke Token', 'import-export-posts-and-pages'); ?>"
-																class="iepap-core-button iepap-core-button-secondary"></div>
-													</li>
-												<?php } ?>
-											</ul>
-										</div>
-										<?php
-										$site_url = isset($_SERVER['SERVER_NAME']) ? sanitize_text_field(wp_unslash($_SERVER['SERVER_NAME'])) : '';
-										$site_url = str_replace('www.', '', $site_url);
-										?>
-										<div class="submit-section">
-											<p class="submit">
-												<input type="submit" name="submit" id="submit"
-													class="iepap-core-button iepap-core-button-primary"
-													value="<?php echo esc_attr__('Save', 'import-export-posts-and-pages'); ?>">
-												<?php
-												if (!empty($iepap_core_token_value) || !empty($iepap_core_google_settings_value[0]) || !empty($iepap_core_google_settings_value[1])) {
-													?>
-													<input type="submit" name="reset_settings" id="reset_settings"
-														value="<?php echo esc_attr__('Reset', 'import-export-posts-and-pages'); ?>"
-														class="iepap-core-button iepap-core-button-primary reset_settings">
-												<?php } ?>
-											</p>
-										</div>
+						<?php
+						$site_url = isset($_SERVER['SERVER_NAME']) ? sanitize_text_field(wp_unslash($_SERVER['SERVER_NAME'])) : '';
+						$site_url = str_replace('www.', '', $site_url);
+						$is_connected = self::$instance_api->checkcredenatials();
+						$oauth_mode = IEPAP_CORE_Google_API_Functions::iepap_core_get_oauth_mode();
+						$google_email = self::$instance_api->get_google_account_email();
+						// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+						$error_code    = isset( $_GET['error'] ) ? sanitize_key( wp_unslash( $_GET['error'] ) ) : '';
+						// Same messages as the Setup Wizard API step: only known error codes are shown, never the raw ?error= text.
+						$error_message = ( '' !== $error_code && method_exists( 'IEPAP_CORE_Setup_Wizard', 'get_connection_error_message' ) ) ? IEPAP_CORE_Setup_Wizard::get_connection_error_message( $error_code ) : '';
+						
+						$iepap_core_google_settings_value = self::$instance_api->iepap_core_option( 'iepap_core_google_settings' );
+						$client_id = isset( $iepap_core_google_settings_value[0] ) ? $iepap_core_google_settings_value[0] : '';
+						$client_secret = isset( $iepap_core_google_settings_value[1] ) ? $iepap_core_google_settings_value[1] : '';
+						// One-click setup is the default when not connected; the saved mode only matters for an active connection.
+						$show_direct = ( ! $is_connected || 'direct' === $oauth_mode );
+						?>
+
+						<div class="wpsslwp-settings-connection-container wpsslwp-wizard-step-content" data-oauth-mode="<?php echo esc_attr( $oauth_mode ); ?>">
+							<h2><?php echo esc_html__('Connect Google Sheets API', 'import-export-posts-and-pages'); ?></h2>
+							<p><?php echo esc_html__('Connect your WordPress site to Google Sheets to enable automated post and page synchronization.', 'import-export-posts-and-pages'); ?></p>
+
+							<?php if ( ! empty( $error_message ) ) : ?>
+								<div class="wpsslwp-wizard-alert error">
+									<p><strong><?php esc_html_e( 'Connection Error:', 'import-export-posts-and-pages' ); ?></strong> <?php echo esc_html( $error_message ); ?></p>
+								</div>
+							<?php endif; ?>
+
+							<div id="iepap-core-direct-setup-section" class="wpsslwp-api-section" style="<?php echo $show_direct ? '' : 'display: none;'; ?>">
+								<div class="wpsslwp-connection-status <?php echo $is_connected ? 'connected' : 'ready'; ?>">
+									<span class="status-indicator"></span>
+									<span class="status-text">
+										<?php if ( $is_connected ) : ?>
+											<strong><?php esc_html_e( 'Google Sheets Connected', 'import-export-posts-and-pages' ); ?></strong>
+										<?php else : ?>
+											<strong><?php esc_html_e( 'Ready to connect', 'import-export-posts-and-pages' ); ?></strong>
+										<?php endif; ?>
+									</span>
+								</div>
+
+								<?php if ( $is_connected && ! empty( $google_email ) ) : ?>
+									<div class="wpsslwp-connected-account-info">
+										<span class="wpsslwp-account-email-label"><?php esc_html_e( 'Connected Account:', 'import-export-posts-and-pages' ); ?></span>
+										<span class="wpsslwp-account-email"><?php echo esc_html( $google_email ); ?></span>
+										<span class="wpsslwp-account-verified-icon">
+											<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display: block;"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 11 15 16 9"></polyline></svg>
+										</span>
 									</div>
+								<?php endif; ?>
+
+								<div class="wpsslwp-api-actions">
+									<?php if ( $is_connected ) : ?>
+										<button type="button" id="iepap-core-api-reset" class="wpsslwp-button wpsslwp-button-danger"><?php esc_html_e( 'Disconnect', 'import-export-posts-and-pages' ); ?></button>
+									<?php else : ?>
+										<button type="button" id="iepap-core-api-connect-direct" class="wpsslwp-button wpsslwp-button-primary wpsslwp-button-large">
+											<?php esc_html_e( 'Connect with Google', 'import-export-posts-and-pages' ); ?>
+										</button>
+									<?php endif; ?>
 								</div>
-								<div class="generalSetting-section copy-url-table">
-									<ul>
-										<li>
-											<label><?php echo esc_html__('Authorized Domain : ', 'import-export-posts-and-pages'); ?></label>
-											<div class="copy-url-text">
-												<span id="authorized_domain"><?php echo esc_html($site_url); ?></span>
-												<span class="copy-icon iepap-core-button" id="a_domain"
-													onclick="iepapCoreCopy('authorized_domain','a_domain');">
-													<svg width="15" height="18" viewBox="0 0 15 18" fill="none"
-														xmlns="http://www.w3.org/2000/svg">
-														<path
-															d="M2.16667 17.3334C1.70833 17.3334 1.31597 17.1702 0.989583 16.8438C0.663194 16.5174 0.5 16.1251 0.5 15.6667V4.00008H2.16667V15.6667H11.3333V17.3334H2.16667ZM5.5 14.0001C5.04167 14.0001 4.64931 13.8369 4.32292 13.5105C3.99653 13.1841 3.83333 12.7917 3.83333 12.3334V2.33341C3.83333 1.87508 3.99653 1.48272 4.32292 1.15633C4.64931 0.829942 5.04167 0.666748 5.5 0.666748H13C13.4583 0.666748 13.8507 0.829942 14.1771 1.15633C14.5035 1.48272 14.6667 1.87508 14.6667 2.33341V12.3334C14.6667 12.7917 14.5035 13.1841 14.1771 13.5105C13.8507 13.8369 13.4583 14.0001 13 14.0001H5.5ZM5.5 12.3334H13V2.33341H5.5V12.3334Z"
-															fill="#383E46" />
-													</svg>
-													<span
-														class="tooltip-text"><?php esc_html_e('Copied', 'import-export-posts-and-pages'); ?></span>
-												</span>
-											</div>
-										</li>
-										<li>
-											<label><?php echo esc_html__('Authorised redirect URIs : ', 'import-export-posts-and-pages'); ?></label>
-											<div class="copy-url-text">
-												<span
-													id="authorized_uri"><?php echo esc_html(admin_url('admin.php?page=wpsyncsheets-for-core')); ?></span>
-												<span class="copy-icon iepap-core-button tooltip-click1"
-													onclick="iepapCoreCopy('authorized_uri','a_uri');" id="a_uri">
-													<svg width="15" height="18" viewBox="0 0 15 18" fill="none"
-														xmlns="http://www.w3.org/2000/svg">
-														<path
-															d="M2.16667 17.3334C1.70833 17.3334 1.31597 17.1702 0.989583 16.8438C0.663194 16.5174 0.5 16.1251 0.5 15.6667V4.00008H2.16667V15.6667H11.3333V17.3334H2.16667ZM5.5 14.0001C5.04167 14.0001 4.64931 13.8369 4.32292 13.5105C3.99653 13.1841 3.83333 12.7917 3.83333 12.3334V2.33341C3.83333 1.87508 3.99653 1.48272 4.32292 1.15633C4.64931 0.829942 5.04167 0.666748 5.5 0.666748H13C13.4583 0.666748 13.8507 0.829942 14.1771 1.15633C14.5035 1.48272 14.6667 1.87508 14.6667 2.33341V12.3334C14.6667 12.7917 14.5035 13.1841 14.1771 13.5105C13.8507 13.8369 13.4583 14.0001 13 14.0001H5.5ZM5.5 12.3334H13V2.33341H5.5V12.3334Z"
-															fill="#383E46" />
-													</svg>
-													<span
-														class="tooltip-text"><?php esc_html_e('Copied', 'import-export-posts-and-pages'); ?></span>
-												</span>
-											</div>
-										</li>
-									</ul>
-								</div>
+
+								<?php if ( ! $is_connected ) : ?>
+									<div class="wpsslwp-advanced-toggle-container">
+										<h4><?php esc_html_e( 'Advanced Setup', 'import-export-posts-and-pages' ); ?></h4>
+										<p><?php esc_html_e( 'For users who already have their own Google OAuth credentials.', 'import-export-posts-and-pages' ); ?></p>
+										<button type="button" id="iepap-core-toggle-to-manual" class="wpsslwp-button wpsslwp-button-secondary">
+											<?php esc_html_e( 'Use Manual Setup', 'import-export-posts-and-pages' ); ?>
+										</button>
+									</div>
+								<?php endif; ?>
 							</div>
-						</form>
+
+							<div id="iepap-core-manual-setup-section" class="wpsslwp-api-section" style="<?php echo $show_direct ? 'display: none;' : ''; ?>">
+								<div class="wpsslwp-connection-status <?php echo $is_connected ? 'connected' : 'disconnected'; ?>">
+									<span class="status-indicator"></span>
+									<span class="status-text">
+										<?php if ( $is_connected ) : ?>
+											<strong><?php esc_html_e( 'Google Sheets Connected', 'import-export-posts-and-pages' ); ?></strong>
+										<?php else : ?>
+											<strong><?php esc_html_e( 'Not Connected', 'import-export-posts-and-pages' ); ?></strong>
+										<?php endif; ?>
+									</span>
+								</div>
+
+								<?php if ( $is_connected && ! empty( $google_email ) ) : ?>
+									<div class="wpsslwp-connected-account-info">
+										<span class="wpsslwp-account-email-label"><?php esc_html_e( 'Connected Account:', 'import-export-posts-and-pages' ); ?></span>
+										<span class="wpsslwp-account-email"><?php echo esc_html( $google_email ); ?></span>
+										<span class="wpsslwp-account-verified-icon">
+											<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display: block;"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 11 15 16 9"></polyline></svg>
+										</span>
+									</div>
+								<?php endif; ?>
+
+								<form id="iepap-core-api-form" method="post" action="">
+									<div class="wpsslwp-form-group">
+										<label for="client_id"><?php esc_html_e( 'Google Client ID', 'import-export-posts-and-pages' ); ?></label>
+										<input type="text" id="client_id" name="client_id" value="<?php echo esc_attr( $client_id ); ?>" placeholder="<?php esc_attr_e( 'Enter your Google Client ID', 'import-export-posts-and-pages' ); ?>" required <?php disabled( $is_connected ); ?> autocomplete="new-password" />
+									</div>
+
+									<div class="wpsslwp-form-group">
+										<label for="client_secret"><?php esc_html_e( 'Google Client Secret', 'import-export-posts-and-pages' ); ?></label>
+										<input type="password" id="client_secret" name="client_secret" value="" placeholder="<?php echo ( $is_connected && '' !== (string) $client_secret ) ? esc_attr__( 'Saved (hidden)', 'import-export-posts-and-pages' ) : esc_attr__( 'Enter your Google Client Secret', 'import-export-posts-and-pages' ); ?>" required <?php disabled( $is_connected ); ?> autocomplete="new-password" />
+									</div>
+
+									<div class="wpsslwp-api-actions">
+										<?php if ( $is_connected ) : ?>
+											<button type="button" id="iepap-core-api-reset-manual" class="wpsslwp-button wpsslwp-button-danger"><?php esc_html_e( 'Disconnect', 'import-export-posts-and-pages' ); ?></button>
+										<?php else : ?>
+											<button type="button" id="iepap-core-toggle-to-direct" class="wpsslwp-button wpsslwp-button-secondary">
+												<?php esc_html_e( '← Use One-Click Setup', 'import-export-posts-and-pages' ); ?>
+											</button>
+											<button type="submit" class="wpsslwp-button wpsslwp-button-primary">
+												<?php esc_html_e( 'Authorize & Connect', 'import-export-posts-and-pages' ); ?>
+											</button>
+										<?php endif; ?>
+									</div>
+								</form>
+							</div>
+
+							<div class="wpsslwp-step-help">
+								<h4><?php esc_html_e( 'Need help obtaining Google API credentials?', 'import-export-posts-and-pages' ); ?></h4>
+								<p><?php
+								/* translators: %s: Google Sheets API Setup Documentation URL */
+								printf( wp_kses( __( 'Please follow our step-by-step <a href="%s" target="_blank">Google Sheets API Setup Documentation</a> to create your OAuth 2.0 Client Credentials in Google Cloud Console.', 'import-export-posts-and-pages' ), array( 'a' => array( 'href' => array(), 'target' => array() ) ) ), esc_url( IEPAP_CORE_DOC_SHEET_SETTING_URL ) );
+								?></p>
+							</div>
+
+						<div class="generalSetting-section copy-url-table">
+							<ul>
+								<li>
+									<label><?php echo esc_html__('Authorized domain:', 'import-export-posts-and-pages'); ?></label>
+									<div class="copy-url-text">
+										<span id="authorized_domain"><?php echo esc_html($site_url); ?></span>
+										<span class="copy-icon iepap-core-button" id="a_domain"
+											onclick="iepapCoreCopy('authorized_domain','a_domain');">
+											<svg width="15" height="18" viewBox="0 0 15 18" fill="none"
+												xmlns="http://www.w3.org/2000/svg">
+												<path
+													d="M2.16667 17.3334C1.70833 17.3334 1.31597 17.1702 0.989583 16.8438C0.663194 16.5174 0.5 16.1251 0.5 15.6667V4.00008H2.16667V15.6667H11.3333V17.3334H2.16667ZM5.5 14.0001C5.04167 14.0001 4.64931 13.8369 4.32292 13.5105C3.99653 13.1841 3.83333 12.7917 3.83333 12.3334V2.33341C3.83333 1.87508 3.99653 1.48272 4.32292 1.15633C4.64931 0.829942 5.04167 0.666748 5.5 0.666748H13C13.4583 0.666748 13.8507 0.829942 14.1771 1.15633C14.5035 1.48272 14.6667 1.87508 14.6667 2.33341V12.3334C14.6667 12.7917 14.5035 13.1841 14.1771 13.5105C13.8507 13.8369 13.4583 14.0001 13 14.0001H5.5ZM5.5 12.3334H13V2.33341H5.5V12.3334Z"
+													fill="#383E46" />
+											</svg>
+											<span
+												class="tooltip-text"><?php esc_html_e('Copied', 'import-export-posts-and-pages'); ?></span>
+										</span>
+									</div>
+								</li>
+								<li>
+									<label><?php echo esc_html__('Authorized redirect URIs:', 'import-export-posts-and-pages'); ?></label>
+									<div class="copy-url-text">
+										<span
+											id="authorized_uri"><?php echo esc_html(admin_url('admin.php?page=wpsyncsheets-for-core')); ?></span>
+										<span class="copy-icon iepap-core-button tooltip-click1"
+											onclick="iepapCoreCopy('authorized_uri','a_uri');" id="a_uri">
+											<svg width="15" height="18" viewBox="0 0 15 18" fill="none"
+												xmlns="http://www.w3.org/2000/svg">
+												<path
+													d="M2.16667 17.3334C1.70833 17.3334 1.31597 17.1702 0.989583 16.8438C0.663194 16.5174 0.5 16.1251 0.5 15.6667V4.00008H2.16667V15.6667H11.3333V17.3334H2.16667ZM5.5 14.0001C5.04167 14.0001 4.64931 13.8369 4.32292 13.5105C3.99653 13.1841 3.83333 12.7917 3.83333 12.3334V2.33341C3.83333 1.87508 3.99653 1.48272 4.32292 1.15633C4.64931 0.829942 5.04167 0.666748 5.5 0.666748H13C13.4583 0.666748 13.8507 0.829942 14.1771 1.15633C14.5035 1.48272 14.6667 1.87508 14.6667 2.33341V12.3334C14.6667 12.7917 14.5035 13.1841 14.1771 13.5105C13.8507 13.8369 13.4583 14.0001 13 14.0001H5.5ZM5.5 12.3334H13V2.33341H5.5V12.3334Z"
+													fill="#383E46" />
+											</svg>
+											<span
+												class="tooltip-text"><?php esc_html_e('Copied', 'import-export-posts-and-pages'); ?></span>
+										</span>
+									</div>
+								</li>
+							</ul>
+						</div>
 					</div>
 				</div>
+			</div>
 				<?php if (true === (bool) $show_settings) { ?>
 					<div id="iepap-core-nav-settings" class="navtabcontent iepap-core-nav-settings-content" <?php
 					if ('settings' !== $show_tab) {
@@ -1068,8 +1246,7 @@ class IEPAP_Core_Plugin_Settings
 									?>> <span class="tabicon">
 										<span class="wp-menu-image dashicons-before dashicons-admin-post"></span>
 									</span>
-									<?php echo esc_html__('Post', 'import-export-posts-and-pages'); ?>
-									<br><?php echo esc_html__('Settings', 'import-export-posts-and-pages'); ?></button>
+									<?php echo wp_kses(__('Post<br>Settings', 'import-export-posts-and-pages'), array('br' => array())); ?></button>
 
 								<button type="button" class="tablinks user-settings" onclick="iepapCoreTab(event, 'user-settings')"
 									<?php
@@ -1091,8 +1268,7 @@ class IEPAP_Core_Plugin_Settings
 										</svg>
 									</span>
 									<span class="iepap-core-tooltio-link tooltip-right">
-										<?php echo esc_html__('User', 'import-export-posts-and-pages'); ?>
-										<br><?php echo esc_html__('Settings', 'import-export-posts-and-pages'); ?><span
+										<?php echo wp_kses(__('User<br>Settings', 'import-export-posts-and-pages'), array('br' => array())); ?><span
 											class="tooltip-text"><?php esc_html_e('Pro', 'import-export-posts-and-pages'); ?></span>
 									</span>
 								</button>
@@ -1115,15 +1291,14 @@ class IEPAP_Core_Plugin_Settings
 											</g>
 										</svg>
 									</span>
-									<?php echo esc_html__('General', 'import-export-posts-and-pages'); ?>
-									<br><?php echo esc_html__('Settings', 'import-export-posts-and-pages'); ?></button>
+									<?php echo wp_kses(__('General<br>Settings', 'import-export-posts-and-pages'), array('br' => array())); ?></button>
 							</div>
 
 							<!-- Post Settings html start. -->
 							<div id="post-settings" class="tabcontent active">
 								<?php
 								$iepap_core_google_settings = IEPAP_CORE_Setting::iepap_core_option('iepap_core_google_settings');
-								if (!empty($iepap_core_google_settings[2])) {
+								if ($has_token) {
 									?>
 									<form method="post"
 										action="<?php echo esc_url(admin_url('admin.php?page=wpsyncsheets-for-core&tab=post-settings')); ?>"
@@ -1146,11 +1321,16 @@ class IEPAP_Core_Plugin_Settings
 								} else {
 									?>
 									<div class="generalSetting-section generalSetting-section-message">
-										<h4><?php echo esc_html__('Please genearate authentication code from', 'import-export-posts-and-pages'); ?>
-											<strong><?php echo esc_html__('Google API Setting', 'import-export-posts-and-pages'); ?></strong>
-											<a href="<?php echo esc_url(admin_url('admin.php?page=wpsyncsheets-for-core')); ?>">
-												<?php echo esc_html__('Click', 'import-export-posts-and-pages'); ?></a>
-										</h4>
+										<h4><?php
+											echo wp_kses(
+												sprintf(
+													/* translators: %s: API Integration tab URL */
+													__('Please connect your Google account on the <a href="%s">API Integration</a> tab.', 'import-export-posts-and-pages'),
+													esc_url(admin_url('admin.php?page=wpsyncsheets-for-core&tab=googleapi'))
+												),
+												array('a' => array('href' => array()))
+											);
+										?></h4>
 									</div>
 								<?php } ?>
 							</div>
@@ -1187,14 +1367,14 @@ class IEPAP_Core_Plugin_Settings
 
 								?>
 								<?php
-								if (!empty($iepap_core_google_settings[2])) {
+								if ($has_token) {
 									?>
 									<form method="post"
 										action="<?php echo esc_url(admin_url('admin.php?page=wpsyncsheets-for-core&tab=user-settings')); ?>"
 										id="userform" class="disabled-pro-version">
 										<?php wp_nonce_field('save_user_settings', 'iepap_user_settings'); ?>
 										<input name="user_sheet" id="user_sheet" type="hidden" class=""
-											value="<?php echo esc_html($iepap_usersheet_name); ?>">
+											value="<?php echo esc_attr($iepap_usersheet_name); ?>">
 										<div valign="top" class="checkbox_margin generalSetting-section">
 											<div scope="row" class="titledesc generalSetting-left">
 												<h4>
@@ -1215,14 +1395,20 @@ class IEPAP_Core_Plugin_Settings
 											</div>
 										</div>
 										<?php
+										// Reuse the listing fetched above in this request instead of calling Google again.
+									if (!isset($spreadsheets_list) || !is_array($spreadsheets_list)) {
 										$spreadsheets_list = self::$instance_api->get_spreadsheet_listing();
+									}
+									if (!is_array($spreadsheets_list)) {
+										$spreadsheets_list = array();
+									}
 
 										?>
 										<div class="generalSetting-section user_spreadsheet_row googleSpreadsheet-section">
 											<div class="generalSetting-left">
 												<h4><?php echo esc_html__('Google Spreadsheet Settings', 'import-export-posts-and-pages'); ?>
 												</h4>
-												<p><?php echo esc_html__('Upon assigning a Google Spreadsheet, it will automatically generate the "All Users" sheet, populated with specified sheet headers. Additionally, whenever new users are created, WPSyncSheets add new rows dynamically to keep everything up to date.', 'import-export-posts-and-pages'); ?>
+												<p><?php echo esc_html__('When you assign a spreadsheet, the plugin automatically creates the "All Users" sheet with the selected sheet headers. Whenever new users are created, WPSyncSheets adds new rows to keep everything up to date.', 'import-export-posts-and-pages'); ?>
 												</p>
 												<div class="createanew-radio">
 													<div class="createanew-radio-box">
@@ -1256,7 +1442,7 @@ class IEPAP_Core_Plugin_Settings
 													class="newsheetinput spreadsheet-form user_spreadsheet_inputrow">
 													<input name="user_spreadsheet_name" id="user_spreadsheet_name" type="text"
 														class="input-text" value=""
-														placeholder="<?php echo esc_html__('Enter Spreadsheet Name', 'import-export-posts-and-pages'); ?>"><span
+														placeholder="<?php echo esc_attr__('Enter Spreadsheet Name', 'import-export-posts-and-pages'); ?>"><span
 														class="checkbox-switch"></span><span class="checkbox-switch"></span>
 												</div>
 											</div>
@@ -1312,11 +1498,11 @@ class IEPAP_Core_Plugin_Settings
 
 																	?>
 																	<li
-																		class="default-post-sheet ui-state-default <?php echo esc_html($iepap_user_classname); ?>">
+																		class="default-post-sheet ui-state-default <?php echo esc_attr($iepap_user_classname); ?>">
 																		<label for="woo-<?php echo esc_attr($iepap_user_labelid); ?>">
 																			<span class="postSheet-left">
 																				<span
-																					class="wootextfield"><?php echo isset($iepap_user_selections_custom[$iepap_user_key]) ? esc_attr($iepap_user_selections_custom[$iepap_user_key]) : esc_attr($iepap_user_val); ?></span>
+																					class="wootextfield"><?php echo isset($iepap_user_selections_custom[$iepap_user_key]) ? esc_html($iepap_user_selections_custom[$iepap_user_key]) : esc_html($iepap_user_val); ?></span>
 																			</span>
 																			<span class="postSheet-right">
 																				<input type="checkbox" name="woouser_custom[]"
@@ -1359,7 +1545,7 @@ class IEPAP_Core_Plugin_Settings
 																		<label for="woo-<?php echo esc_attr($iepap_user_labelid); ?>">
 																			<span class="postSheet-left">
 																				<span
-																					class="wootextfield"><?php echo esc_attr($iepap_user_val); ?></span>
+																					class="wootextfield"><?php echo esc_html($iepap_user_val); ?></span>
 																			</span>
 																			<span class="postSheet-right">
 																				<input type="checkbox" name="woouser_custom[]"
@@ -1402,17 +1588,19 @@ class IEPAP_Core_Plugin_Settings
 															<span class="iepap-core-tooltio-link tooltip-right">
 																<?php esc_html_e('Import Users', 'import-export-posts-and-pages'); ?>
 																<span
-																	class="tooltip-text"><?php esc_html_e('Import', 'import-export-posts-and-pages'); ?></span>
+																	class="tooltip-text"><?php esc_html_e('Pro', 'import-export-posts-and-pages'); ?></span>
 															</span>
 														</h4>
 														<p>
 															<?php
-															esc_html_e(
-																'Easily import users from your spreadsheet to this site. Remember to take a database backup before clicking the import button as a precautionary measure. Also, use the "m/d/Y" date format while importing. Preview:-',
-																'import-export-posts-and-pages'
-															);
 															$timezone = wp_timezone_string();
-															echo esc_html(date_format(date_create('now', timezone_open($timezone)), 'm/d/Y'));
+															echo esc_html(
+																sprintf(
+																	/* translators: %s: Example date */
+																	__('Easily import users from your spreadsheet to this site. Remember to take a database backup before clicking the import button as a precautionary measure. Also, use the "m/d/Y" date format while importing. Preview: %s', 'import-export-posts-and-pages'),
+																	date_format(date_create('now', timezone_open($timezone)), 'm/d/Y')
+																)
+															);
 															?>
 															<a href="<?php echo esc_url('https://docs.wpsyncsheets.com/how-to-import-users/'); ?>"
 																target="_blank"
@@ -1498,7 +1686,7 @@ class IEPAP_Core_Plugin_Settings
 																	id="userimportsynctext"><?php esc_html_e('Checking...', 'import-export-posts-and-pages'); ?></span>
 																<a class="iepap-core-button iepap-core-button-secondary"
 																	href="javascript:void(0)"
-																	id="userimportsync"><?php echo esc_html__('Import User', 'import-export-posts-and-pages'); ?></a>
+																	id="userimportsync"><?php echo esc_html__('Import Users', 'import-export-posts-and-pages'); ?></a>
 																<br />
 																<a class="iepap-core-button iepap-core-button-secondary"
 																	href="javascript:void(0)"
@@ -1533,7 +1721,7 @@ class IEPAP_Core_Plugin_Settings
 														<span class="iepap-core-tooltio-link tooltip-right">
 															<?php echo esc_html__('Sync Users', 'import-export-posts-and-pages'); ?>
 															<span
-																class="tooltip-text"><?php esc_html_e('Export', 'import-export-posts-and-pages'); ?></span>
+																class="tooltip-text"><?php esc_html_e('Pro', 'import-export-posts-and-pages'); ?></span>
 														</span>
 													</h4>
 													<p><?php echo esc_html__('Add new users to your spreadsheet without modifying existing ones by clicking the "Click to Sync" button. This will automatically append all users in the selected date range not already in the sheet.', 'import-export-posts-and-pages'); ?>
@@ -1555,12 +1743,12 @@ class IEPAP_Core_Plugin_Settings
 														</div>
 														<div class="forminp forminp-select user_sync_all_fromtodate sync_all_fromtodate">
 															<label for="user_sync_all_fromdate">
-																<?php echo esc_html__('From :', 'import-export-posts-and-pages'); ?>
+																<?php echo esc_html__('From:', 'import-export-posts-and-pages'); ?>
 																<input name="user_sync_all_fromdate" id="user_sync_all_fromdate"
 																	class="user_sync_all_fromdate" type="date">
 															</label>
 															<label for="user_sync_all_todate" class="user_sync_todate_label">
-																<?php echo esc_html__('To :', 'import-export-posts-and-pages'); ?> <input
+																<?php echo esc_html__('To:', 'import-export-posts-and-pages'); ?> <input
 																	name="user_sync_all_todate" id="user_sync_all_todate"
 																	class="user_sync_all_todate" type="date">
 															</label>
@@ -1598,11 +1786,16 @@ class IEPAP_Core_Plugin_Settings
 								} else {
 									?>
 									<div class="generalSetting-section generalSetting-section-message">
-										<h4><?php echo esc_html__('Please genearate authentication code from', 'import-export-posts-and-pages'); ?>
-											<strong><?php echo esc_html__('Google API Setting ', 'import-export-posts-and-pages'); ?></strong>
-											<a href="<?php echo esc_url(admin_url('admin.php?page=wpsyncsheets-for-core')); ?>">
-												<?php echo esc_html__('Click', 'import-export-posts-and-pages'); ?></a>
-										</h4>
+										<h4><?php
+											echo wp_kses(
+												sprintf(
+													/* translators: %s: API Integration tab URL */
+													__('Please connect your Google account on the <a href="%s">API Integration</a> tab.', 'import-export-posts-and-pages'),
+													esc_url(admin_url('admin.php?page=wpsyncsheets-for-core&tab=googleapi'))
+												),
+												array('a' => array('href' => array()))
+											);
+										?></h4>
 									</div>
 								<?php } ?>
 							</div>
@@ -1621,7 +1814,7 @@ class IEPAP_Core_Plugin_Settings
 									?>
 									<div class="generalSetting-section">
 										<div class="generalSetting-left">
-											<h4><?php echo esc_html__('Freeze Header', 'import-export-posts-and-pages'); ?></h4>
+											<h4><?php echo esc_html__('Freeze Header Row', 'import-export-posts-and-pages'); ?></h4>
 											<p><?php echo esc_html__('By enabling this feature, the first row containing the header (or title) information will remain fixed at the top of the sheet even while scrolling down, providing easy access to essential details.', 'import-export-posts-and-pages'); ?>
 											</p>
 										</div>
@@ -1645,11 +1838,11 @@ class IEPAP_Core_Plugin_Settings
 														class="tooltip-text"><?php esc_html_e('Pro', 'import-export-posts-and-pages'); ?></span>
 												</span>
 											</h4>
-											<p><?php echo esc_html__('Select a task type and click Generate to get a unique cron URL for adding into your cPanel or server cron manager.', 'import-export-posts-and-pages'); ?>
+											<p><?php echo esc_html__('Select a task type and click Generate to get a unique cron URL to add to your cPanel or server cron manager.', 'import-export-posts-and-pages'); ?>
 											</p>
 											<ul class="wpsscore_cronjob_url_ul disabled-pro-version">
 												<li>
-													<label><?php echo esc_html__('Cron URL : ', 'import-export-posts-and-pages'); ?></label>
+													<label><?php echo esc_html__('Cron URL:', 'import-export-posts-and-pages'); ?></label>
 													<div class="copy-url-text">
 														<span id="wpsscore_cronjob_url"></span>
 														<span class="copy-icon iepap-core-button" id="wpsscore_cronjob_url_span"
@@ -1704,7 +1897,13 @@ class IEPAP_Core_Plugin_Settings
 					</div>
 				<?php } ?>
 				<!-- Free Vs Pro html start   -->
-				<div id="iepap-core-nav-freevspro" class="navtabcontent vertical-tabs" style='display:none;'>
+				<div id="iepap-core-nav-freevspro" class="navtabcontent vertical-tabs" <?php
+				if ('freevspro' !== $show_tab) {
+					echo "style='display:none;'";
+				} else {
+					echo "style='display:block;'";
+				}
+				?>>
 					<div class="iepap-core-navtabcontent">
 						<!-- Header Section -->
 						<div class="free-pro-header">
@@ -1812,7 +2011,7 @@ class IEPAP_Core_Plugin_Settings
 
 							<!-- Feature: Freeze Headers (First Row of the Google Spreadsheet) -->
 							<div class="feature-data">
-								<p><?php esc_html_e('Freeze Headers (First Row of the Google Spreadsheet)', 'import-export-posts-and-pages'); ?>
+								<p><?php esc_html_e('Freeze Header Row', 'import-export-posts-and-pages'); ?>
 								</p>
 								<div class="feature-icon">
 									<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
@@ -1971,21 +2170,25 @@ class IEPAP_Core_Plugin_Settings
 				<?php
 
 				if (!empty($iepap_core_error) || !empty($iepap_core_error_general)) {
-					$error_msg = '';
-					if (!empty($iepap_core_error_general)) {
-						$error_msg = wp_strip_all_tags($iepap_core_error_general);
-					} else {
-						$error_msg = wp_strip_all_tags($iepap_core_error);
-					}
+					// Keep only links (e.g. the documentation link); all other markup is removed.
+					$error_allowed_html = array(
+						'a' => array(
+							'href'   => true,
+							'target' => true,
+							'rel'    => true,
+						),
+					);
+					$error_msg = trim(wp_kses(!empty($iepap_core_error_general) ? $iepap_core_error_general : $iepap_core_error, $error_allowed_html));
 					if ($error_msg) {
+						// Double-encode so entities escaped earlier are not turned back into markup when the script reads the value.
 						?>
-						<input type="hidden" id="error-message" value="<?php echo esc_attr($error_msg); ?>">
+						<input type="hidden" id="error-message" value="<?php echo htmlspecialchars($error_msg, ENT_QUOTES, 'UTF-8', true); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Double-encoded; contents already filtered by wp_kses(). ?>">
 						<?php
 					}
 					?>
 				<?php } elseif (isset($_POST['submit'])) { ?>
 					<input type="hidden" id="success-message"
-						value="<?php echo esc_attr__('Settings are saved successfully.', 'import-export-posts-and-pages'); ?>">
+						value="<?php echo esc_attr__('Settings saved successfully.', 'import-export-posts-and-pages'); ?>">
 					<?php
 				}
 				$token_error_val = 0;
@@ -1994,6 +2197,8 @@ class IEPAP_Core_Plugin_Settings
 				}
 				?>
 				<input type="hidden" id="token-error" value="<?php echo esc_attr($token_error_val); ?>">
+				<input type="hidden" id="iepap-core-is-connected" value="<?php echo self::$instance_api->checkcredenatials() ? '1' : '0'; ?>">
+				<input type="hidden" id="iepap-core-oauth-mode" value="<?php echo esc_attr($oauth_mode); ?>">
 				<div class="clear"></div>
 			</div>
 			<div class="clear"></div>
@@ -2023,11 +2228,11 @@ class IEPAP_Core_Plugin_Settings
 										</svg>
 										<span><?php esc_html_e('Unlock Pro Features', 'import-export-posts-and-pages'); ?></span>
 									</div>
-									<h1><?php esc_html_e('Supercharge Your Data Sync With WPSyncSheets Pro!', 'import-export-posts-and-pages'); ?>
+									<h1><?php esc_html_e('Supercharge Your Data Sync with WPSyncSheets Pro!', 'import-export-posts-and-pages'); ?>
 									</h1>
 								</div>
 								<p class="text">
-									<?php esc_html_e('Sync posts and pages data with Google Sheets in real-time - effortlessly and accurately.', 'import-export-posts-and-pages'); ?>
+									<?php esc_html_e('Sync post and page data with Google Sheets in real time, effortlessly and accurately.', 'import-export-posts-and-pages'); ?>
 								</p>
 
 								<ul class="pro-features-content">
@@ -2097,13 +2302,21 @@ class IEPAP_Core_Plugin_Settings
 		try {
 			$iepap_core_google_settings = IEPAP_CORE_Setting::iepap_core_option('iepap_core_google_settings');
 			$settings = array();
-			foreach ($iepap_core_google_settings as $key => $value) {
+			foreach ((array) $iepap_core_google_settings as $key => $value) {
 				$settings[$key] = '';
 			}
 			IEPAP_CORE_Setting::iepap_core_update_option('iepap_core_google_settings', $settings);
 			IEPAP_CORE_Setting::iepap_core_update_option('iepap_core_google_accessToken', '');
+			// Match the Disconnect flow: forget the connected account and the saved connection mode.
+			delete_option( 'iepap_core_google_account_email' );
+			delete_option( 'iepap_core_oauth_mode' );
+			if ( method_exists( 'IEPAP_CORE_Google_API_Functions', 'iepap_core_reset_connection_cache' ) ) {
+				IEPAP_CORE_Google_API_Functions::iepap_core_reset_connection_cache();
+			}
 		} catch (Exception $e) {
-			echo esc_html('Message: ' . $e->getMessage());
+			/* translators: %s: Error message */
+			echo esc_html(sprintf(__('Error: %s', 'import-export-posts-and-pages'), $e->getMessage()));
+			wp_die();
 		}
 		echo 'successful';
 		wp_die();
@@ -2156,7 +2369,8 @@ class IEPAP_Core_Plugin_Settings
 				$change_items = preg_split('/\r\n|\r|\n/', $changes);
 				$change_items = array_filter(array_map('trim', $change_items));
 
-				$html_output .= '<h5><strong>' . esc_html('Version ' . $version) . "</strong></h5>\n<ol>\n";
+				/* translators: %s: Plugin version number */
+				$html_output .= '<h5><strong>' . sprintf(esc_html__('Version %s', 'import-export-posts-and-pages'), esc_html($version)) . "</strong></h5>\n<ol>\n";
 
 				foreach ($change_items as $item) {
 					// Remove leading '*' and trim the item.

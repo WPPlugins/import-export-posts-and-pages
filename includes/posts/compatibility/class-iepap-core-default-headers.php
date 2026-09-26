@@ -45,7 +45,7 @@ if ( ! class_exists( 'IEPAP_CORE_Default_Headers' ) ) :
 				'categories_ids' => 'Post Categories',
 				'tag_ids'        => 'Post Tags',
 				'comment_status' => 'Allow Comments',
-				'ping_status'    => 'Allow pingbacks & trackbacks',
+				'ping_status'    => 'Allow Pingbacks & Trackbacks',
 				'post_author'    => 'Post Author ID',
 				'post_author_display_name' => 'Post Author',
 			);
@@ -88,6 +88,10 @@ if ( ! class_exists( 'IEPAP_CORE_Default_Headers' ) ) :
 
 			$iepap_core_value   = '';
 			$iepap_core_post_id = $iepap_core_post->ID;
+
+			if ( isset( self::$iepap_core_headers[ $iepap_core_headers_name ] ) ) {
+				$iepap_core_headers_name = self::$iepap_core_headers[ $iepap_core_headers_name ];
+			}
 			
 			if ( 'Post Title' === (string) $iepap_core_headers_name ) {
 				$iepap_core_value = ucfirst( $iepap_core_post->post_title );
@@ -187,7 +191,7 @@ if ( ! class_exists( 'IEPAP_CORE_Default_Headers' ) ) :
 					// Optionally get full language object.
 					$lang_obj = PLL()->model->get_language($lang);					
 					// Get full polylang langues name.
-					$iepap_core_value = $lang_obj->name;					
+					$iepap_core_value = ( is_object( $lang_obj ) && isset( $lang_obj->name ) ) ? (string) $lang_obj->name : '';
 				}
 				return $iepap_core_value;
 			}
@@ -200,7 +204,7 @@ if ( ! class_exists( 'IEPAP_CORE_Default_Headers' ) ) :
 				}
 				return $iepap_core_value;
 			}
-			if ( 'Allow pingbacks & trackbacks' === (string) $iepap_core_headers_name ) {
+			if ( 'Allow Pingbacks & Trackbacks' === (string) $iepap_core_headers_name || 'Allow pingbacks & trackbacks' === (string) $iepap_core_headers_name ) {
 				$iepap_core_insert_val = $iepap_core_post->ping_status;
 				if ( 'open' === $iepap_core_insert_val ) {
 					$iepap_core_value = 'Yes';

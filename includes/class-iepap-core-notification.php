@@ -105,7 +105,7 @@ if ( ! class_exists( 'IEPAP_CORE_Notification' ) ) :
 			// 1296000 = 15 Days in seconds.
 			if ( ( time() - $activation_time > 1296000 ) && current_user_can( 'manage_options' ) ) :
 
-				wp_enqueue_style( 'iepap_core_lite_review_style', IEPAP_CORE_URL . 'assets/css/wpss-core-admin-review.css', array(), IEPAP_CORE_VERSION );
+				wp_enqueue_style( 'iepap_core_lite_review_style', IEPAP_CORE_URL . 'assets/css/iepap-core-admin-review.css', array(), IEPAP_CORE_VERSION );
 				add_action( 'admin_notices', array( $this, 'iepap_core_review_notice_message' ) );
 			endif;
 		}
@@ -178,15 +178,15 @@ if ( ! class_exists( 'IEPAP_CORE_Notification' ) ) :
 
 			<div class="wpss-core-review-notice notice ">
 				<div class="wpss-core-review-thumbnail">
-				<img src="<?php echo esc_url( IEPAP_CORE_URL . 'assets/images/logo.svg' ); ?>" alt="Inline Logo">
+				<img src="<?php echo esc_url( IEPAP_CORE_URL . 'assets/images/logo.svg' ); ?>" alt="<?php esc_attr_e( 'WPSyncSheets logo', 'import-export-posts-and-pages' ); ?>">
 				</div>
 				<div class="wpss-core-review-text">
-					<h3><?php esc_html_e( 'Leave A Review?', 'import-export-posts-and-pages' ); ?></h3>
-					<p><?php esc_html_e( 'We hope you\'ve enjoyed using Inline WPSyncSheets Lite For Core! Would you consider leaving us a review on WordPress.org?', 'import-export-posts-and-pages' ); ?></p>
+					<h3><?php esc_html_e( 'Leave a Review?', 'import-export-posts-and-pages' ); ?></h3>
+					<p><?php esc_html_e( 'We hope you\'ve enjoyed using Import Export Posts and Pages! Would you consider leaving us a review on WordPress.org?', 'import-export-posts-and-pages' ); ?></p>
 					<ul class="wpss-core-review-ul">
 						<li><a href="https://wordpress.org/support/plugin/import-export-posts-and-pages/reviews/" target="_blank" rel="noopener noreferrer"><span class="dashicons dashicons-external"></span><?php esc_html_e( 'Sure! I\'d love to!', 'import-export-posts-and-pages' ); ?></a></li>
 						<li><a href="<?php echo esc_url( $dismiss_url ); ?>"><span class="dashicons dashicons-smiley"></span><?php esc_html_e( 'I\'ve already left a review', 'import-export-posts-and-pages' ); ?></a></li>
-						<li><a href="<?php echo esc_url( $later_url ); ?>"><span class="dashicons dashicons-calendar-alt"></span><?php esc_html_e( 'Maybe Later', 'import-export-posts-and-pages' ); ?></a></li>
+						<li><a href="<?php echo esc_url( $later_url ); ?>"><span class="dashicons dashicons-calendar-alt"></span><?php esc_html_e( 'Maybe later', 'import-export-posts-and-pages' ); ?></a></li>
 						<li><a href="<?php echo esc_url( $dismiss_url ); ?>"><span class="dashicons dashicons-dismiss"></span><?php esc_html_e( 'Never show again', 'import-export-posts-and-pages' ); ?></a></li>
 					</ul>
 				</div>

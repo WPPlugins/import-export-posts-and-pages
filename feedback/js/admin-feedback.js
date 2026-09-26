@@ -3,7 +3,13 @@
         let plugin_name = 'import-export-posts-and-pages';
         let plugin_slug = 'import-export-posts-and-pages';
         const ajaxAction = window.iepapCoreFeedback && window.iepapCoreFeedback.ajaxAction ? window.iepapCoreFeedback.ajaxAction : 'iepap_core_submit_deactivation_response';
-        const $target = $('#the-list').find('[data-slug="' + plugin_name + '"] span.deactivate a');
+        const i18n = $.extend({
+            clarification: 'We would appreciate further clarification.',
+            consent: 'Please provide your consent to proceed.',
+            deactivating: 'Deactivating...',
+            deactivated: 'Deactivated'
+        }, window.iepapCoreFeedback && window.iepapCoreFeedback.i18n ? window.iepapCoreFeedback.i18n : {});
+        const $target =$('#the-list').find('[data-slug="' + plugin_name + '"] span.deactivate a');
         const plugin_deactivate_link = $target.attr('href');
 
         $($target).on('click', function(event) {
@@ -58,26 +64,30 @@
         $(document).on('click', '#' + plugin_slug + '-plugin-submitNdeactivate.' + plugin_slug, function(event) {
             let nonce = $("input[name='"+ plugin_slug +"-wpnonce']").val();
             let reason = $('.' + plugin_slug + '-deactivate-feedback-dialog-input:checked').val();
-            let errormessage = '';
+            let errormessage = [];
             if(reason == undefined){
                 //errormessage = '<p class="">Please choose a reason to deactivate the plugin.</p>';
             }
             let message = '';            
 
             if (reason != undefined && reason.length > 0 && $('textarea[name="reason_' + reason + '"]').length > 0) {
-                if ($('textarea.wpsyncsheets-for-core-feedback-text[name="reason_' + reason + '"]').val() == '') {
-                    errormessage += '<p class="">We would appreciate further clarification.</p>';
+                if (String($('textarea.' + plugin_slug + '-feedback-text[name="reason_' + reason + '"]').val() || '').trim() == '') {
+                    errormessage.push(i18n.clarification);
                 } else {
-                    message = $('textarea.wpsyncsheets-for-core-feedback-text[name="reason_' + reason + '"]').val();
+                    message = $('textarea.' + plugin_slug + '-feedback-text[name="reason_' + reason + '"]').val();
                 }
             }
 
-            if (! $('#' + plugin_slug + '-GDPR-data-notice').is(":checked") ){
-                errormessage += '<p class="">Please provide your consent to proceed.</p>';
+            let consent = $('#' + plugin_slug + '-GDPR-data-notice').is(":checked");
+            if (! consent ){
+                errormessage.push(i18n.consent);
             }
 
-            if(errormessage){
-                $('.' + plugin_slug + '-required-field-messages').html(errormessage);
+            if(errormessage.length){
+                let $messages = $('.' + plugin_slug + '-required-field-messages').empty();
+                $.each(errormessage, function(index, text) {
+                    $messages.append($('<p class=""></p>').text(text));
+                });
                 return false;
             }
 
@@ -89,9 +99,10 @@
                     '_wpnonce': nonce,
                     'reason': reason,
                     'message': message,
+                    'consent': consent ? '1' : '',
                 },
                 beforeSend: function(data) {
-                    $('#' + plugin_slug + '-plugin-submitNdeactivate').text('Deactivating...');
+                    $('#' + plugin_slug + '-plugin-submitNdeactivate').text(i18n.deactivating);
                     $('#' + plugin_slug + '-plugin-submitNdeactivate').attr('id', 'deactivating-plugin');
                     $('#' + plugin_slug + '-loader-wrapper').show();
                     $('#' + plugin_slug + '-plugin-skipNdeactivate').remove();
@@ -99,14 +110,19 @@
                 success: function(res) {
                     $('#' + plugin_slug + '-loader-wrapper').hide();
                     window.location = plugin_deactivate_link;
-                    $('#deactivating-plugin').text('Deactivated');
+                    $('#deactivating-plugin').text(i18n.deactivated);
+                },
+                error: function() {
+                    // Sending feedback failed; do not block deactivation.
+                    $('#' + plugin_slug + '-loader-wrapper').hide();
+                    window.location = plugin_deactivate_link;
                 }
             })
 
         });
 
         $(document).on('click', '#' + plugin_slug + '-plugin-skipNdeactivate.' + plugin_slug , function() {
-            $('#' + plugin_slug + '-plugin-skipNdeactivate').text('Deactivating...');
+            $('#' + plugin_slug + '-plugin-skipNdeactivate').text(i18n.deactivating);
             $('#' + plugin_slug + '-plugin-skipNdeactivate').attr('id', 'deactivating-plugin');            
             window.location = plugin_deactivate_link;
         });

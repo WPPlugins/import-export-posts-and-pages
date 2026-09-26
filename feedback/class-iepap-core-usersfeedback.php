@@ -52,6 +52,12 @@ class IEPAP_CORE_UsersFeedback
 				'iepapCoreFeedback',
 				array(
 					'ajaxAction' => $this->ajax_action,
+					'i18n'       => array(
+						'clarification' => __( 'We would appreciate further clarification.', 'import-export-posts-and-pages' ),
+						'consent'       => __( 'Please provide your consent to proceed.', 'import-export-posts-and-pages' ),
+						'deactivating'  => __( 'Deactivating...', 'import-export-posts-and-pages' ),
+						'deactivated'   => __( 'Deactivated', 'import-export-posts-and-pages' ),
+					),
 				)
 			);
 			wp_enqueue_style(
@@ -98,7 +104,7 @@ class IEPAP_CORE_UsersFeedback
 					<div id="<?php echo esc_attr($this->plugin_slug); ?>-loader-wrapper">
 						<div class="<?php echo esc_attr($this->plugin_slug); ?>-loader-container">
 							<img class="<?php echo esc_attr($this->plugin_slug); ?>-preloader"
-								src="<?php echo esc_url($this->plugin_url . 'feedback/images/preloader.gif'); ?>">
+								src="<?php echo esc_url($this->plugin_url . 'feedback/images/preloader.gif'); ?>" alt="">
 						</div>
 					</div>
 					<div id="<?php echo esc_attr($this->plugin_slug); ?>-form-wrapper"
@@ -140,7 +146,7 @@ class IEPAP_CORE_UsersFeedback
 								<label
 									for="<?php echo esc_attr($this->plugin_slug); ?>-GDPR-data-notice"><?php echo esc_html__('I consent to WPSyncSheets plugins collecting all the information I submit through this form and using it to respond to my inquiry.', 'import-export-posts-and-pages'); ?></label>
 								<div class="<?php echo esc_attr($this->plugin_slug); ?>-uninstall-feedback-privacy-policy">
-									<?php echo esc_html__('We value your feedback and do not collect personal data.', 'import-export-posts-and-pages'); ?>
+									<?php echo esc_html__('Your feedback, admin email address and site URL will be sent to WPSyncSheets so we can respond.', 'import-export-posts-and-pages'); ?>
 									<a href="<?php echo esc_url('https://www.wpsyncsheets.com/privacy-policy/'); ?>"
 										target="_blank"><?php echo esc_html__('Privacy Policy', 'import-export-posts-and-pages'); ?></a>
 								</div>
@@ -168,6 +174,10 @@ class IEPAP_CORE_UsersFeedback
 
 		if ( ! isset( $_POST['_wpnonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['_wpnonce'] ) ), 'iepap_core_deactivate_feedback_nonce' ) ) {
 			wp_send_json_error( array( 'message' => esc_html__( 'Invalid nonce.', 'import-export-posts-and-pages' ) ), 403 );
+		}
+
+		if ( empty( $_POST['consent'] ) || '1' !== sanitize_text_field( wp_unslash( $_POST['consent'] ) ) ) {
+			wp_send_json_error( array( 'message' => esc_html__( 'Please provide your consent to proceed.', 'import-export-posts-and-pages' ) ), 400 );
 		}
 
 		$reason = isset( $_POST['reason'] ) ? sanitize_text_field( wp_unslash( $_POST['reason'] ) ) : '';
@@ -208,24 +218,24 @@ class IEPAP_CORE_UsersFeedback
 	{
 		$deactivate_reasons = array(
 			'didnt_work_as_expected' => array(
-				'title' => esc_html__('The plugin didn\'t work as expected', 'import-export-posts-and-pages'),
-				'input_placeholder' => esc_html__('What did you expect?', 'import-export-posts-and-pages'),
+				'title' => __('The plugin didn\'t work as expected', 'import-export-posts-and-pages'),
+				'input_placeholder' => __('What did you expect?', 'import-export-posts-and-pages'),
 			),
 			'found_a_better_plugin' => array(
-				'title' => esc_html__('I found a better plugin', 'import-export-posts-and-pages'),
-				'input_placeholder' => esc_html__('Please share which plugin', 'import-export-posts-and-pages'),
+				'title' => __('I found a better plugin', 'import-export-posts-and-pages'),
+				'input_placeholder' => __('Please tell us which plugin', 'import-export-posts-and-pages'),
 			),
 			'couldnt_get_the_plugin_to_work' => array(
-				'title' => esc_html__('The plugin is not working', 'import-export-posts-and-pages'),
-				'input_placeholder' => esc_html__('Please share your issue. So we can fix that for other users.', 'import-export-posts-and-pages'),
+				'title' => __('The plugin is not working', 'import-export-posts-and-pages'),
+				'input_placeholder' => __('Please describe the issue so we can fix it for other users.', 'import-export-posts-and-pages'),
 			),
 			'temporary_deactivation' => array(
-				'title' => esc_html__('It\'s a temporary deactivation', 'import-export-posts-and-pages'),
+				'title' => __('It\'s a temporary deactivation', 'import-export-posts-and-pages'),
 				'input_placeholder' => '',
 			),
 			'other' => array(
-				'title' => esc_html__('Other', 'import-export-posts-and-pages'),
-				'input_placeholder' => esc_html__('Please share the reason', 'import-export-posts-and-pages'),
+				'title' => __('Other', 'import-export-posts-and-pages'),
+				'input_placeholder' => __('Please share the reason', 'import-export-posts-and-pages'),
 			),
 		);
 		return $deactivate_reasons;

@@ -3184,3 +3184,823 @@ ul.video-link-grid { list-style: disc;margin-left: 15px; }
 .whatsNew-block .changeLog-conntent br {
 	display: none;
 }
+
+/* Card Container Box Improvements on settings page */
+.wpsslwp-settings-connection-container {
+	padding: 2rem 3rem !important;
+	background: #fff !important;
+	border: none !important;
+	border-radius: 8px !important;
+	margin-top: 10px !important;
+	margin-bottom: 30px !important;
+	box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05) !important;
+	width: 100% !important;
+	max-width: 100% !important;
+	box-sizing: border-box !important;
+}
+
+/* Copy URL Table alignment within container */
+.wpsslwp-settings-connection-container .copy-url-table {
+	display: block !important;
+	border-top: 1px solid #e2e8f0 !important;
+	border-bottom: none !important;
+	padding: 25px 0 0 !important;
+	margin-top: 25px !important;
+	background: transparent !important;
+	box-shadow: none !important;
+}
+
+.wpsslwp-settings-connection-container .copy-url-table ul {
+	list-style: none !important;
+	padding-left: 0 !important;
+	margin: 0 !important;
+}
+
+.wpsslwp-settings-connection-container .copy-url-table ul li {
+	margin-bottom: 20px !important;
+	list-style: none !important;
+}
+
+.wpsslwp-settings-connection-container .copy-url-table ul li:last-child {
+	margin-bottom: 0 !important;
+}
+
+.wpsslwp-settings-connection-container .copy-url-table ul li label {
+	font-weight: 600 !important;
+	color: #475569 !important;
+	margin-bottom: 8px !important;
+	display: block !important;
+	font-size: 14px !important;
+}
+
+#googleapi-settings .copy-url-text {
+	display: flex !important;
+	align-items: center !important;
+	gap: 10px !important;
+}
+
+#googleapi-settings .copy-url-text span:first-child {
+	font-size: 14px !important;
+	font-weight: 500 !important;
+	color: #334155 !important;
+}
+
+#googleapi-settings .copy-url-text .copy-icon {
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	padding: 2px 8px !important;
+	background: transparent !important;
+	border: none !important;
+	cursor: pointer !important;
+	box-shadow: none !important;
+	height: auto !important;
+	min-height: auto !important;
+	width: auto !important;
+	min-width: auto !important;
+	margin: 0 !important;
+	position: relative !important;
+}
+
+#googleapi-settings .copy-url-text .copy-icon:hover {
+	background: transparent !important;
+	border-color: transparent !important;
+}
+
+#googleapi-settings .copy-url-text .copy-icon svg {
+	width: 14px !important;
+	height: 16px !important;
+	display: block !important;
+}
+
+#googleapi-settings .copy-url-text .copy-icon .tooltip-text {
+	background: #4169E1 !important;
+	border-radius: 5px !important;
+	color: #fff !important;
+	font-size: 11px !important;
+	font-weight: 500 !important;
+	left: 50% !important;
+	line-height: 16px !important;
+	opacity: 0;
+	padding: 5px 12px !important;
+	position: absolute !important;
+	top: -38px !important;
+	transform: translateX(-50%) !important;
+	transition: opacity 0.3s ease, visibility 0.3s ease !important;
+	width: max-content !important;
+	z-index: 999 !important;
+	visibility: hidden;
+	pointer-events: none !important;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15) !important;
+	text-shadow: none !important;
+	text-transform: none !important;
+	letter-spacing: normal !important;
+}
+
+#googleapi-settings .copy-url-text .copy-icon .tooltip-text:before {
+	border-left: 5px solid transparent !important;
+	border-right: 5px solid transparent !important;
+	border-top: 5px solid #4169E1 !important;
+	content: "" !important;
+	left: 50% !important;
+	position: absolute !important;
+	top: 100% !important;
+	transform: translateX(-50%) !important;
+}
+
+#googleapi-settings .copy-url-text .copy-icon:hover .tooltip-text {
+	opacity: 1 !important;
+	visibility: visible !important;
+}
+
+.iepap_core_headers li span.ui-icon.disabled-pro-version,
+.sortable-headers-list li span.ui-icon.disabled-pro-version,
+#iepap-core-sortable li span.ui-icon.disabled-pro-version,
+#user-sortable li span.ui-icon.disabled-pro-version {
+	cursor: not-allowed !important;
+}
+
+.iepap-core-nav-top .navtablinks.disabled,
+.iepap-core-nav-top .navtablinks:disabled,
+.iepap-core-header-menu .navtablinks.disabled,
+.iepap-core-header-menu .navtablinks:disabled {
+	cursor: not-allowed !important;
+	opacity: 0.55 !important;
+}
+
+.iepap-core-nav-top .navtablinks.disabled:hover,
+.iepap-core-nav-top .navtablinks:disabled:hover,
+.iepap-core-header-menu .navtablinks.disabled:hover,
+.iepap-core-header-menu .navtablinks:disabled:hover {
+	background: transparent !important;
+	color: inherit !important;
+}
+
+.iepap-core-settings-disabled-wrap {
+	cursor: not-allowed !important;
+	position: relative !important;
+}
+
+.iepap-core-settings-disabled-wrap button,
+.iepap-core-settings-disabled-wrap .navtablinks {
+	cursor: not-allowed !important;
+	pointer-events: none !important;
+}
+
+#googleapi-settings .wpsslwp-settings-connection-container {
+	background: #ffffff !important;
+	border: 0 !important;
+	border-radius: 0 !important;
+	box-shadow: none !important;
+	box-sizing: border-box !important;
+	max-width: none !important;
+	padding: 28px 40px !important;
+}
+
+#googleapi-settings .wpsslwp-connection-status {
+	align-items: center !important;
+	border-radius: 999px !important;
+	display: inline-flex !important;
+	font-size: 14px !important;
+	gap: 9px !important;
+	line-height: 20px !important;
+	margin-bottom: 18px !important;
+	padding: 8px 16px !important;
+	width: auto !important;
+}
+
+#googleapi-settings .wpsslwp-connection-status.connected {
+	background: #ecfdf5 !important;
+	color: #047857 !important;
+}
+
+#googleapi-settings .wpsslwp-connection-status.ready {
+	background: #eff6ff !important;
+	color: #2563eb !important;
+}
+
+#googleapi-settings .wpsslwp-connection-status.disconnected {
+	background: #f8fafc !important;
+	color: #475569 !important;
+}
+
+#googleapi-settings .status-indicator {
+	background: currentColor !important;
+	border-radius: 50% !important;
+	display: inline-block !important;
+	height: 9px !important;
+	width: 9px !important;
+}
+
+#googleapi-settings .wpsslwp-connected-account-info {
+	align-items: center !important;
+	background: transparent !important;
+	border: 0 !important;
+	border-radius: 0 !important;
+	display: flex !important;
+	flex-wrap: wrap !important;
+	gap: 8px !important;
+	margin-top: 2px !important;
+	padding: 0 !important;
+}
+
+#googleapi-settings .wpsslwp-account-email-label {
+	color: #64748b !important;
+	font-size: 13px !important;
+	font-weight: 500 !important;
+}
+
+#googleapi-settings .wpsslwp-account-email {
+	color: #0f172a !important;
+	font-size: 14px !important;
+	font-weight: 500 !important;
+}
+
+#googleapi-settings .wpsslwp-api-actions {
+	display: flex !important;
+	gap: 14px !important;
+	margin: 28px 0 !important;
+}
+
+#googleapi-settings #wpsslwp-api-reset {
+	background: #ffffff !important;
+	border: 1px solid #fca5a5 !important;
+	border-radius: 6px !important;
+	color: #dc2626 !important;
+	font-size: 14px !important;
+	font-weight: 500 !important;
+	min-height: 42px !important;
+	padding: 9px 22px !important;
+}
+
+#googleapi-settings .wpsslwp-step-help {
+	border-top: 1px solid #e2e8f0 !important;
+	margin: 34px 0 26px !important;
+	padding: 24px 0 0 !important;
+}
+
+#googleapi-settings .copy-url-table {
+	border-top: 1px solid #e2e8f0 !important;
+	margin: 0 40px !important;
+	padding: 24px 0 0 !important;
+}
+
+#googleapi-settings .iepap-core-top-subtext .generalSetting-left h4,
+#googleapi-settings .wpsslwp-step-help h4,
+#googleapi-settings .copy-url-table ul li label {
+	font-weight: 500 !important;
+}
+
+#googleapi-settings .wpsslwp-step-help {
+	background: #f8fafc !important;
+	border: 1px solid #dbe4ee !important;
+	border-radius: 8px !important;
+	box-sizing: border-box !important;
+	margin: 34px 0 28px !important;
+	padding: 20px 24px !important;
+	width: 100% !important;
+}
+
+#googleapi-settings .wpsslwp-step-help h4 {
+	color: #0f172a !important;
+	font-size: 16px !important;
+	line-height: 22px !important;
+	margin: 0 0 6px !important;
+}
+
+#googleapi-settings .wpsslwp-step-help p {
+	color: #64748b !important;
+	font-size: 14px !important;
+	line-height: 22px !important;
+	margin: 0 !important;
+}
+
+#googleapi-settings .copy-url-table {
+	border-top: 1px solid #e2e8f0 !important;
+	margin: 0 40px !important;
+	max-width: none !important;
+	padding: 26px 0 0 !important;
+}
+
+#googleapi-settings .copy-url-table ul {
+	display: block !important;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+
+#googleapi-settings .copy-url-table ul li {
+	align-items: flex-start !important;
+	display: flex !important;
+	flex-direction: column !important;
+	gap: 10px !important;
+	justify-content: flex-start !important;
+	margin: 0 0 26px !important;
+	padding: 0 !important;
+	width: 100% !important;
+}
+
+#googleapi-settings .copy-url-table ul li label {
+	color: #475569 !important;
+	display: block !important;
+	font-size: 14px !important;
+	line-height: 20px !important;
+	margin: 0 !important;
+	min-width: 0 !important;
+	text-align: left !important;
+	width: auto !important;
+}
+
+#googleapi-settings .copy-url-text {
+	align-items: center !important;
+	display: inline-flex !important;
+	gap: 12px !important;
+	justify-content: flex-start !important;
+	margin: 0 !important;
+	max-width: 100% !important;
+	padding: 0 !important;
+	width: auto !important;
+}
+
+#googleapi-settings .copy-url-text span:first-child {
+	color: #0f172a !important;
+	font-size: 14px !important;
+	line-height: 22px !important;
+	overflow-wrap: anywhere !important;
+	word-break: break-word !important;
+}
+
+#googleapi-settings .wpsslwp-connection-status.connected {
+	background: #ecfdf5 !important;
+	color: #047857 !important;
+	gap: 8px !important;
+	padding: 8px 18px !important;
+}
+
+#googleapi-settings .wpsslwp-connection-status.connected .status-indicator {
+	background: #10b981 !important;
+	height: 7px !important;
+	width: 7px !important;
+}
+
+#googleapi-settings .copy-url-table {
+	margin: 0 !important;
+	padding: 26px 50px 0 !important;
+}
+
+#googleapi-settings .copy-url-table ul,
+#googleapi-settings .copy-url-table ul li {
+	box-sizing: border-box !important;
+	width: 100% !important;
+}
+
+#googleapi-settings .copy-url-table ul li label,
+#googleapi-settings .copy-url-table .copy-url-text {
+	margin-left: 0 !important;
+	padding-left: 0 !important;
+	text-align: left !important;
+}
+
+#googleapi-settings .copy-url-table .copy-url-text {
+	display: flex !important;
+	width: 100% !important;
+}
+
+/* WPForms parity for Core API Integration tab */
+.vertical-tabs #googleapi-settings .wpsslwp-settings-connection-container > h2 {
+	margin: 0 0 8px !important;
+	font-size: 22px !important;
+	color: #1e293b !important;
+	font-weight: 500 !important;
+}
+
+.vertical-tabs #googleapi-settings .wpsslwp-settings-connection-container > p {
+	margin: 0 0 20px !important;
+	color: #64748b !important;
+	font-size: 14px !important;
+	line-height: 1.5 !important;
+}
+
+
+.vertical-tabs #googleapi-settings .wpsslwp-settings-connection-container {
+	background: #fff !important;
+	border: none !important;
+	border-radius: 0 !important;
+	box-shadow: none !important;
+	box-sizing: border-box !important;
+	margin: 0 !important;
+	max-width: none !important;
+	padding: 28px 30px !important;
+	width: 100% !important;
+}
+
+.vertical-tabs #googleapi-settings .wpsslwp-wizard-alert.error {
+	background: #fef2f2 !important;
+	border: 1px solid #fca5a5 !important;
+	border-radius: 6px !important;
+	color: #991b1b !important;
+	margin: 0 0 20px !important;
+	padding: 12px 14px !important;
+}
+
+.vertical-tabs #googleapi-settings .wpsslwp-connection-status {
+	align-items: center !important;
+	border-radius: 20px !important;
+	display: inline-flex !important;
+	font-size: 13px !important;
+	font-weight: 600 !important;
+	gap: 8px !important;
+	line-height: 1.5 !important;
+	margin: 0 0 16px !important;
+	padding: 6px 14px !important;
+	width: auto !important;
+}
+
+.vertical-tabs #googleapi-settings .wpsslwp-connection-status.connected {
+	background: #ecfdf5 !important;
+	border: 1px solid #a7f3d0 !important;
+	color: #065f46 !important;
+}
+
+.vertical-tabs #googleapi-settings .wpsslwp-connection-status.ready {
+	background: #eff6ff !important;
+	border: 1px solid #bfdbfe !important;
+	color: #1e40af !important;
+}
+
+.vertical-tabs #googleapi-settings .wpsslwp-connection-status.disconnected,
+.vertical-tabs #googleapi-settings .wpsslwp-connection-status.error {
+	background: #fef2f2 !important;
+	border: 1px solid #fecaca !important;
+	color: #991b1b !important;
+}
+
+.vertical-tabs #googleapi-settings .status-indicator {
+	border-radius: 50% !important;
+	display: inline-block !important;
+	flex: 0 0 8px !important;
+	height: 8px !important;
+	width: 8px !important;
+}
+
+.vertical-tabs #googleapi-settings .wpsslwp-connection-status.connected .status-indicator {
+	background: #10b981 !important;
+}
+
+.vertical-tabs #googleapi-settings .wpsslwp-connection-status.ready .status-indicator {
+	background: #3b82f6 !important;
+}
+
+.vertical-tabs #googleapi-settings .wpsslwp-connection-status.disconnected .status-indicator,
+.vertical-tabs #googleapi-settings .wpsslwp-connection-status.error .status-indicator {
+	background: #ef4444 !important;
+}
+
+.vertical-tabs #googleapi-settings .wpsslwp-connected-account-info {
+	align-items: center !important;
+	color: #475569 !important;
+	display: flex !important;
+	font-size: 14px !important;
+	gap: 6px !important;
+	line-height: 1.5 !important;
+	margin: 0 0 16px !important;
+}
+
+.vertical-tabs #googleapi-settings .wpsslwp-account-email-label {
+	color: #64748b !important;
+	font-weight: 500 !important;
+}
+
+.vertical-tabs #googleapi-settings .wpsslwp-account-email {
+	color: #0f172a !important;
+	font-weight: 500 !important;
+	word-break: break-all !important;
+}
+
+.vertical-tabs #googleapi-settings .wpsslwp-api-actions {
+	align-items: center !important;
+	display: flex !important;
+	flex-direction: row !important;
+	justify-content: flex-start !important;
+	flex-wrap: wrap !important;
+	gap: 12px !important;
+	margin: 0 !important;
+}
+
+.vertical-tabs #googleapi-settings #iepap-core-manual-setup-section .wpsslwp-api-actions {
+	margin-top: 20px !important;
+}
+
+.vertical-tabs #googleapi-settings .wpsslwp-advanced-toggle-container {
+	border-top: 1px solid #e2e8f0 !important;
+	margin: 24px 0 0 !important;
+	padding: 20px 0 0 !important;
+	text-align: left !important;
+}
+
+.vertical-tabs #googleapi-settings .wpsslwp-advanced-toggle-container h4,
+.vertical-tabs #googleapi-settings .wpsslwp-step-help h4 {
+	color: #1e293b !important;
+	font-size: 15px !important;
+	font-weight: 600 !important;
+	line-height: 22px !important;
+	margin: 0 0 6px !important;
+}
+
+.vertical-tabs #googleapi-settings .wpsslwp-advanced-toggle-container p,
+.vertical-tabs #googleapi-settings .wpsslwp-step-help p {
+	color: #64748b !important;
+	font-size: 13px !important;
+	line-height: 1.5 !important;
+	margin: 0 0 14px !important;
+}
+
+.vertical-tabs #googleapi-settings .wpsslwp-form-group {
+	margin: 0 0 16px !important;
+	max-width: 500px !important;
+	text-align: left !important;
+}
+
+.vertical-tabs #googleapi-settings .wpsslwp-form-group label {
+	color: #374151 !important;
+	display: block !important;
+	font-size: 13px !important;
+	font-weight: 600 !important;
+	line-height: 20px !important;
+	margin: 0 0 6px !important;
+}
+
+.vertical-tabs #googleapi-settings .wpsslwp-form-group input[type="text"],
+.vertical-tabs #googleapi-settings .wpsslwp-form-group input[type="password"] {
+	background: #fff !important;
+	border: 1px solid #d1d5db !important;
+	border-radius: 6px !important;
+	box-shadow: none !important;
+	box-sizing: border-box !important;
+	color: #334155 !important;
+	font-size: 14px !important;
+	line-height: 1.5 !important;
+	max-width: 500px !important;
+	height: 40px !important;
+	min-height: 40px !important;
+	padding: 8px 12px !important;
+	width: 100% !important;
+}
+
+.vertical-tabs #googleapi-settings .wpsslwp-form-group input:focus {
+	border-color: #3b82f6 !important;
+	box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15) !important;
+	outline: none !important;
+}
+
+.vertical-tabs #googleapi-settings .wpsslwp-form-group input[disabled] {
+	background: #f8fafc !important;
+	color: #334155 !important;
+	opacity: 1 !important;
+}
+
+.vertical-tabs #googleapi-settings .wpsslwp-step-help {
+	background: transparent !important;
+	border: none !important;
+	border-top: 1px solid #e2e8f0 !important;
+	border-radius: 0 !important;
+	box-sizing: border-box !important;
+	margin: 24px 0 20px !important;
+	padding: 24px 0 0 !important;
+	width: 100% !important;
+}
+
+.vertical-tabs #googleapi-settings .wpsslwp-step-help p {
+	margin: 0 !important;
+}
+
+.vertical-tabs #googleapi-settings .wpsslwp-step-help a {
+	color: #2563eb !important;
+	text-decoration: none !important;
+}
+
+.vertical-tabs #googleapi-settings .wpsslwp-step-help a:hover {
+	text-decoration: underline !important;
+}
+
+.vertical-tabs #googleapi-settings .copy-url-table {
+	border: none !important;
+	display: block !important;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+
+.vertical-tabs #googleapi-settings .copy-url-table ul {
+	display: block !important;
+	list-style: none !important;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+
+.vertical-tabs #googleapi-settings .copy-url-table ul li {
+	color: #383e46 !important;
+	display: block !important;
+	font-size: 13px !important;
+	margin: 0 0 16px !important;
+	padding: 0 !important;
+	width: 100% !important;
+}
+
+.vertical-tabs #googleapi-settings .copy-url-table ul li label {
+	color: #64748b !important;
+	display: block !important;
+	font-size: 13px !important;
+	font-weight: 600 !important;
+	margin: 0 0 6px !important;
+	text-align: left !important;
+	width: auto !important;
+}
+
+.vertical-tabs #googleapi-settings .copy-url-table ul li:last-child {
+	margin-bottom: 0 !important;
+}
+
+.vertical-tabs #googleapi-settings .copy-url-text {
+	align-items: center !important;
+	display: flex !important;
+	gap: 8px !important;
+	justify-content: flex-start !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	width: auto !important;
+}
+
+.vertical-tabs #googleapi-settings .copy-url-text span:first-child {
+	background: none !important;
+	border: none !important;
+	border-radius: 0 !important;
+	color: #383e46 !important;
+	font-size: 14px !important;
+	font-weight: 500 !important;
+	min-width: 0 !important;
+	padding: 0 !important;
+	word-break: break-all !important;
+}
+
+.vertical-tabs #googleapi-settings .copy-icon {
+	align-items: center !important;
+	background: none !important;
+	border: none !important;
+	border-radius: 0 !important;
+	cursor: pointer !important;
+	display: inline-flex !important;
+	flex-shrink: 0 !important;
+	justify-content: center !important;
+	line-height: 1 !important;
+	padding: 2px 4px !important;
+	position: relative !important;
+	width: auto !important;
+}
+
+.vertical-tabs #googleapi-settings #iepap-core-api-reset,
+.vertical-tabs #googleapi-settings #iepap-core-api-reset-manual,
+.vertical-tabs #googleapi-settings #wpsslwp-api-reset,
+.vertical-tabs #googleapi-settings #wpsslwp-api-reset-manual {
+	align-items: center !important;
+	background-color: #fff !important;
+	border: 1px solid #fca5a5 !important;
+	border-radius: 6px !important;
+	box-shadow: none !important;
+	color: #dc2626 !important;
+	display: inline-flex !important;
+	font-size: 14px !important;
+	font-weight: 500 !important;
+	justify-content: center !important;
+	line-height: 1.4 !important;
+	min-height: 42px !important;
+	min-width: 146px !important;
+	padding: 9px 22px !important;
+	text-decoration: none !important;
+}
+
+.vertical-tabs #googleapi-settings #iepap-core-api-reset:hover,
+.vertical-tabs #googleapi-settings #iepap-core-api-reset-manual:hover,
+.vertical-tabs #googleapi-settings #wpsslwp-api-reset:hover,
+.vertical-tabs #googleapi-settings #wpsslwp-api-reset-manual:hover {
+	background-color: #fef2f2 !important;
+	border-color: #f87171 !important;
+	color: #b91c1c !important;
+}
+
+.vertical-tabs #googleapi-settings #iepap-core-toggle-to-manual,
+.vertical-tabs #googleapi-settings #iepap-core-toggle-to-direct {
+	-webkit-appearance: none !important;
+	align-items: center !important;
+	background: #fff !important;
+	border: 1px solid #cbd5e1 !important;
+	border-radius: 6px !important;
+	box-shadow: none !important;
+	box-sizing: border-box !important;
+	color: #475569 !important;
+	cursor: pointer !important;
+	display: inline-flex !important;
+	font-size: 14px !important;
+	font-weight: 500 !important;
+	justify-content: center !important;
+	line-height: 1.4 !important;
+	min-height: 42px !important;
+	margin: 0 !important;
+	max-width: 100% !important;
+	padding: 10px 20px !important;
+	text-align: center !important;
+	text-decoration: none !important;
+	text-shadow: none !important;
+	transition: all 0.2s ease !important;
+	white-space: normal !important;
+}
+
+.vertical-tabs #googleapi-settings #iepap-core-toggle-to-manual:hover,
+.vertical-tabs #googleapi-settings #iepap-core-toggle-to-direct:hover,
+.vertical-tabs #googleapi-settings #iepap-core-toggle-to-manual:focus,
+.vertical-tabs #googleapi-settings #iepap-core-toggle-to-direct:focus {
+	background: #f8fafc !important;
+	border-color: #94a3b8 !important;
+	color: #1e293b !important;
+	box-shadow: none !important;
+}
+
+.vertical-tabs #googleapi-settings #iepap-core-toggle-to-manual:focus-visible,
+.vertical-tabs #googleapi-settings #iepap-core-toggle-to-direct:focus-visible {
+	outline: 2px solid #2563eb !important;
+	outline-offset: 2px !important;
+}
+
+@media screen and (max-width: 600px) {
+	.vertical-tabs #googleapi-settings .wpsslwp-settings-connection-container {
+		padding: 24px 20px !important;
+	}
+
+	.vertical-tabs #googleapi-settings .wpsslwp-connected-account-info {
+		flex-wrap: wrap !important;
+		overflow-wrap: anywhere;
+	}
+}
+
+/* API Integration tab primary actions (styled like .iepap-core-button-primary; wizard CSS is not loaded on the settings page) */
+.vertical-tabs #googleapi-settings .wpsslwp-button-primary {
+	-webkit-appearance: none !important;
+	align-items: center !important;
+	background: var(--primary-color, #4169e1) !important;
+	border: 1px solid var(--primary-color, #4169e1) !important;
+	border-radius: 6px !important;
+	box-shadow: none !important;
+	box-sizing: border-box !important;
+	color: #fff !important;
+	cursor: pointer !important;
+	display: inline-flex !important;
+	font-size: 14px !important;
+	font-weight: 500 !important;
+	justify-content: center !important;
+	line-height: 1.4 !important;
+	margin: 0 !important;
+	min-height: 42px !important;
+	padding: 10px 20px !important;
+	text-decoration: none !important;
+	text-shadow: none !important;
+	white-space: normal !important;
+}
+
+.vertical-tabs #googleapi-settings .wpsslwp-button-primary:hover,
+.vertical-tabs #googleapi-settings .wpsslwp-button-primary:focus {
+	background: var(--hover-color, #547cf4) !important;
+	border-color: var(--hover-color, #547cf4) !important;
+	color: #fff !important;
+	outline: none !important;
+}
+
+.vertical-tabs #googleapi-settings .wpsslwp-button[disabled] {
+	cursor: not-allowed !important;
+	opacity: 0.7 !important;
+}
+
+/* Sheet headers are always enabled in the free version */
+.sheetHeaders-section #iepap-core-sortable li label,
+.sheetHeaders-section #iepap-core-sortable .checkbox-switch-new {
+	cursor: default;
+}
+/* Links inside notice messages (e.g. the documentation link in the Access not configured error) */
+.alert-messages .alert a:not(.close) {
+	color: inherit;
+	font-weight: 600;
+	text-decoration: underline;
+}
+
+.alert-messages .alert a:not(.close):hover,
+.alert-messages .alert a:not(.close):focus {
+	color: inherit;
+	text-decoration: none;
+}
+.alert-messages .alert .alert-message-text {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+/* Changelog drawer: keep the version heading indented on every line when it wraps.
+   The <strong> was inline, so its horizontal padding applied only to the first line. */
+.whatsNew-block .changeLog-conntent h5 strong {
+	display: block;
+	line-height: 1.35;
+}

@@ -1,0 +1,4884 @@
+/**
+ * WPSyncSheets Setup Wizard Stylesheet for WPSyncSheets Lite For Core
+ * Matches WPSyncSheets standard design system (Inter typography, floating card header, dynamic progress line)
+ */
+
+/* Setup Wizard Typography - Matching Inner Admin Settings */
+body.wpsyncsheets_lite_page_wpsyncsheets-for-core,
+body.toplevel_page_wpsyncsheets-for-core,
+body.admin_page_wpsyncsheets-for-core,
+body.dashboard_page_iepap-core-setup-wizard,
+.iepap-core-setup-wizard-overlay,
+.iepap-core-setup-wizard-overlay *,
+.iepap-core-setup-wizard-overlay input,
+.iepap-core-setup-wizard-overlay select,
+.iepap-core-setup-wizard-overlay button,
+.iepap-core-setup-wizard-overlay textarea {
+	font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+}
+
+:root {
+	--primary-color: #4169E1;
+	--secondary-color: #7B98EE;
+	--hover-color: #547CF4;
+	--fill-color: #4169E1;
+}
+
+/* ==========================================================================
+   Setup Wizard Wrapper & Container
+   ========================================================================== */
+/* Remove WordPress admin content left-padding and bottom-padding so wizard overlay is flush with sidebar */
+body.wpsyncsheets-wizard-active #wpcontent,
+body:has(.iepap-core-setup-wizard-overlay) #wpcontent,
+body:has(.wpsslwp-setup-wizard-overlay) #wpcontent,
+#wpcontent:has(.iepap-core-setup-wizard-overlay),
+#wpcontent:has(.wpsslwp-setup-wizard-overlay) {
+	padding-left: 0 !important;
+	background: #f8fafc;
+}
+
+body.wpsyncsheets-wizard-active #wpbody-content,
+body:has(.iepap-core-setup-wizard-overlay) #wpbody-content,
+body:has(.wpsslwp-setup-wizard-overlay) #wpbody-content {
+	padding-bottom: 0 !important;
+}
+
+.iepap-core-setup-wizard-overlay {
+	margin: 0;
+	padding: 16px 24px 24px 24px;
+	box-sizing: border-box;
+	background: #f8fafc;
+	min-height: calc(100vh - 40px);
+}
+
+.iepap-core-setup-wizard-container {
+	background: transparent;
+	border-radius: 0;
+	border: none;
+	box-shadow: none;
+	width: 100%;
+	max-width: 100%;
+	margin: 0 0 20px 0;
+	overflow: visible;
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+}
+
+/* ==========================================================================
+   Header Card (Standalone 3-Column Layout per SETUP_WIZARD_HEADER_GUIDE.md)
+   ========================================================================== */
+.iepap-core-setup-wizard-header {
+	background: #ffffff;
+	color: #1e293b;
+	padding: 20px 32px;
+	border: 1px solid #e2e8f0;
+	border-radius: 8px;
+	box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.05);
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	position: relative;
+	min-height: 90px;
+	box-sizing: border-box;
+}
+
+/* Brand Logo */
+.iepap-core-setup-wizard-brand {
+	display: flex;
+	align-items: center;
+	flex-shrink: 0;
+	position: relative;
+	z-index: 2;
+	max-width: 224px;
+}
+
+.iepap-core-setup-wizard-brand img.iepap-core-logo {
+	max-width: 100%;
+	height: auto;
+	margin: 0;
+	filter: none;
+	display: block;
+	vertical-align: top;
+}
+
+/* Stepper Navigation Wrapper (In-flow flex layout) */
+.iepap-core-setup-wizard-steps-wrapper {
+	flex: 1;
+	max-width: 900px;
+	margin: 0 auto;
+	padding: 0 10px;
+	position: relative;
+	box-sizing: border-box;
+	z-index: 1;
+}
+
+.iepap-core-setup-wizard-steps {
+	display: flex;
+	justify-content: space-between;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	position: relative;
+}
+
+/* Dynamic Connecting Line */
+.iepap-core-setup-wizard-progress-bar-container {
+	background: #e2e8f0;
+	border-radius: 2px;
+	height: 2px;
+	position: absolute;
+	top: 14px;
+	left: 7.14%;
+	right: 7.14%;
+	overflow: hidden;
+	z-index: 0;
+}
+
+.iepap-core-setup-wizard-progress-bar {
+	background: #2563eb;
+	height: 100%;
+	transition: width 0.4s ease;
+}
+
+/* Individual Step */
+.iepap-core-wizard-step {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 8px;
+	flex: 1;
+	position: relative;
+	z-index: 1;
+}
+
+.iepap-core-wizard-step .step-badge {
+	background: #ffffff;
+	color: #94a3b8;
+	border: 1.5px solid #cbd5e1;
+	border-radius: 50%;
+	width: 30px;
+	height: 30px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	font-size: 13px;
+	font-weight: 500;
+	transition: all 0.3s ease;
+	position: relative;
+	z-index: 2;
+}
+
+.iepap-core-wizard-step .step-label {
+	font-size: 13px;
+	font-weight: 500;
+	color: #475569;
+	text-align: center;
+	white-space: nowrap;
+	transition: all 0.3s ease;
+	letter-spacing: -0.1px;
+}
+
+/* Active Step */
+.iepap-core-wizard-step.active .step-badge {
+	background: #ffffff;
+	color: #0f172a;
+	border-color: #3b82f6;
+	box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.16);
+	font-weight: 600;
+}
+
+.iepap-core-wizard-step.active .step-label {
+	color: #0f172a;
+	font-weight: 600;
+}
+
+/* Completed Step */
+.iepap-core-wizard-step.completed .step-badge {
+	background: #ecfdf5 !important;
+	color: #047857 !important;
+	border-color: #10b981 !important;
+}
+
+.iepap-core-wizard-step.completed .step-badge svg {
+	stroke: #047857 !important;
+}
+
+.iepap-core-wizard-step.completed .step-label {
+	color: #334155;
+	font-weight: 500;
+}
+
+/* ==========================================================================
+   Header Action Links & Custom Blue Tooltips
+   ========================================================================== */
+.iepap-core-setup-wizard-header-actions {
+	display: flex;
+	align-items: center;
+	flex-shrink: 0;
+	position: relative;
+	z-index: 2;
+	margin: 0;
+	height: 32px;
+}
+
+/* Centered 24px vertical separator */
+.iepap-core-setup-wizard-header-actions::before {
+	content: '';
+	display: block;
+	width: 1px;
+	height: 24px;
+	background: #e2e8f0;
+	margin-right: 18px;
+}
+
+.iepap-core-wizard-action-links {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.iepap-core-wizard-action-links li {
+	margin: 0;
+	padding: 0;
+	position: relative;
+	display: flex;
+	align-items: center;
+}
+
+.iepap-core-wizard-action-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	border-radius: 6px;
+	color: #475569;
+	text-decoration: none;
+	transition: all 0.2s ease;
+	position: relative;
+	line-height: 1;
+	outline: none !important;
+	box-shadow: none !important;
+	border: none !important;
+}
+
+.iepap-core-wizard-action-btn:focus,
+.iepap-core-wizard-action-btn:focus-visible,
+.iepap-core-wizard-action-btn:active {
+	outline: none !important;
+	box-shadow: none !important;
+	border: none !important;
+}
+
+.iepap-core-wizard-action-btn svg {
+	display: block;
+	transition: transform 0.2s ease;
+}
+
+.iepap-core-wizard-action-btn svg path {
+	fill: #475569;
+	transition: fill 0.2s ease;
+}
+
+.iepap-core-wizard-action-btn:hover svg path {
+	fill: #2563eb;
+}
+
+.iepap-core-wizard-action-btn:hover svg {
+	transform: translateY(-1px);
+}
+
+/* Custom Blue Tooltip */
+.iepap-core-wizard-action-btn .tooltip-text {
+	position: absolute;
+	top: -38px;
+	left: 50%;
+	transform: translateX(-50%);
+	background: var(--primary-color, #4169E1);
+	color: #ffffff;
+	font-size: 12px;
+	font-weight: 500;
+	line-height: 16px;
+	padding: 5px 12px;
+	border-radius: 5px;
+	white-space: nowrap;
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+	transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+	z-index: 100;
+	box-shadow: 0 4px 10px rgba(65, 105, 225, 0.25);
+}
+
+.iepap-core-wizard-action-btn .tooltip-text::after {
+	content: '';
+	position: absolute;
+	top: 100%;
+	left: 50%;
+	transform: translateX(-50%);
+	border-left: 5px solid transparent;
+	border-right: 5px solid transparent;
+	border-top: 5px solid var(--primary-color, #4169E1);
+}
+
+.iepap-core-wizard-action-btn:hover .tooltip-text {
+	opacity: 1;
+	visibility: visible;
+	transform: translateX(-50%) translateY(-2px);
+}
+
+
+/* ==========================================================================
+   Change Log Slide-over Drawer & Backdrop
+   ========================================================================== */
+.whatsNew-backdrop {
+	position: fixed !important;
+	top: 32px !important;
+	left: 0 !important;
+	right: 0 !important;
+	bottom: 0 !important;
+	background: rgba(15, 23, 42, 0.4) !important;
+	z-index: 99998 !important;
+	opacity: 0 !important;
+	visibility: hidden !important;
+	transition: opacity 0.3s ease, visibility 0.3s ease !important;
+}
+
+.whatsNew-backdrop.active {
+	opacity: 1 !important;
+	visibility: visible !important;
+}
+
+.whatsNew-block {
+	background: #ffffff !important;
+	text-align: left !important;
+	position: fixed !important;
+	top: 32px !important;
+	right: 0 !important;
+	bottom: 0 !important;
+	height: calc(100vh - 32px) !important;
+	width: 440px !important;
+	max-width: 90vw !important;
+	z-index: 99999 !important;
+	padding: 0 !important;
+	box-shadow: -4px 0 25px rgba(0, 0, 0, 0.15) !important;
+	transform: translateX(100%) !important;
+	transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
+	display: flex !important;
+	flex-direction: column !important;
+}
+
+.whatsNew-block.active {
+	transform: translateX(0) !important;
+}
+
+@media screen and (max-width: 782px) {
+	.whatsNew-backdrop,
+	.whatsNew-block {
+		top: 46px !important;
+		height: calc(100vh - 46px) !important;
+	}
+}
+
+.whatsNew-block .block-header {
+	display: flex !important;
+	justify-content: space-between !important;
+	align-items: center !important;
+	padding: 20px 24px !important;
+	border-bottom: 1px solid #e2e8f0 !important;
+	background: #ffffff !important;
+}
+
+.whatsNew-block .block-header h3 {
+	margin: 0 !important;
+	font-size: 18px !important;
+	font-weight: 700 !important;
+	color: #0f172a !important;
+	font-family: 'Inter', sans-serif !important;
+}
+
+.whatsNew-block .block-header button.close-block {
+	background: transparent !important;
+	border: 0 !important;
+	cursor: pointer !important;
+	padding: 4px !important;
+	display: flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	color: #64748b !important;
+	border-radius: 4px !important;
+	transition: color 0.15s ease, background-color 0.15s ease !important;
+}
+
+.whatsNew-block .block-header button.close-block:hover {
+	color: #0f172a !important;
+	background-color: #f1f5f9 !important;
+}
+
+.whatsNew-block .block-header .close-block svg {
+	width: 20px !important;
+	height: 20px !important;
+}
+
+.whatsNew-block .changeLog-conntent {
+	flex: 1 !important;
+	overflow-y: auto !important;
+	padding: 20px 24px !important;
+	font-family: 'Inter', sans-serif !important;
+}
+
+.whatsNew-block .changeLog-conntent br {
+	display: none !important;
+}
+
+.whatsNew-block .changeLog-conntent strong {
+	display: block !important;
+	font-size: 16px !important;
+	color: #0f172a !important;
+	font-weight: 600 !important;
+	font-family: 'Inter', sans-serif !important;
+	padding: 0 !important;
+	margin-top: 18px !important;
+	margin-bottom: 8px !important;
+}
+
+.whatsNew-block .changeLog-conntent strong:first-child {
+	margin-top: 0 !important;
+}
+
+.whatsNew-block .changeLog-conntent ol {
+	margin: 0 0 16px 20px !important;
+	padding: 0 !important;
+}
+
+.whatsNew-block .changeLog-conntent li {
+	margin-bottom: 6px !important;
+	font-size: 13.5px !important;
+	color: #475569 !important;
+	line-height: 1.5 !important;
+}
+
+/* ==========================================================================
+   Notices & Dismissible Alerts
+   ========================================================================== */
+.iepap-core-wizard-notices-wrapper {
+	width: 100%;
+}
+
+.iepap-core-wizard-notices-wrapper:empty {
+	display: none !important;
+}
+
+.iepap-core-wizard-notices-wrapper .iepap-core-wizard-alert {
+	margin: 0 0 20px 0 !important;
+}
+
+.iepap-core-wizard-alert {
+	padding: 13px 16px;
+	border-radius: 8px;
+	margin: 0 0 24px 0 !important;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	font-family: 'Inter', sans-serif !important;
+	font-size: 13.5px;
+	line-height: 1.5;
+	position: relative;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+	box-sizing: border-box;
+}
+
+.iepap-core-wizard-alert p {
+	margin: 0 !important;
+	font-size: 13.5px !important;
+	color: inherit !important;
+	line-height: 1.5 !important;
+}
+
+.iepap-core-wizard-alert .iepap-core-alert-icon {
+	flex-shrink: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 28px;
+	height: 28px;
+	border-radius: 50%;
+}
+
+.iepap-core-wizard-alert .iepap-core-alert-icon svg {
+	width: 16px;
+	height: 16px;
+	stroke-width: 2.2;
+}
+
+.iepap-core-wizard-alert .iepap-core-wizard-alert-text {
+	flex: 1;
+	font-size: 13.5px;
+	line-height: 1.5;
+}
+
+.iepap-core-wizard-alert .iepap-core-wizard-alert-text strong {
+	font-weight: 600;
+	margin-right: 3px;
+}
+
+.iepap-core-wizard-alert .iepap-core-wizard-alert-close {
+	background: transparent;
+	border: none;
+	cursor: pointer;
+	width: 24px;
+	height: 24px;
+	border-radius: 6px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0;
+	font-size: 18px;
+	line-height: 1;
+	color: inherit;
+	opacity: 0.6;
+	transition: all 0.15s ease;
+	flex-shrink: 0;
+	margin-left: auto;
+}
+
+.iepap-core-wizard-alert .iepap-core-wizard-alert-close:hover {
+	opacity: 1;
+}
+
+/* Alert Variants */
+.iepap-core-wizard-alert.error {
+	background-color: #fef2f2 !important;
+	border: 1px solid #fca5a5 !important;
+	color: #991b1b !important;
+	border-radius: 8px !important;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04) !important;
+}
+
+.iepap-core-wizard-alert.error .iepap-core-alert-icon {
+	background: transparent !important;
+	color: #dc2626 !important;
+	width: auto !important;
+	height: auto !important;
+}
+
+.iepap-core-wizard-alert.error .iepap-core-alert-icon svg {
+	stroke: #dc2626 !important;
+}
+
+.iepap-core-wizard-alert.error .iepap-core-wizard-alert-text strong {
+	color: #991b1b !important;
+	font-weight: 600 !important;
+}
+
+.iepap-core-wizard-alert.error .iepap-core-wizard-alert-close {
+	color: #991b1b !important;
+}
+
+.iepap-core-wizard-alert.warning {
+	background-color: #fffbeb !important;
+	border: 1px solid #fde68a !important;
+	color: #92400e !important;
+	border-radius: 8px !important;
+}
+
+.iepap-core-wizard-alert.warning .iepap-core-alert-icon {
+	background: transparent !important;
+	color: #d97706 !important;
+	width: auto !important;
+	height: auto !important;
+}
+
+.iepap-core-wizard-alert.warning .iepap-core-alert-icon svg {
+	stroke: #d97706 !important;
+}
+
+.iepap-core-wizard-alert.success,
+.iepap-core-wizard-alert.passed,
+.iepap-core-wizard-alert.updated {
+	background-color: #f0fdf4 !important;
+	border: 1px solid #bbf7d0 !important;
+	color: #166534 !important;
+	border-radius: 8px !important;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04) !important;
+}
+
+.iepap-core-wizard-alert.success .iepap-core-alert-icon,
+.iepap-core-wizard-alert.passed .iepap-core-alert-icon,
+.iepap-core-wizard-alert.updated .iepap-core-alert-icon {
+	background: transparent !important;
+	color: #16a34a !important;
+	width: auto !important;
+	height: auto !important;
+}
+
+.iepap-core-wizard-alert.success .iepap-core-alert-icon svg,
+.iepap-core-wizard-alert.passed .iepap-core-alert-icon svg,
+.iepap-core-wizard-alert.updated .iepap-core-alert-icon svg {
+	stroke: #16a34a !important;
+}
+
+.iepap-core-wizard-alert.success .iepap-core-wizard-alert-text strong,
+.iepap-core-wizard-alert.passed .iepap-core-wizard-alert-text strong,
+.iepap-core-wizard-alert.updated .iepap-core-wizard-alert-text strong {
+	color: #166534 !important;
+	font-weight: 600 !important;
+}
+
+.iepap-core-wizard-alert.success .iepap-core-wizard-alert-close,
+.iepap-core-wizard-alert.passed .iepap-core-wizard-alert-close,
+.iepap-core-wizard-alert.updated .iepap-core-wizard-alert-close {
+	color: #166534 !important;
+}
+
+/* ==========================================================================
+   Step Body Card
+   ========================================================================== */
+.iepap-core-setup-wizard-body {
+	background: #ffffff;
+	border: 1px solid #e2e8f0;
+	border-radius: 8px;
+	box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.05);
+	padding: 36px 40px;
+	color: #334155;
+	min-height: 250px;
+	box-sizing: border-box;
+}
+
+.iepap-core-setup-wizard-container.step-api .iepap-core-setup-wizard-body {
+	padding: 30px 32px !important;
+}
+
+.iepap-core-wizard-step-content h2 {
+	font-family: 'Inter', sans-serif !important;
+	font-size: 22px !important;
+	font-weight: 500 !important;
+	color: #334155 !important;
+	margin-top: 0 !important;
+	margin-bottom: 8px !important;
+}
+
+.iepap-core-wizard-step-content p {
+	font-family: 'Inter', sans-serif !important;
+	font-size: 14px !important;
+	line-height: 1.5 !important;
+	color: #64748b !important;
+	margin-top: 0 !important;
+	margin-bottom: 24px !important;
+}
+
+/* ==========================================================================
+   Form Controls, Inputs & Dropdowns
+   ========================================================================== */
+.iepap-core-form-group {
+	margin-bottom: 24px;
+}
+
+.iepap-core-form-group label:not(.iepap-core-radio-card):not(.iepap-core-radio-label),
+.iepap-core-label {
+	display: block !important;
+	font-weight: 600 !important;
+	color: #374151 !important;
+	margin-bottom: 8px !important;
+	font-size: 13px !important;
+}
+
+.iepap-core-form-group input[type="text"]:not(.iepap-core-custom-input):not(.edit-header-input),
+.iepap-core-form-group input[type="password"]:not(.iepap-core-custom-input),
+.iepap-core-input:not(.iepap-core-custom-input),
+#client_id,
+#client_secret {
+	font-family: 'Inter', sans-serif !important;
+	width: 100% !important;
+	max-width: 500px !important;
+	height: 40px !important;
+	padding: 8px 12px !important;
+	border: 1px solid #cbd5e1 !important;
+	border-radius: 6px !important;
+	font-size: 14px !important;
+	color: #334155 !important;
+	background-color: #ffffff !important;
+	box-sizing: border-box !important;
+	transition: all 0.2s ease !important;
+	line-height: 1.5 !important;
+	display: block !important;
+}
+
+.iepap-core-form-group input[type="text"]:not(.iepap-core-custom-input):focus,
+.iepap-core-form-group input[type="password"]:not(.iepap-core-custom-input):focus,
+.iepap-core-input:not(.iepap-core-custom-input):focus,
+#client_id:focus,
+#client_secret:focus {
+	border-color: #3b82f6 !important;
+	background-color: #ffffff !important;
+	box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15) !important;
+	outline: none !important;
+}
+
+.iepap-core-form-group select:not(.iepap-core-custom-select),
+.iepap-core-select:not(.iepap-core-custom-select) {
+	font-family: 'Inter', sans-serif !important;
+	width: 100% !important;
+	max-width: 500px !important;
+	height: 42px !important;
+	padding: 10px 35px 10px 14px !important;
+	border: 1px solid #cbd5e1 !important;
+	border-radius: 6px !important;
+	font-size: 14px !important;
+	color: #334155 !important;
+	background-color: #ffffff !important;
+	box-sizing: border-box !important;
+	transition: all 0.2s ease !important;
+	line-height: 1.5 !important;
+	display: block !important;
+	appearance: none !important;
+	-webkit-appearance: none !important;
+	-moz-appearance: none !important;
+	background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10'%3E%3Cpath d='M1 3.5l4 4 4-4' stroke='%2364748b' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") !important;
+	background-repeat: no-repeat !important;
+	background-position: right 14px center !important;
+	background-size: 12px !important;
+	cursor: pointer !important;
+}
+
+.iepap-core-form-group select:not(.iepap-core-custom-select):focus,
+.iepap-core-select:not(.iepap-core-custom-select):focus {
+	border-color: #3b82f6 !important;
+	background-color: #ffffff !important;
+	box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15) !important;
+	outline: none !important;
+	background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10'%3E%3Cpath d='M1 3.5l4 4 4-4' stroke='%232563eb' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") !important;
+	background-repeat: no-repeat !important;
+	background-position: right 14px center !important;
+	background-size: 12px !important;
+}
+
+/* ==========================================================================
+   Custom 48px Height Input & Dropdown Boxes with Leading Icons
+   ========================================================================== */
+.iepap-core-custom-input-box {
+	position: relative !important;
+	display: flex !important;
+	align-items: center !important;
+	background: #ffffff !important;
+	border: 1px solid #e2e8f0 !important;
+	border-radius: 8px !important;
+	height: 48px !important;
+	padding: 0 16px !important;
+	box-sizing: border-box !important;
+	transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+	max-width: 600px !important;
+	width: 100% !important;
+}
+
+.iepap-core-custom-input-box:hover {
+	border-color: #cbd5e1 !important;
+}
+
+.iepap-core-custom-input-box:focus-within {
+	border-color: #3b82f6 !important;
+	box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12) !important;
+}
+
+.iepap-core-custom-input-box.has-error {
+	border-color: #ef4444 !important;
+	box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15) !important;
+}
+
+.iepap-core-field-error-msg {
+	color: #ef4444 !important;
+	font-size: 13px !important;
+	margin-top: 6px !important;
+	margin-bottom: 14px !important;
+	font-weight: 500 !important;
+	display: flex !important;
+	align-items: center !important;
+	gap: 6px !important;
+}
+
+.iepap-core-box-lead-icon {
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	flex-shrink: 0 !important;
+	margin-right: 12px !important;
+	width: 22px !important;
+	height: 22px !important;
+	pointer-events: none !important;
+	position: relative !important;
+	z-index: 3 !important;
+}
+
+.iepap-core-box-tail-chevron {
+	position: absolute !important;
+	right: 16px !important;
+	top: 50% !important;
+	transform: translateY(-50%) !important;
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	pointer-events: none !important;
+	z-index: 3 !important;
+}
+
+select.iepap-core-custom-select,
+select.iepap-core-custom-select:focus,
+select.iepap-core-custom-select:active,
+select.iepap-core-custom-select:hover,
+#form_id.iepap-core-custom-select,
+#spreadsheet_id.iepap-core-custom-select,
+#sheet_name.iepap-core-custom-select {
+	position: absolute !important;
+	top: 0 !important;
+	left: 0 !important;
+	width: 100% !important;
+	max-width: none !important;
+	height: 100% !important;
+	border: none !important;
+	outline: none !important;
+	border-radius: 8px !important;
+	background: transparent !important;
+	background-color: transparent !important;
+	background-image: none !important;
+	font-family: Inter, sans-serif !important;
+	font-size: 14px !important;
+	font-weight: 500 !important;
+	color: #0f172a !important;
+	padding: 0 42px 0 48px !important;
+	box-shadow: none !important;
+	margin: 0 !important;
+	appearance: none !important;
+	-webkit-appearance: none !important;
+	-moz-appearance: none !important;
+	cursor: pointer !important;
+	text-overflow: ellipsis !important;
+	white-space: nowrap !important;
+	overflow: hidden !important;
+	z-index: 2 !important;
+}
+
+select.iepap-core-custom-select option {
+	background: #ffffff !important;
+	color: #0f172a !important;
+	font-size: 14px !important;
+	font-weight: 400 !important;
+	padding: 8px 12px !important;
+}
+
+input.iepap-core-custom-input,
+input.iepap-core-custom-input:focus,
+input.iepap-core-custom-input:active,
+#new_spreadsheet_name,
+#new_sheet_name,
+#new_sheet_name_existing,
+#existing_new_sheet_name {
+	flex: 1 !important;
+	width: 100% !important;
+	max-width: none !important;
+	height: 100% !important;
+	border: none !important;
+	outline: none !important;
+	background: transparent !important;
+	background-color: transparent !important;
+	background-image: none !important;
+	font-family: Inter, sans-serif !important;
+	font-size: 14px !important;
+	font-weight: 500 !important;
+	color: #0f172a !important;
+	padding: 0 !important;
+	box-shadow: none !important;
+}
+
+input.iepap-core-custom-input:focus,
+input.iepap-core-custom-input:active,
+#new_spreadsheet_name:focus,
+#new_spreadsheet_name:active,
+#new_sheet_name:focus,
+#new_sheet_name:active,
+#new_sheet_name_existing:focus,
+#new_sheet_name_existing:active,
+#existing_new_sheet_name:focus,
+#existing_new_sheet_name:active {
+	border: none !important;
+	outline: none !important;
+	background: transparent !important;
+	background-color: transparent !important;
+	box-shadow: none !important;
+}
+
+.iepap-core-custom-input-box.no-lead-icon select.iepap-core-custom-select,
+.iepap-core-custom-input-box.no-lead-icon input.iepap-core-custom-input {
+	padding-left: 16px !important;
+}
+
+/* ==========================================================================
+   Radio Selection Cards & Groups
+   ========================================================================== */
+.iepap-core-radio-card-grid {
+	display: grid !important;
+	grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+	gap: 16px !important;
+	margin: 16px 0 20px 0 !important;
+	max-width: 900px !important;
+}
+
+@media (max-width: 640px) {
+	.iepap-core-radio-card-grid {
+		grid-template-columns: 1fr !important;
+	}
+}
+
+.iepap-core-radio-card {
+	display: flex !important;
+	flex-direction: row !important;
+	align-items: center !important;
+	gap: 14px !important;
+	padding: 14px 18px !important;
+	min-height: 68px !important;
+	background: #ffffff !important;
+	border: 1.5px solid #e2e8f0 !important;
+	border-radius: 8px !important;
+	cursor: pointer !important;
+	transition: all 0.2s ease !important;
+	position: relative !important;
+	box-sizing: border-box !important;
+	user-select: none !important;
+	margin: 0 !important;
+	text-align: left !important;
+}
+
+.iepap-core-radio-card:hover {
+	border-color: #cbd5e1 !important;
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03) !important;
+}
+
+.iepap-core-radio-card.active,
+.iepap-core-radio-card:has(input[type="radio"]:checked) {
+	border-color: #3b82f6 !important;
+	background: #f0f7ff !important;
+	box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.1) !important;
+}
+
+.iepap-core-radio-card input[type="radio"] {
+	position: absolute !important;
+	opacity: 0 !important;
+	width: 0 !important;
+	height: 0 !important;
+	margin: 0 !important;
+	pointer-events: none !important;
+}
+
+.iepap-core-radio-circle {
+	width: 20px !important;
+	height: 20px !important;
+	border: 2px solid #cbd5e1 !important;
+	border-radius: 50% !important;
+	background: #ffffff !important;
+	flex-shrink: 0 !important;
+	display: flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	transition: all 0.2s ease !important;
+	position: relative !important;
+	box-sizing: border-box !important;
+	margin: 0 !important;
+}
+
+.iepap-core-radio-card.active .iepap-core-radio-circle,
+.iepap-core-radio-card:has(input[type="radio"]:checked) .iepap-core-radio-circle {
+	border-color: #2563eb !important;
+}
+
+.iepap-core-radio-card.active .iepap-core-radio-circle::after,
+.iepap-core-radio-card:has(input[type="radio"]:checked) .iepap-core-radio-circle::after {
+	content: "" !important;
+	width: 10px !important;
+	height: 10px !important;
+	background: #2563eb !important;
+	border-radius: 50% !important;
+	display: block !important;
+}
+
+.iepap-core-radio-card-icon-wrap {
+	flex-shrink: 0 !important;
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	width: 32px !important;
+	height: 42px !important;
+	line-height: 1 !important;
+	margin: 0 !important;
+}
+
+.iepap-core-radio-card-icon-wrap svg {
+	display: block !important;
+	flex-shrink: 0 !important;
+	width: 32px !important;
+	height: 42px !important;
+}
+
+.iepap-core-radio-card-content {
+	display: flex !important;
+	flex-direction: column !important;
+	align-items: flex-start !important;
+	justify-content: center !important;
+	gap: 3px !important;
+	flex: 1 !important;
+	text-align: left !important;
+	margin: 0 !important;
+}
+
+.iepap-core-radio-card-title {
+	font-size: 15px !important;
+	font-weight: 600 !important;
+	color: #0f172a !important;
+	line-height: 1.25 !important;
+	display: block !important;
+	text-align: left !important;
+	margin: 0 !important;
+}
+
+.iepap-core-radio-card-desc {
+	font-size: 13px !important;
+	font-weight: 400 !important;
+	color: #64748b !important;
+	line-height: 1.4 !important;
+	display: block !important;
+	text-align: left !important;
+	margin: 0 !important;
+}
+
+.iepap-core-radio-toggle-group {
+	display: flex;
+	gap: 16px;
+	margin-top: 8px;
+}
+
+.iepap-core-radio-label {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	cursor: pointer;
+	font-size: 14px;
+	color: #475569;
+}
+
+/* Conditional Fields Container */
+.iepap-core-conditional-fields {
+	margin-top: 20px;
+	padding: 0;
+	background: transparent;
+	border: none;
+}
+
+/* ==========================================================================
+   Buttons & Navigation Action Bar
+   ========================================================================== */
+.iepap-core-button {
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	padding: 10px 20px !important;
+	font-size: 14px !important;
+	font-weight: 500 !important;
+	border-radius: 6px !important;
+	text-decoration: none !important;
+	transition: all 0.2s ease !important;
+	cursor: pointer !important;
+	border: 1px solid transparent !important;
+	line-height: 1.4 !important;
+	box-sizing: border-box !important;
+	font-family: 'Inter', sans-serif !important;
+}
+
+.iepap-core-button-primary {
+	background-color: #2563eb !important;
+	border-color: #2563eb !important;
+	color: #ffffff !important;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05) !important;
+}
+
+.iepap-core-button-primary:hover {
+	background-color: #1d4ed8 !important;
+	border-color: #1d4ed8 !important;
+	color: #ffffff !important;
+	box-shadow: 0 2px 4px rgba(37, 99, 235, 0.2) !important;
+}
+
+#wpwrap .iepap-core-setup-wizard-container .iepap-core-button-secondary:not(#selectnone),
+#wpwrap .iepap-core-setup-wizard-overlay .iepap-core-button-secondary:not(#selectnone),
+.iepap-core-setup-wizard-container .iepap-core-button-secondary:not(#selectnone),
+.iepap-core-setup-wizard-overlay .iepap-core-button-secondary:not(#selectnone),
+.iepap-core-step-actions .iepap-core-button-secondary,
+.iepap-core-step-actions a.iepap-core-button-secondary,
+.iepap-core-empty-actions .iepap-core-button-secondary,
+.iepap-core-button-secondary:not(#selectnone) {
+	background-color: #ffffff !important;
+	color: #475569 !important;
+	border: 1px solid #cbd5e1 !important;
+	text-decoration: none !important;
+}
+
+#wpwrap .iepap-core-setup-wizard-container .iepap-core-button-secondary:not(#selectnone):hover,
+#wpwrap .iepap-core-setup-wizard-container .iepap-core-button-secondary:not(#selectnone):focus,
+#wpwrap .iepap-core-setup-wizard-container .iepap-core-button-secondary:hover,
+#wpwrap .iepap-core-setup-wizard-container .iepap-core-button-secondary:focus,
+#wpwrap .iepap-core-setup-wizard-overlay .iepap-core-button-secondary:not(#selectnone):hover,
+#wpwrap .iepap-core-setup-wizard-overlay .iepap-core-button-secondary:not(#selectnone):focus,
+#wpwrap .iepap-core-setup-wizard-overlay .iepap-core-button-secondary:hover,
+#wpwrap .iepap-core-setup-wizard-overlay .iepap-core-button-secondary:focus,
+.iepap-core-setup-wizard-container .iepap-core-button-secondary:not(#selectnone):hover,
+.iepap-core-setup-wizard-container .iepap-core-button-secondary:not(#selectnone):focus,
+.iepap-core-setup-wizard-container .iepap-core-button-secondary:hover,
+.iepap-core-setup-wizard-container .iepap-core-button-secondary:focus,
+.iepap-core-setup-wizard-overlay .iepap-core-button-secondary:not(#selectnone):hover,
+.iepap-core-setup-wizard-overlay .iepap-core-button-secondary:not(#selectnone):focus,
+.iepap-core-setup-wizard-overlay .iepap-core-button-secondary:hover,
+.iepap-core-setup-wizard-overlay .iepap-core-button-secondary:focus,
+.iepap-core-step-actions .iepap-core-button-secondary:not(#selectnone):hover,
+.iepap-core-step-actions .iepap-core-button-secondary:not(#selectnone):focus,
+.iepap-core-step-actions .iepap-core-button-secondary:hover,
+.iepap-core-step-actions .iepap-core-button-secondary:focus,
+.iepap-core-step-actions a.iepap-core-button-secondary:not(#selectnone):hover,
+.iepap-core-step-actions a.iepap-core-button-secondary:not(#selectnone):focus,
+.iepap-core-empty-actions .iepap-core-button-secondary:not(#selectnone):hover,
+.iepap-core-empty-actions .iepap-core-button-secondary:not(#selectnone):focus,
+.iepap-core-empty-actions .iepap-core-button-secondary:hover,
+.iepap-core-empty-actions .iepap-core-button-secondary:focus,
+.iepap-core-button-secondary:hover,
+.iepap-core-button-secondary:focus {
+	background-color: #f1f5f9 !important;
+	color: #1e293b !important;
+	border-color: #94a3b8 !important;
+	text-decoration: none !important;
+}
+
+.iepap-core-button-large {
+	padding: 11px 24px !important;
+	font-size: 14px !important;
+	font-weight: 600 !important;
+}
+
+.iepap-core-button-danger {
+	color: #dc2626 !important;
+	border: 1px solid #fca5a5 !important;
+	background-color: #fef2f2 !important;
+}
+
+.iepap-core-button-danger:hover {
+	background-color: #fee2e2 !important;
+	border-color: #f87171 !important;
+}
+
+.iepap-core-step-actions {
+	display: flex !important;
+	gap: 15px !important;
+	margin-top: 30px !important;
+	padding-top: 20px !important;
+	border-top: 1px solid #e2e8f0 !important;
+	justify-content: space-between !important;
+	align-items: center !important;
+}
+
+.iepap-core-step-actions.centered {
+	justify-content: center !important;
+}
+
+.iepap-core-step-actions-left {
+	margin-right: auto !important;
+	display: flex !important;
+	align-items: center !important;
+	gap: 12px !important;
+}
+
+.iepap-core-step-actions-right {
+	display: flex !important;
+	gap: 12px !important;
+	align-items: center !important;
+}
+
+.iepap-core-exit-link {
+	color: #64748b !important;
+	text-decoration: none !important;
+	font-size: 14px !important;
+	font-weight: 500 !important;
+	transition: color 0.2s !important;
+}
+
+.iepap-core-exit-link:hover {
+	color: #0f172a !important;
+	text-decoration: underline !important;
+}
+
+/* ==========================================================================
+   Connection Status Card & API Step
+   ========================================================================== */
+.iepap-core-api-section {
+	text-align: left;
+}
+
+.iepap-core-connection-status {
+	display: inline-flex !important;
+	align-items: center !important;
+	gap: 8px !important;
+	padding: 6px 14px !important;
+	border-radius: 20px !important;
+	font-size: 13px !important;
+	margin-bottom: 20px !important;
+}
+
+.iepap-core-connection-status.connected {
+	background: #ecfdf5 !important;
+	color: #065f46 !important;
+}
+
+.iepap-core-connection-status.connected .status-indicator {
+	background: #10b981 !important;
+}
+
+.iepap-core-connection-status.disconnected,
+.iepap-core-connection-status.error {
+	background: #fef2f2 !important;
+	color: #991b1b !important;
+}
+
+.iepap-core-connection-status.disconnected .status-indicator,
+.iepap-core-connection-status.error .status-indicator {
+	background: #ef4444 !important;
+}
+
+.iepap-core-connection-status.ready {
+	background: #eff6ff !important;
+	color: #1e40af !important;
+}
+
+.iepap-core-connection-status.ready .status-indicator {
+	background: #3b82f6 !important;
+}
+
+.status-indicator {
+	width: 8px !important;
+	height: 8px !important;
+	border-radius: 50% !important;
+	display: inline-block !important;
+}
+
+.iepap-core-connected-account-info {
+	margin-bottom: 20px !important;
+	font-size: 14px !important;
+	color: #475569 !important;
+	display: flex !important;
+	align-items: center !important;
+	gap: 6px !important;
+	line-height: 1.5 !important;
+}
+
+.iepap-core-connected-account-info .iepap-core-account-email-label {
+	color: #64748b !important;
+	font-weight: 600 !important;
+}
+
+.iepap-core-connected-account-info .iepap-core-account-email {
+	color: #0f172a !important;
+	font-weight: 500 !important;
+	word-break: break-all !important;
+}
+
+.iepap-core-connected-account-info .iepap-core-account-verified-icon {
+	display: inline-flex !important;
+	align-items: center !important;
+	color: #10b981 !important;
+	flex-shrink: 0 !important;
+}
+
+.iepap-core-api-actions {
+	display: flex !important;
+	gap: 15px !important;
+	margin-top: 20px !important;
+	align-items: center !important;
+	justify-content: flex-start !important;
+}
+
+.iepap-core-advanced-toggle-container {
+	margin-top: 26px !important;
+	border-top: 1px solid #e2e8f0 !important;
+	padding-top: 20px !important;
+	text-align: left !important;
+	width: 100% !important;
+}
+
+.iepap-core-advanced-toggle-container h4 {
+	margin: 0 0 6px !important;
+	font-size: 16px !important;
+	color: #1e293b !important;
+	font-weight: 600 !important;
+}
+
+.iepap-core-advanced-toggle-container p {
+	font-size: 13px !important;
+	color: #64748b !important;
+	margin-top: 0 !important;
+	margin-bottom: 14px !important;
+}
+
+.iepap-core-step-help {
+	margin-top: 35px !important;
+	background-color: #f8fafc !important;
+	border-radius: 8px !important;
+	padding: 20px !important;
+	border: 1px solid #e2e8f0 !important;
+}
+
+#iepap-core-step-api .iepap-core-step-help {
+	margin-top: 22px !important;
+	padding: 16px 20px !important;
+}
+
+.iepap-core-step-help h4 {
+	margin: 0 0 6px !important;
+	font-size: 15px !important;
+	color: #1e293b !important;
+	font-weight: 600 !important;
+}
+
+.iepap-core-step-help p {
+	font-size: 13px !important;
+	color: #64748b !important;
+	margin: 0 !important;
+	line-height: 1.5 !important;
+}
+
+.iepap-core-step-help a {
+	color: #2563eb !important;
+	text-decoration: none !important;
+}
+
+.iepap-core-step-help a:hover {
+	text-decoration: underline !important;
+}
+
+/* Copy URL Table and Copy Icon styling in setup wizard */
+.copy-url-table {
+	background: transparent !important;
+	border: none !important;
+	border-radius: 0 !important;
+	padding: 0 !important;
+	margin-top: 20px !important;
+}
+
+.copy-url-table ul {
+	margin: 0 !important;
+	padding: 0 !important;
+	list-style: none !important;
+}
+
+.copy-url-table ul li {
+	margin-bottom: 14px !important;
+	font-size: 13px !important;
+	font-weight: 500 !important;
+	color: #383e46 !important;
+}
+
+.copy-url-table ul li:last-child {
+	margin-bottom: 0 !important;
+}
+
+.copy-url-table ul li label {
+	color: #64748b !important;
+	font-weight: 600 !important;
+	margin-bottom: 6px !important;
+	display: block !important;
+	font-size: 13px !important;
+}
+
+.copy-url-text {
+	display: flex !important;
+	align-items: center !important;
+	gap: 8px !important;
+	font-size: 14px !important;
+	color: #0f172a !important;
+}
+
+.copy-url-text span:first-child {
+	font-family: inherit !important;
+	font-size: 13.5px !important;
+	background: transparent !important;
+	border: none !important;
+	border-radius: 0 !important;
+	padding: 0 !important;
+	color: #0f172a !important;
+	word-break: break-all !important;
+	max-width: none !important;
+	flex: none !important;
+}
+
+.copy-url-text .copy-icon {
+	position: relative !important;
+	padding: 2px 8px !important;
+	cursor: pointer !important;
+	line-height: 1 !important;
+	display: inline-flex !important;
+	align-items: center !important;
+	background: transparent !important;
+	border: none !important;
+	box-shadow: none !important;
+}
+
+.copy-url-text .copy-icon:hover {
+	background: transparent !important;
+	border: none !important;
+}
+
+.copy-url-text .copy-icon svg {
+	display: block !important;
+}
+
+.copy-url-text .copy-icon .tooltip-text {
+	background: #2563eb !important;
+	border-radius: 5px !important;
+	color: #fff !important;
+	font-size: 11px !important;
+	font-weight: 500 !important;
+	left: 50% !important;
+	line-height: 16px !important;
+	opacity: 0 !important;
+	padding: 5px 12px !important;
+	position: absolute !important;
+	top: -38px !important;
+	transform: translateX(-50%) !important;
+	transition: opacity 0.3s ease, visibility 0.3s ease !important;
+	width: max-content !important;
+	z-index: 999 !important;
+	visibility: hidden !important;
+	pointer-events: none !important;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15) !important;
+}
+
+.copy-url-text .copy-icon .tooltip-text:before {
+	border-left: 5px solid transparent !important;
+	border-right: 5px solid transparent !important;
+	border-top: 5px solid #2563eb !important;
+	content: "" !important;
+	left: 50% !important;
+	position: absolute !important;
+	top: 100% !important;
+	transform: translateX(-50%) !important;
+}
+
+.copy-icon.tooltip-click .tooltip-text {
+	opacity: 1 !important;
+	visibility: visible !important;
+}
+
+/* ==========================================================================
+   Field Mapping (Step 4: Core specific)
+   ========================================================================== */
+.generalSetting-sheet-headers-row h2,
+.generalSetting-sheet-headers-row h4,
+#iepap-core-step-mapping .generalSetting-left h2,
+#iepap-core-step-mapping .generalSetting-left h4 {
+	font-family: 'Inter', sans-serif !important;
+	font-size: 22px !important;
+	font-weight: 500 !important;
+	color: #1e293b !important;
+	margin: 0 0 8px 0 !important;
+	line-height: 1.3 !important;
+}
+
+.generalSetting-sheet-headers-row p,
+#iepap-core-step-mapping .generalSetting-left p {
+	font-family: 'Inter', sans-serif !important;
+	font-size: 14px !important;
+	color: #64748b !important;
+	line-height: 1.5 !important;
+	margin: 0 0 10px 0 !important;
+}
+
+.selectall-btnset {
+	width: 100% !important;
+	margin-bottom: 20px !important;
+	display: flex !important;
+	gap: 20px !important;
+	justify-content: flex-end !important;
+	padding-top: 12px !important;
+}
+
+.selectall-btnset button,
+.selectall-btnset .iepap-core-button {
+	background: transparent !important;
+	border: 0 !important;
+	border-radius: 0 !important;
+	box-shadow: none !important;
+	padding: 5px 0 !important;
+	font-weight: 500 !important;
+	font-size: 14px !important;
+	cursor: pointer !important;
+	min-height: auto !important;
+	line-height: normal !important;
+	text-transform: capitalize !important;
+}
+
+#wpwrap .iepap-core-setup-wizard-container .selectall-btnset button#selectall,
+#wpwrap .iepap-core-setup-wizard-container .selectall-btnset .iepap-core-button-primary,
+.selectall-btnset button#selectall,
+.selectall-btnset .iepap-core-button-primary {
+	color: var(--primary-color, #4169E1) !important;
+	border: 0 !important;
+	border-bottom: 2px solid var(--primary-color, #4169E1) !important;
+	background: transparent !important;
+}
+
+#wpwrap .iepap-core-setup-wizard-container .selectall-btnset button#selectall:hover,
+#wpwrap .iepap-core-setup-wizard-container .selectall-btnset .iepap-core-button-primary:hover,
+.selectall-btnset button#selectall:hover,
+.selectall-btnset .iepap-core-button-primary:hover {
+	color: var(--hover-color, #547cf4) !important;
+	border: 0 !important;
+	border-bottom: 2px solid var(--hover-color, #547cf4) !important;
+	background: transparent !important;
+}
+
+#wpwrap .iepap-core-setup-wizard-container .selectall-btnset button#selectnone,
+#wpwrap .iepap-core-setup-wizard-container .selectall-btnset .iepap-core-button-secondary,
+.selectall-btnset button#selectnone,
+.selectall-btnset .iepap-core-button-secondary {
+	color: #64748b !important;
+	border: 0 !important;
+	border-bottom: 2px solid #64748b !important;
+	background: transparent !important;
+}
+
+#wpwrap .iepap-core-setup-wizard-container .selectall-btnset button#selectnone:hover,
+#wpwrap .iepap-core-setup-wizard-container .selectall-btnset .iepap-core-button-secondary:hover,
+.selectall-btnset button#selectnone:hover,
+.selectall-btnset .iepap-core-button-secondary:hover {
+	color: #475569 !important;
+	border: 0 !important;
+	border-bottom: 2px solid #475569 !important;
+	background: transparent !important;
+}
+
+ul.sheet-headers,
+ul.sheet-headers.iepap-core-ui-sortable {
+	display: grid !important;
+	grid-template-columns: repeat(4, 1fr) !important;
+	gap: 15px !important;
+	list-style: none !important;
+	padding: 0 !important;
+	margin: 0 0 30px 0 !important;
+	width: 100% !important;
+	max-width: 100% !important;
+	box-sizing: border-box !important;
+	float: none !important;
+	border: none !important;
+}
+
+@media (max-width: 1200px) {
+	ul.sheet-headers,
+	ul.sheet-headers.iepap-core-ui-sortable {
+		grid-template-columns: repeat(3, 1fr) !important;
+	}
+}
+
+@media (max-width: 860px) {
+	ul.sheet-headers,
+	ul.sheet-headers.iepap-core-ui-sortable {
+		grid-template-columns: repeat(2, 1fr) !important;
+	}
+}
+
+@media (max-width: 640px) {
+	ul.sheet-headers,
+	ul.sheet-headers.iepap-core-ui-sortable {
+		grid-template-columns: 1fr !important;
+	}
+}
+
+ul.sheet-headers li.default-form-sheet {
+	background: #ffffff !important;
+	border: 1px solid #dde2e8 !important;
+	border-radius: 5px !important;
+	padding: 14px 15px !important;
+	min-height: 52px !important;
+	height: auto !important;
+	display: flex !important;
+	flex-direction: row !important;
+	justify-content: space-between !important;
+	align-items: center !important;
+	gap: 10px !important;
+	box-shadow: 0px 1px 3px 0px rgba(23, 57, 97, 0.3) !important;
+	transition: all 0.2s ease !important;
+	box-sizing: border-box !important;
+	position: relative !important;
+	margin: 0 !important;
+	float: none !important;
+	width: auto !important;
+	color: #3C434A !important;
+}
+
+ul.sheet-headers li.default-form-sheet:hover,
+ul.sheet-headers li.default-form-sheet:focus-within {
+	border-color: #cbd5e1 !important;
+	box-shadow: 0 2px 5px rgba(23, 57, 97, 0.2) !important;
+	z-index: 100 !important;
+}
+
+ul.sheet-headers li.ui-sortable-placeholder {
+	border: 2px dashed #cbd5e1 !important;
+	background: #f8fafc !important;
+	visibility: visible !important;
+	border-radius: 5px !important;
+	min-height: 52px !important;
+	height: 52px !important;
+}
+
+.orderSheet-left {
+	display: flex !important;
+	flex-direction: column !important;
+	align-items: flex-start !important;
+	justify-content: center !important;
+	flex: 1 !important;
+	min-width: 0 !important;
+	padding-right: 6px !important;
+}
+
+.orderSheet-left .orderSheet-label {
+	cursor: pointer !important;
+	margin: 0 !important;
+	display: flex !important;
+	flex-direction: column !important;
+	align-items: flex-start !important;
+	gap: 1px !important;
+	width: 100% !important;
+}
+
+.orderSheet-left .contacttextfield {
+	font-family: Inter, sans-serif !important;
+	font-size: 13px !important;
+	font-weight: 500 !important;
+	color: #3C434A !important;
+	line-height: 1.3 !important;
+	white-space: nowrap !important;
+	overflow: hidden !important;
+	text-overflow: ellipsis !important;
+	display: flex !important;
+	align-items: center !important;
+	min-height: 24px !important;
+}
+
+.orderSheet-left .fieldsmap,
+#sortable span.fieldsmap {
+	display: block !important;
+	margin: 0 !important;
+	font-family: Inter, sans-serif !important;
+	font-size: 11px !important;
+	color: #64748b !important;
+	font-weight: 400 !important;
+	line-height: 1.2 !important;
+	white-space: nowrap !important;
+	overflow: hidden !important;
+	text-overflow: ellipsis !important;
+	margin-top: 1px !important;
+}
+
+.orderSheet-right {
+	display: flex !important;
+	align-items: center !important;
+	gap: 8px !important;
+	flex-shrink: 0 !important;
+	justify-content: flex-end !important;
+	position: relative !important;
+}
+
+/* Pencil Icon matching WooCommerce / WPForms */
+.orderSheet-right span.ui-icon.ui-icon-pencil {
+	border: 1px solid #dde2e8 !important;
+	width: 24px !important;
+	height: 24px !important;
+	border-radius: 100% !important;
+	min-height: 24px !important;
+	min-width: 24px !important;
+	background: #ffffff !important;
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	box-sizing: border-box !important;
+	line-height: 0 !important;
+	cursor: not-allowed !important;
+	transition: all 0.15s ease !important;
+	position: relative !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	text-indent: 0 !important;
+}
+
+.orderSheet-right span.ui-icon.ui-icon-pencil:hover {
+	border-color: var(--primary-color, #4169E1) !important;
+}
+
+.orderSheet-right span.ui-icon.ui-icon-pencil .pencil-icon {
+	display: flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	width: 12px !important;
+	height: 12px !important;
+	line-height: 0 !important;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+
+.orderSheet-right span.ui-icon.ui-icon-pencil .pencil-icon svg {
+	display: block !important;
+	width: 12px !important;
+	height: 12px !important;
+	flex-shrink: 0 !important;
+	transform: translate(0.5px, -0.5px) !important;
+}
+
+/* Drag Caret Icon matching WooCommerce */
+.orderSheet-right span.ui-icon-caret-2-n-s {
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	width: 14px !important;
+	min-width: 14px !important;
+	height: 24px !important;
+	background: none !important;
+	text-indent: 0 !important;
+	position: relative !important;
+	cursor: not-allowed !important;
+	opacity: 0.5 !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	transition: opacity 0.2s ease !important;
+}
+
+.orderSheet-right span.ui-icon-caret-2-n-s:hover {
+	opacity: 1 !important;
+}
+
+.orderSheet-right span.ui-icon-caret-2-n-s svg {
+	display: block !important;
+	width: 8px !important;
+	height: 12px !important;
+}
+
+/* Reset absolute positioning of UI icons from settings CSS */
+#sortable li span.ui-icon.ui-icon-pencil,
+#sortable li span.ui-icon.ui-icon-check,
+#sortable li span.ui-icon-caret-2-n-s {
+	position: relative !important;
+	left: auto !important;
+	top: auto !important;
+	right: auto !important;
+	margin: 0 !important;
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+}
+
+.wpss-tooltio-link {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.wpss-tooltio-link .tooltip-text {
+	background: #4169E1 !important;
+	border-radius: 5px !important;
+	color: #fff !important;
+	font-size: 11px !important;
+	font-weight: 500 !important;
+	left: 50% !important;
+	line-height: 16px !important;
+	opacity: 0;
+	padding: 5px 12px !important;
+	position: absolute !important;
+	top: -38px !important;
+	transform: translateX(-50%) !important;
+	transition: opacity 0.3s ease, visibility 0.3s ease !important;
+	width: max-content !important;
+	z-index: 999 !important;
+	visibility: hidden;
+	pointer-events: none !important;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15) !important;
+	text-shadow: none !important;
+	text-transform: none !important;
+	letter-spacing: normal !important;
+}
+
+.wpss-tooltio-link .tooltip-text:before {
+	border-left: 5px solid transparent !important;
+	border-right: 5px solid transparent !important;
+	border-top: 5px solid #4169E1 !important;
+	content: "" !important;
+	left: 50% !important;
+	position: absolute !important;
+	top: 100% !important;
+	transform: translateX(-50%) !important;
+}
+
+.wpss-tooltio-link:hover .tooltip-text {
+	opacity: 1 !important;
+	visibility: visible !important;
+}
+
+.disabled-pro-version {
+	opacity: 0.5 !important;
+	cursor: not-allowed !important;
+}
+
+.disabled-pro-version:hover {
+	opacity: 1 !important;
+}
+
+#sortable .checkbox-switch-new {
+	border-radius: 34px !important;
+	position: relative !important;
+	cursor: pointer !important;
+	background-color: #cbd5e1 !important;
+	transition: .4s !important;
+	width: 34px !important;
+	height: 14px !important;
+	display: inline-block !important;
+	margin-top: 0 !important;
+}
+
+#sortable input[type="checkbox"]+.checkbox-switch-new {
+	position: relative !important;
+	right: auto !important;
+	left: auto !important;
+	top: auto !important;
+}
+
+#sortable input[type="checkbox"]:checked+.checkbox-switch-new {
+	background-color: var(--secondary-color, #7B98EE) !important;
+}
+
+#sortable .checkbox-switch-new:before {
+	border-radius: 50% !important;
+	box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.15) !important;
+	position: absolute !important;
+	content: "" !important;
+	height: 18px !important;
+	width: 18px !important;
+	left: -1px !important;
+	bottom: -2px !important;
+	background-color: white !important;
+	transition: .4s !important;
+}
+
+#sortable input[type="checkbox"]:checked+.checkbox-switch-new:before {
+	transform: translateX(18px) !important;
+	background-color: #4169E1 !important;
+}
+
+/* ==========================================================================
+   Settings Card & Switch (Step 5: Settings)
+   ========================================================================== */
+.iepap-core-settings-card {
+	border: 1px solid #e2e8f0;
+	border-radius: 8px;
+	overflow: hidden;
+	background: #ffffff;
+}
+
+.iepap-core-setting-option {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 24px;
+	border-bottom: 1px solid #e2e8f0;
+}
+
+.iepap-core-setting-option:last-child {
+	border-bottom: none;
+}
+
+.iepap-core-setting-option .setting-desc {
+	flex: 1;
+	padding-right: 25px;
+}
+
+.iepap-core-setting-option h3 {
+	margin: 0 0 6px 0;
+	font-size: 15px !important;
+	font-weight: 500 !important;
+	color: #334155 !important;
+	font-family: 'Inter', sans-serif !important;
+}
+
+.iepap-core-setting-option p {
+	margin: 0;
+	font-size: 13.5px;
+	color: #64748b;
+	line-height: 1.5;
+	font-family: 'Inter', sans-serif !important;
+}
+
+.iepap-core-switch {
+	position: relative;
+	display: inline-block;
+	width: 50px;
+	height: 26px;
+	flex-shrink: 0;
+}
+
+.iepap-core-switch input {
+	opacity: 0;
+	width: 0;
+	height: 0;
+}
+
+.iepap-core-slider {
+	position: absolute;
+	cursor: pointer;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background-color: #cbd5e1;
+	transition: .3s;
+	border-radius: 34px;
+}
+
+.iepap-core-slider:before {
+	position: absolute;
+	content: "";
+	height: 18px;
+	width: 18px;
+	left: 4px;
+	bottom: 4px;
+	background-color: white;
+	transition: .3s;
+	border-radius: 50%;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+}
+
+.iepap-core-switch input:checked+.iepap-core-slider {
+	background-color: var(--primary-color, #4169E1);
+}
+
+.iepap-core-switch input:checked+.iepap-core-slider:before {
+	transform: translateX(24px);
+}
+
+/* ==========================================================================
+   Testing Step (Step 5: Testing)
+   ========================================================================== */
+.iepap-core-test-card {
+	background: #f8fafc;
+	border: 1px solid #dbe4ee;
+	border-radius: 8px;
+	padding: 24px 28px;
+	margin: 26px 0 24px;
+	width: 100%;
+	box-sizing: border-box;
+	font-family: 'Inter', sans-serif !important;
+}
+
+.iepap-core-test-card-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 20px;
+	width: 100%;
+	font-family: 'Inter', sans-serif !important;
+}
+
+.iepap-core-target-config {
+	font-family: 'Inter', sans-serif !important;
+}
+
+.iepap-core-target-config h4 {
+	margin: 0 0 6px !important;
+	font-family: 'Inter', sans-serif !important;
+	font-size: 16px !important;
+	font-weight: 600 !important;
+	color: #111827 !important;
+	line-height: 1.4 !important;
+}
+
+.iepap-core-target-config span {
+	font-family: 'Inter', sans-serif !important;
+	font-size: 14px !important;
+	color: #64748b !important;
+	line-height: 22px !important;
+	display: block !important;
+}
+
+.iepap-core-target-config span strong {
+	font-family: 'Inter', sans-serif !important;
+	color: #1e293b !important;
+	font-weight: 600 !important;
+}
+
+.iepap-core-test-result {
+	margin-top: 20px;
+	width: 100%;
+	font-family: 'Inter', sans-serif !important;
+}
+
+.iepap-core-test-result-card {
+	background: #ffffff !important;
+	border: 1px solid #e2e8f0 !important;
+	border-left: 4px solid #00a32a !important;
+	border-radius: 8px !important;
+	padding: 16px 20px !important;
+	text-align: left !important;
+	margin: 20px 0 0 !important;
+	width: 100% !important;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+	box-sizing: border-box !important;
+	font-family: 'Inter', sans-serif !important;
+}
+
+.iepap-core-test-result-card.error {
+	border-left-color: #d63638 !important;
+}
+
+.iepap-core-test-result-header {
+	display: flex !important;
+	align-items: center !important;
+	gap: 10px !important;
+	color: #1e293b !important;
+	font-family: 'Inter', sans-serif !important;
+	font-size: 14px !important;
+	line-height: 1.5 !important;
+}
+
+.iepap-core-test-result-icon {
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	flex-shrink: 0 !important;
+}
+
+.iepap-core-test-result-title {
+	flex: 1 !important;
+	color: #1e293b !important;
+	font-family: 'Inter', sans-serif !important;
+	font-size: 14px !important;
+}
+
+.iepap-core-test-result-title strong {
+	color: #00a32a !important;
+	font-weight: 600 !important;
+}
+
+.iepap-core-test-result-card.error .iepap-core-test-result-title strong {
+	color: #d63638 !important;
+}
+
+.iepap-core-test-result-links {
+	margin-top: 14px !important;
+	padding-top: 12px !important;
+	border-top: 1px solid #f1f5f9 !important;
+	display: flex !important;
+	flex-direction: column !important;
+	gap: 10px !important;
+}
+
+.iepap-core-test-result-row {
+	display: flex !important;
+	justify-content: space-between !important;
+	align-items: center !important;
+	width: 100% !important;
+	gap: 15px !important;
+	font-size: 14px !important;
+}
+
+.iepap-core-test-target-info {
+	color: #334155 !important;
+}
+
+.iepap-core-test-sheet-name {
+	color: #64748b !important;
+	font-weight: normal !important;
+}
+
+.iepap-core-test-sheet-link {
+	color: var(--primary-color, #4169E1) !important;
+	text-decoration: none !important;
+	font-weight: 600 !important;
+	font-size: 13px !important;
+	display: inline-flex !important;
+	align-items: center !important;
+	gap: 5px !important;
+	transition: color 0.15s ease !important;
+	flex-shrink: 0 !important;
+}
+
+.iepap-core-test-sheet-link:hover {
+	color: #1d4ed8 !important;
+}
+
+@media (max-width: 768px) {
+	.iepap-core-test-card-header {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+	.iepap-core-test-card #iepap-core-run-test-btn {
+		width: 100%;
+	}
+}
+
+/* ==========================================================================
+   Complete Step (Step 7: Complete)
+   ========================================================================== */
+.iepap-core-success-animation {
+	display: flex;
+	justify-content: center;
+	margin-bottom: 25px;
+}
+
+.iepap-core-checkmark-circle {
+	width: 72px;
+	height: 72px;
+	position: relative;
+	display: block;
+	border-radius: 50%;
+	border: 4px solid #10b981;
+	box-shadow: inset 0px 0px 0px #10b981;
+	animation: fill .4s ease-in-out .4s forwards, scale .3s ease-in-out .9s both;
+}
+
+.iepap-core-checkmark {
+	display: block;
+}
+
+.iepap-core-checkmark.draw:after {
+	animation-duration: 800ms;
+	animation-timing-function: ease;
+	animation-name: checkmark;
+	transform: scaleX(-1) rotate(135deg);
+}
+
+.iepap-core-checkmark:after {
+	opacity: 1;
+	height: 35px;
+	width: 17px;
+	transform-origin: left top;
+	border-right: 4px solid #10b981;
+	border-top: 4px solid #10b981;
+	content: '';
+	left: 17px;
+	top: 35px;
+	position: absolute;
+}
+
+@keyframes checkmark {
+	0% { height: 0; width: 0; opacity: 1; }
+	20% { height: 0; width: 17px; opacity: 1; }
+	40% { height: 35px; width: 17px; opacity: 1; }
+	100% { height: 35px; width: 17px; opacity: 1; }
+}
+
+.iepap-core-configured-summary {
+	background: #f8fafc;
+	border-radius: 8px;
+	padding: 24px;
+	margin-bottom: 30px;
+	border: 1px solid #e2e8f0;
+}
+
+.iepap-core-configured-summary h3 {
+	margin-top: 0;
+	margin-bottom: 16px;
+	font-size: 16px;
+	font-weight: 600;
+	color: #1e293b;
+}
+
+.iepap-core-configured-summary ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 12px;
+}
+
+.iepap-core-configured-summary li {
+	color: #059669;
+	font-weight: 500;
+	font-size: 14px;
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.iepap-core-success-badge {
+	width: 80px;
+	height: 80px;
+	background: #ecfdf5;
+	border: 3px solid #10b981;
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	margin: 0 auto 25px;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+@media (max-width: 1200px) {
+	.iepap-core-setup-wizard-steps-wrapper {
+		max-width: 100%;
+		margin: 0 20px;
+	}
+
+	.iepap-core-wizard-step .step-label {
+		font-size: 12px;
+	}
+}
+
+@media (max-width: 1024px) {
+	.iepap-core-setup-wizard-header {
+		min-height: auto;
+		padding: 16px 20px;
+		flex-wrap: wrap;
+	}
+
+	.iepap-core-setup-wizard-steps-wrapper {
+		width: 100%;
+		max-width: 100%;
+		order: 3;
+		margin: 16px 0 0;
+		padding: 0;
+	}
+}
+
+@media (max-width: 782px) {
+	.iepap-core-setup-wizard-overlay {
+		padding: 12px;
+	}
+
+	.iepap-core-setup-wizard-body {
+		padding: 24px 20px;
+	}
+
+	.iepap-core-step-actions {
+		flex-direction: column;
+		align-items: stretch;
+		gap: 12px;
+	}
+
+	.iepap-core-step-actions-left,
+	.iepap-core-step-actions-right {
+		width: 100%;
+		justify-content: center;
+	}
+
+	.iepap-core-configured-summary ul {
+		grid-template-columns: 1fr;
+	}
+}
+
+@media (max-width: 600px) {
+	.iepap-core-setup-wizard-brand {
+		max-width: 140px;
+	}
+
+	.iepap-core-wizard-step .step-label {
+		display: none;
+	}
+
+	.iepap-core-setup-wizard-progress-bar-container {
+		top: 14px;
+	}
+}
+
+/* ==================== WPSSLWP ALIAS SELECTORS ==================== */
+
+/**
+ * WPSyncSheets Setup Wizard Stylesheet for WPSyncSheets Lite For Core
+ * Matches WPSyncSheets standard design system (Inter typography, floating card header, dynamic progress line)
+ */
+
+/* Setup Wizard Typography - Matching Inner Admin Settings */
+body.wpsyncsheets_lite_page_wpsyncsheets-for-core,
+body.toplevel_page_wpsyncsheets-for-core,
+body.admin_page_wpsyncsheets-for-core,
+body.dashboard_page_wpsslwp-setup-wizard,
+.wpsslwp-setup-wizard-overlay,
+.wpsslwp-setup-wizard-overlay *,
+.wpsslwp-setup-wizard-overlay input,
+.wpsslwp-setup-wizard-overlay select,
+.wpsslwp-setup-wizard-overlay button,
+.wpsslwp-setup-wizard-overlay textarea {
+	font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+}
+
+:root {
+	--primary-color: #4169E1;
+	--secondary-color: #7B98EE;
+	--hover-color: #547CF4;
+	--fill-color: #4169E1;
+}
+
+/* ==========================================================================
+   Setup Wizard Wrapper & Container
+   ========================================================================== */
+.wpsslwp-setup-wizard-overlay {
+	margin: 0;
+	padding: 16px 24px 24px 24px;
+	box-sizing: border-box;
+	background: #f8fafc;
+	min-height: calc(100vh - 40px);
+}
+
+.wpsslwp-setup-wizard-container {
+	background: transparent;
+	border-radius: 0;
+	border: none;
+	box-shadow: none;
+	width: 100%;
+	max-width: 100%;
+	margin: 0 0 20px 0;
+	overflow: visible;
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+}
+
+/* ==========================================================================
+   Header Card (Standalone 3-Column Layout per SETUP_WIZARD_HEADER_GUIDE.md)
+   ========================================================================== */
+.wpsslwp-setup-wizard-header {
+	background: #ffffff;
+	color: #1e293b;
+	padding: 20px 32px;
+	border: 1px solid #e2e8f0;
+	border-radius: 8px;
+	box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.05);
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	position: relative;
+	min-height: 90px;
+	box-sizing: border-box;
+}
+
+/* Brand Logo */
+.wpsslwp-setup-wizard-brand {
+	display: flex;
+	align-items: center;
+	flex-shrink: 0;
+	position: relative;
+	z-index: 2;
+	max-width: 224px;
+}
+
+.wpsslwp-setup-wizard-brand img.wpsslwp-logo {
+	max-width: 100%;
+	height: auto;
+	margin: 0;
+	filter: none;
+	display: block;
+	vertical-align: top;
+}
+
+/* Stepper Navigation Wrapper (In-flow flex layout) */
+.wpsslwp-setup-wizard-steps-wrapper {
+	flex: 1;
+	max-width: 900px;
+	margin: 0 auto;
+	padding: 0 10px;
+	position: relative;
+	box-sizing: border-box;
+	z-index: 1;
+}
+
+.wpsslwp-setup-wizard-steps {
+	display: flex;
+	justify-content: space-between;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	position: relative;
+}
+
+/* Dynamic Connecting Line */
+.wpsslwp-setup-wizard-progress-bar-container {
+	background: #e2e8f0;
+	border-radius: 2px;
+	height: 2px;
+	position: absolute;
+	top: 14px;
+	left: 7.14%;
+	right: 7.14%;
+	overflow: hidden;
+	z-index: 0;
+}
+
+.wpsslwp-setup-wizard-progress-bar {
+	background: #2563eb;
+	height: 100%;
+	transition: width 0.4s ease;
+}
+
+/* Individual Step */
+.wpsslwp-wizard-step {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 8px;
+	flex: 1;
+	position: relative;
+	z-index: 1;
+}
+
+.wpsslwp-wizard-step .step-badge {
+	background: #ffffff;
+	color: #94a3b8;
+	border: 1.5px solid #cbd5e1;
+	border-radius: 50%;
+	width: 30px;
+	height: 30px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	font-size: 13px;
+	font-weight: 500;
+	transition: all 0.3s ease;
+	position: relative;
+	z-index: 2;
+}
+
+.wpsslwp-wizard-step .step-label {
+	font-size: 13px;
+	font-weight: 500;
+	color: #475569;
+	text-align: center;
+	white-space: nowrap;
+	transition: all 0.3s ease;
+	letter-spacing: -0.1px;
+}
+
+/* Active Step */
+.wpsslwp-wizard-step.active .step-badge {
+	background: #ffffff;
+	color: #0f172a;
+	border-color: #3b82f6;
+	box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.16);
+	font-weight: 600;
+}
+
+.wpsslwp-wizard-step.active .step-label {
+	color: #0f172a;
+	font-weight: 600;
+}
+
+/* Completed Step */
+.wpsslwp-wizard-step.completed .step-badge {
+	background: #ecfdf5 !important;
+	color: #047857 !important;
+	border-color: #10b981 !important;
+}
+
+.wpsslwp-wizard-step.completed .step-badge svg {
+	stroke: #047857 !important;
+}
+
+.wpsslwp-wizard-step.completed .step-label {
+	color: #334155;
+	font-weight: 500;
+}
+
+/* ==========================================================================
+   Header Action Links & Custom Blue Tooltips
+   ========================================================================== */
+.wpsslwp-setup-wizard-header-actions {
+	display: flex;
+	align-items: center;
+	flex-shrink: 0;
+	position: relative;
+	z-index: 2;
+	margin: 0;
+	height: 32px;
+}
+
+/* Centered 24px vertical separator */
+.wpsslwp-setup-wizard-header-actions::before {
+	content: '';
+	display: block;
+	width: 1px;
+	height: 24px;
+	background: #e2e8f0;
+	margin-right: 18px;
+}
+
+.wpsslwp-wizard-action-links {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.wpsslwp-wizard-action-links li {
+	margin: 0;
+	padding: 0;
+	position: relative;
+	display: flex;
+	align-items: center;
+}
+
+.wpsslwp-wizard-action-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	border-radius: 6px;
+	color: #475569;
+	text-decoration: none;
+	transition: all 0.2s ease;
+	position: relative;
+	line-height: 1;
+	outline: none !important;
+	box-shadow: none !important;
+	border: none !important;
+}
+
+.wpsslwp-wizard-action-btn:focus,
+.wpsslwp-wizard-action-btn:focus-visible,
+.wpsslwp-wizard-action-btn:active {
+	outline: none !important;
+	box-shadow: none !important;
+	border: none !important;
+}
+
+.wpsslwp-wizard-action-btn svg {
+	display: block;
+	transition: transform 0.2s ease;
+}
+
+.wpsslwp-wizard-action-btn svg path {
+	fill: #475569;
+	transition: fill 0.2s ease;
+}
+
+.wpsslwp-wizard-action-btn:hover svg path {
+	fill: #2563eb;
+}
+
+.wpsslwp-wizard-action-btn:hover svg {
+	transform: translateY(-1px);
+}
+
+/* Custom Blue Tooltip */
+.wpsslwp-wizard-action-btn .tooltip-text {
+	position: absolute;
+	top: -38px;
+	left: 50%;
+	transform: translateX(-50%);
+	background: var(--primary-color, #4169E1);
+	color: #ffffff;
+	font-size: 12px;
+	font-weight: 500;
+	line-height: 16px;
+	padding: 5px 12px;
+	border-radius: 5px;
+	white-space: nowrap;
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+	transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+	z-index: 100;
+	box-shadow: 0 4px 10px rgba(65, 105, 225, 0.25);
+}
+
+.wpsslwp-wizard-action-btn .tooltip-text::after {
+	content: '';
+	position: absolute;
+	top: 100%;
+	left: 50%;
+	transform: translateX(-50%);
+	border-left: 5px solid transparent;
+	border-right: 5px solid transparent;
+	border-top: 5px solid var(--primary-color, #4169E1);
+}
+
+.wpsslwp-wizard-action-btn:hover .tooltip-text {
+	opacity: 1;
+	visibility: visible;
+	transform: translateX(-50%) translateY(-2px);
+}
+
+
+/* ==========================================================================
+   Change Log Slide-over Drawer & Backdrop
+   ========================================================================== */
+.whatsNew-backdrop {
+	position: fixed !important;
+	top: 32px !important;
+	left: 0 !important;
+	right: 0 !important;
+	bottom: 0 !important;
+	background: rgba(15, 23, 42, 0.4) !important;
+	z-index: 99998 !important;
+	opacity: 0 !important;
+	visibility: hidden !important;
+	transition: opacity 0.3s ease, visibility 0.3s ease !important;
+}
+
+.whatsNew-backdrop.active {
+	opacity: 1 !important;
+	visibility: visible !important;
+}
+
+.whatsNew-block {
+	background: #ffffff !important;
+	text-align: left !important;
+	position: fixed !important;
+	top: 32px !important;
+	right: 0 !important;
+	bottom: 0 !important;
+	height: calc(100vh - 32px) !important;
+	width: 440px !important;
+	max-width: 90vw !important;
+	z-index: 99999 !important;
+	padding: 0 !important;
+	box-shadow: -4px 0 25px rgba(0, 0, 0, 0.15) !important;
+	transform: translateX(100%) !important;
+	transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
+	display: flex !important;
+	flex-direction: column !important;
+}
+
+.whatsNew-block.active {
+	transform: translateX(0) !important;
+}
+
+@media screen and (max-width: 782px) {
+	.whatsNew-backdrop,
+	.whatsNew-block {
+		top: 46px !important;
+		height: calc(100vh - 46px) !important;
+	}
+}
+
+.whatsNew-block .block-header {
+	display: flex !important;
+	justify-content: space-between !important;
+	align-items: center !important;
+	padding: 20px 24px !important;
+	border-bottom: 1px solid #e2e8f0 !important;
+	background: #ffffff !important;
+}
+
+.whatsNew-block .block-header h3 {
+	margin: 0 !important;
+	font-size: 18px !important;
+	font-weight: 700 !important;
+	color: #0f172a !important;
+	font-family: 'Inter', sans-serif !important;
+}
+
+.whatsNew-block .block-header button.close-block {
+	background: transparent !important;
+	border: 0 !important;
+	cursor: pointer !important;
+	padding: 4px !important;
+	display: flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	color: #64748b !important;
+	border-radius: 4px !important;
+	transition: color 0.15s ease, background-color 0.15s ease !important;
+}
+
+.whatsNew-block .block-header button.close-block:hover {
+	color: #0f172a !important;
+	background-color: #f1f5f9 !important;
+}
+
+.whatsNew-block .block-header .close-block svg {
+	width: 20px !important;
+	height: 20px !important;
+}
+
+.whatsNew-block .changeLog-conntent {
+	flex: 1 !important;
+	overflow-y: auto !important;
+	padding: 20px 24px !important;
+	font-family: 'Inter', sans-serif !important;
+}
+
+.whatsNew-block .changeLog-conntent br {
+	display: none !important;
+}
+
+.whatsNew-block .changeLog-conntent strong {
+	display: block !important;
+	font-size: 16px !important;
+	color: #0f172a !important;
+	font-weight: 600 !important;
+	font-family: 'Inter', sans-serif !important;
+	padding: 0 !important;
+	margin-top: 18px !important;
+	margin-bottom: 8px !important;
+}
+
+.whatsNew-block .changeLog-conntent strong:first-child {
+	margin-top: 0 !important;
+}
+
+.whatsNew-block .changeLog-conntent ol {
+	margin: 0 0 16px 20px !important;
+	padding: 0 !important;
+}
+
+.whatsNew-block .changeLog-conntent li {
+	margin-bottom: 6px !important;
+	font-size: 13.5px !important;
+	color: #475569 !important;
+	line-height: 1.5 !important;
+}
+
+/* ==========================================================================
+   Notices & Dismissible Alerts
+   ========================================================================== */
+.wpsslwp-wizard-notices-wrapper {
+	width: 100%;
+}
+
+.wpsslwp-wizard-notices-wrapper:empty {
+	display: none !important;
+}
+
+.wpsslwp-wizard-notices-wrapper .wpsslwp-wizard-alert {
+	margin: 0 0 20px 0 !important;
+}
+
+.wpsslwp-wizard-alert {
+	padding: 13px 16px;
+	border-radius: 8px;
+	margin: 0 0 24px 0 !important;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	font-family: 'Inter', sans-serif !important;
+	font-size: 13.5px;
+	line-height: 1.5;
+	position: relative;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+	box-sizing: border-box;
+}
+
+.wpsslwp-wizard-alert p {
+	margin: 0 !important;
+	font-size: 13.5px !important;
+	color: inherit !important;
+	line-height: 1.5 !important;
+}
+
+.wpsslwp-wizard-alert .wpsslwp-alert-icon {
+	flex-shrink: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 28px;
+	height: 28px;
+	border-radius: 50%;
+}
+
+.wpsslwp-wizard-alert .wpsslwp-alert-icon svg {
+	width: 16px;
+	height: 16px;
+	stroke-width: 2.2;
+}
+
+.wpsslwp-wizard-alert .wpsslwp-wizard-alert-text {
+	flex: 1;
+	font-size: 13.5px;
+	line-height: 1.5;
+}
+
+.wpsslwp-wizard-alert .wpsslwp-wizard-alert-text strong {
+	font-weight: 600;
+	margin-right: 3px;
+}
+
+.wpsslwp-wizard-alert .wpsslwp-wizard-alert-close {
+	background: transparent;
+	border: none;
+	cursor: pointer;
+	width: 24px;
+	height: 24px;
+	border-radius: 6px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0;
+	font-size: 18px;
+	line-height: 1;
+	color: inherit;
+	opacity: 0.6;
+	transition: all 0.15s ease;
+	flex-shrink: 0;
+	margin-left: auto;
+}
+
+.wpsslwp-wizard-alert .wpsslwp-wizard-alert-close:hover {
+	opacity: 1;
+}
+
+/* Alert Variants */
+.wpsslwp-wizard-alert.error {
+	background-color: #fef2f2 !important;
+	border: 1px solid #fca5a5 !important;
+	color: #991b1b !important;
+	border-radius: 8px !important;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04) !important;
+}
+
+.wpsslwp-wizard-alert.error .wpsslwp-alert-icon {
+	background: transparent !important;
+	color: #dc2626 !important;
+	width: auto !important;
+	height: auto !important;
+}
+
+.wpsslwp-wizard-alert.error .wpsslwp-alert-icon svg {
+	stroke: #dc2626 !important;
+}
+
+.wpsslwp-wizard-alert.error .wpsslwp-wizard-alert-text strong {
+	color: #991b1b !important;
+	font-weight: 600 !important;
+}
+
+.wpsslwp-wizard-alert.error .wpsslwp-wizard-alert-close {
+	color: #991b1b !important;
+}
+
+.wpsslwp-wizard-alert.warning {
+	background-color: #fffbeb !important;
+	border: 1px solid #fde68a !important;
+	color: #92400e !important;
+	border-radius: 8px !important;
+}
+
+.wpsslwp-wizard-alert.warning .wpsslwp-alert-icon {
+	background: transparent !important;
+	color: #d97706 !important;
+	width: auto !important;
+	height: auto !important;
+}
+
+.wpsslwp-wizard-alert.warning .wpsslwp-alert-icon svg {
+	stroke: #d97706 !important;
+}
+
+.wpsslwp-wizard-alert.success,
+.wpsslwp-wizard-alert.passed,
+.wpsslwp-wizard-alert.updated {
+	background-color: #f0fdf4 !important;
+	border: 1px solid #bbf7d0 !important;
+	color: #166534 !important;
+	border-radius: 8px !important;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04) !important;
+}
+
+.wpsslwp-wizard-alert.success .wpsslwp-alert-icon,
+.wpsslwp-wizard-alert.passed .wpsslwp-alert-icon,
+.wpsslwp-wizard-alert.updated .wpsslwp-alert-icon {
+	background: transparent !important;
+	color: #16a34a !important;
+	width: auto !important;
+	height: auto !important;
+}
+
+.wpsslwp-wizard-alert.success .wpsslwp-alert-icon svg,
+.wpsslwp-wizard-alert.passed .wpsslwp-alert-icon svg,
+.wpsslwp-wizard-alert.updated .wpsslwp-alert-icon svg {
+	stroke: #16a34a !important;
+}
+
+.wpsslwp-wizard-alert.success .wpsslwp-wizard-alert-text strong,
+.wpsslwp-wizard-alert.passed .wpsslwp-wizard-alert-text strong,
+.wpsslwp-wizard-alert.updated .wpsslwp-wizard-alert-text strong {
+	color: #166534 !important;
+	font-weight: 600 !important;
+}
+
+.wpsslwp-wizard-alert.success .wpsslwp-wizard-alert-close,
+.wpsslwp-wizard-alert.passed .wpsslwp-wizard-alert-close,
+.wpsslwp-wizard-alert.updated .wpsslwp-wizard-alert-close {
+	color: #166534 !important;
+}
+
+/* ==========================================================================
+   Step Body Card
+   ========================================================================== */
+.wpsslwp-setup-wizard-body {
+	background: #ffffff;
+	border: 1px solid #e2e8f0;
+	border-radius: 8px;
+	box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.05);
+	padding: 36px 40px;
+	color: #334155;
+	min-height: 250px;
+	box-sizing: border-box;
+}
+
+.wpsslwp-setup-wizard-container.step-api .wpsslwp-setup-wizard-body {
+	padding: 30px 32px !important;
+}
+
+.wpsslwp-wizard-step-content h2 {
+	font-family: 'Inter', sans-serif !important;
+	font-size: 22px !important;
+	font-weight: 500 !important;
+	color: #334155 !important;
+	margin-top: 0 !important;
+	margin-bottom: 8px !important;
+}
+
+.wpsslwp-wizard-step-content p {
+	font-family: 'Inter', sans-serif !important;
+	font-size: 14px !important;
+	line-height: 1.5 !important;
+	color: #64748b !important;
+	margin-top: 0 !important;
+	margin-bottom: 24px !important;
+}
+
+/* ==========================================================================
+   Form Controls, Inputs & Dropdowns
+   ========================================================================== */
+.wpsslwp-form-group {
+	margin-bottom: 24px;
+}
+
+.wpsslwp-form-group label:not(.wpsslwp-radio-card):not(.wpsslwp-radio-label),
+.wpsslwp-label {
+	display: block !important;
+	font-weight: 600 !important;
+	color: #374151 !important;
+	margin-bottom: 8px !important;
+	font-size: 13px !important;
+}
+
+.wpsslwp-form-group input[type="text"]:not(.wpsslwp-custom-input):not(.edit-header-input),
+.wpsslwp-form-group input[type="password"]:not(.wpsslwp-custom-input),
+.wpsslwp-input:not(.wpsslwp-custom-input),
+#client_id,
+#client_secret {
+	font-family: 'Inter', sans-serif !important;
+	width: 100% !important;
+	max-width: 500px !important;
+	height: 40px !important;
+	padding: 8px 12px !important;
+	border: 1px solid #cbd5e1 !important;
+	border-radius: 6px !important;
+	font-size: 14px !important;
+	color: #334155 !important;
+	background-color: #ffffff !important;
+	box-sizing: border-box !important;
+	transition: all 0.2s ease !important;
+	line-height: 1.5 !important;
+	display: block !important;
+}
+
+.wpsslwp-form-group input[type="text"]:not(.wpsslwp-custom-input):focus,
+.wpsslwp-form-group input[type="password"]:not(.wpsslwp-custom-input):focus,
+.wpsslwp-input:not(.wpsslwp-custom-input):focus,
+#client_id:focus,
+#client_secret:focus {
+	border-color: #3b82f6 !important;
+	background-color: #ffffff !important;
+	box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15) !important;
+	outline: none !important;
+}
+
+.wpsslwp-form-group select:not(.wpsslwp-custom-select),
+.wpsslwp-select:not(.wpsslwp-custom-select) {
+	font-family: 'Inter', sans-serif !important;
+	width: 100% !important;
+	max-width: 500px !important;
+	height: 42px !important;
+	padding: 10px 35px 10px 14px !important;
+	border: 1px solid #cbd5e1 !important;
+	border-radius: 6px !important;
+	font-size: 14px !important;
+	color: #334155 !important;
+	background-color: #ffffff !important;
+	box-sizing: border-box !important;
+	transition: all 0.2s ease !important;
+	line-height: 1.5 !important;
+	display: block !important;
+	appearance: none !important;
+	-webkit-appearance: none !important;
+	-moz-appearance: none !important;
+	background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10'%3E%3Cpath d='M1 3.5l4 4 4-4' stroke='%2364748b' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") !important;
+	background-repeat: no-repeat !important;
+	background-position: right 14px center !important;
+	background-size: 12px !important;
+	cursor: pointer !important;
+}
+
+.wpsslwp-form-group select:not(.wpsslwp-custom-select):focus,
+.wpsslwp-select:not(.wpsslwp-custom-select):focus {
+	border-color: #3b82f6 !important;
+	background-color: #ffffff !important;
+	box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15) !important;
+	outline: none !important;
+	background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10'%3E%3Cpath d='M1 3.5l4 4 4-4' stroke='%232563eb' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") !important;
+	background-repeat: no-repeat !important;
+	background-position: right 14px center !important;
+	background-size: 12px !important;
+}
+
+/* ==========================================================================
+   Custom 48px Height Input & Dropdown Boxes with Leading Icons
+   ========================================================================== */
+.wpsslwp-custom-input-box {
+	position: relative !important;
+	display: flex !important;
+	align-items: center !important;
+	background: #ffffff !important;
+	border: 1px solid #e2e8f0 !important;
+	border-radius: 8px !important;
+	height: 48px !important;
+	padding: 0 16px !important;
+	box-sizing: border-box !important;
+	transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+	max-width: 600px !important;
+	width: 100% !important;
+}
+
+.wpsslwp-custom-input-box:hover {
+	border-color: #cbd5e1 !important;
+}
+
+.wpsslwp-custom-input-box:focus-within {
+	border-color: #3b82f6 !important;
+	box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12) !important;
+}
+
+.wpsslwp-custom-input-box.has-error {
+	border-color: #ef4444 !important;
+	box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15) !important;
+}
+
+.wpsslwp-field-error-msg {
+	color: #ef4444 !important;
+	font-size: 13px !important;
+	margin-top: 6px !important;
+	margin-bottom: 14px !important;
+	font-weight: 500 !important;
+	display: flex !important;
+	align-items: center !important;
+	gap: 6px !important;
+}
+
+.wpsslwp-box-lead-icon {
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	flex-shrink: 0 !important;
+	margin-right: 12px !important;
+	width: 22px !important;
+	height: 22px !important;
+	pointer-events: none !important;
+	position: relative !important;
+	z-index: 3 !important;
+}
+
+.wpsslwp-box-tail-chevron {
+	position: absolute !important;
+	right: 16px !important;
+	top: 50% !important;
+	transform: translateY(-50%) !important;
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	pointer-events: none !important;
+	z-index: 3 !important;
+}
+
+select.wpsslwp-custom-select,
+select.wpsslwp-custom-select:focus,
+select.wpsslwp-custom-select:active,
+select.wpsslwp-custom-select:hover,
+#form_id.wpsslwp-custom-select,
+#spreadsheet_id.wpsslwp-custom-select,
+#sheet_name.wpsslwp-custom-select {
+	position: absolute !important;
+	top: 0 !important;
+	left: 0 !important;
+	width: 100% !important;
+	max-width: none !important;
+	height: 100% !important;
+	border: none !important;
+	outline: none !important;
+	border-radius: 8px !important;
+	background: transparent !important;
+	background-color: transparent !important;
+	background-image: none !important;
+	font-family: Inter, sans-serif !important;
+	font-size: 14px !important;
+	font-weight: 500 !important;
+	color: #0f172a !important;
+	padding: 0 42px 0 48px !important;
+	box-shadow: none !important;
+	margin: 0 !important;
+	appearance: none !important;
+	-webkit-appearance: none !important;
+	-moz-appearance: none !important;
+	cursor: pointer !important;
+	text-overflow: ellipsis !important;
+	white-space: nowrap !important;
+	overflow: hidden !important;
+	z-index: 2 !important;
+}
+
+select.wpsslwp-custom-select option {
+	background: #ffffff !important;
+	color: #0f172a !important;
+	font-size: 14px !important;
+	font-weight: 400 !important;
+	padding: 8px 12px !important;
+}
+
+input.wpsslwp-custom-input,
+input.wpsslwp-custom-input:focus,
+input.wpsslwp-custom-input:active,
+#new_spreadsheet_name,
+#new_sheet_name,
+#new_sheet_name_existing,
+#existing_new_sheet_name {
+	flex: 1 !important;
+	width: 100% !important;
+	max-width: none !important;
+	height: 100% !important;
+	border: none !important;
+	outline: none !important;
+	background: transparent !important;
+	background-color: transparent !important;
+	background-image: none !important;
+	font-family: Inter, sans-serif !important;
+	font-size: 14px !important;
+	font-weight: 500 !important;
+	color: #0f172a !important;
+	padding: 0 !important;
+	box-shadow: none !important;
+}
+
+input.wpsslwp-custom-input:focus,
+input.wpsslwp-custom-input:active,
+#new_spreadsheet_name:focus,
+#new_spreadsheet_name:active,
+#new_sheet_name:focus,
+#new_sheet_name:active,
+#new_sheet_name_existing:focus,
+#new_sheet_name_existing:active,
+#existing_new_sheet_name:focus,
+#existing_new_sheet_name:active {
+	border: none !important;
+	outline: none !important;
+	background: transparent !important;
+	background-color: transparent !important;
+	box-shadow: none !important;
+}
+
+.wpsslwp-custom-input-box.no-lead-icon select.wpsslwp-custom-select,
+.wpsslwp-custom-input-box.no-lead-icon input.wpsslwp-custom-input {
+	padding-left: 16px !important;
+}
+
+/* ==========================================================================
+   Radio Selection Cards & Groups
+   ========================================================================== */
+.wpsslwp-radio-card-grid {
+	display: grid !important;
+	grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+	gap: 16px !important;
+	margin: 16px 0 20px 0 !important;
+	max-width: 900px !important;
+}
+
+@media (max-width: 640px) {
+	.wpsslwp-radio-card-grid {
+		grid-template-columns: 1fr !important;
+	}
+}
+
+.wpsslwp-radio-card {
+	display: flex !important;
+	flex-direction: row !important;
+	align-items: center !important;
+	gap: 14px !important;
+	padding: 14px 18px !important;
+	min-height: 68px !important;
+	background: #ffffff !important;
+	border: 1.5px solid #e2e8f0 !important;
+	border-radius: 8px !important;
+	cursor: pointer !important;
+	transition: all 0.2s ease !important;
+	position: relative !important;
+	box-sizing: border-box !important;
+	user-select: none !important;
+	margin: 0 !important;
+	text-align: left !important;
+}
+
+.wpsslwp-radio-card:hover {
+	border-color: #cbd5e1 !important;
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03) !important;
+}
+
+.wpsslwp-radio-card.active,
+.wpsslwp-radio-card:has(input[type="radio"]:checked) {
+	border-color: #3b82f6 !important;
+	background: #f0f7ff !important;
+	box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.1) !important;
+}
+
+.wpsslwp-radio-card input[type="radio"] {
+	position: absolute !important;
+	opacity: 0 !important;
+	width: 0 !important;
+	height: 0 !important;
+	margin: 0 !important;
+	pointer-events: none !important;
+}
+
+.wpsslwp-radio-circle {
+	width: 20px !important;
+	height: 20px !important;
+	border: 2px solid #cbd5e1 !important;
+	border-radius: 50% !important;
+	background: #ffffff !important;
+	flex-shrink: 0 !important;
+	display: flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	transition: all 0.2s ease !important;
+	position: relative !important;
+	box-sizing: border-box !important;
+	margin: 0 !important;
+}
+
+.wpsslwp-radio-card.active .wpsslwp-radio-circle,
+.wpsslwp-radio-card:has(input[type="radio"]:checked) .wpsslwp-radio-circle {
+	border-color: #2563eb !important;
+}
+
+.wpsslwp-radio-card.active .wpsslwp-radio-circle::after,
+.wpsslwp-radio-card:has(input[type="radio"]:checked) .wpsslwp-radio-circle::after {
+	content: "" !important;
+	width: 10px !important;
+	height: 10px !important;
+	background: #2563eb !important;
+	border-radius: 50% !important;
+	display: block !important;
+}
+
+.wpsslwp-radio-card-icon-wrap {
+	flex-shrink: 0 !important;
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	width: 32px !important;
+	height: 42px !important;
+	line-height: 1 !important;
+	margin: 0 !important;
+}
+
+.wpsslwp-radio-card-icon-wrap svg {
+	display: block !important;
+	flex-shrink: 0 !important;
+	width: 32px !important;
+	height: 42px !important;
+}
+
+.wpsslwp-radio-card-content {
+	display: flex !important;
+	flex-direction: column !important;
+	align-items: flex-start !important;
+	justify-content: center !important;
+	gap: 3px !important;
+	flex: 1 !important;
+	text-align: left !important;
+	margin: 0 !important;
+}
+
+.wpsslwp-radio-card-title {
+	font-size: 15px !important;
+	font-weight: 600 !important;
+	color: #0f172a !important;
+	line-height: 1.25 !important;
+	display: block !important;
+	text-align: left !important;
+	margin: 0 !important;
+}
+
+.wpsslwp-radio-card-desc {
+	font-size: 13px !important;
+	font-weight: 400 !important;
+	color: #64748b !important;
+	line-height: 1.4 !important;
+	display: block !important;
+	text-align: left !important;
+	margin: 0 !important;
+}
+
+.wpsslwp-radio-toggle-group {
+	display: flex;
+	gap: 16px;
+	margin-top: 8px;
+}
+
+.wpsslwp-radio-label {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	cursor: pointer;
+	font-size: 14px;
+	color: #475569;
+}
+
+/* Conditional Fields Container */
+.wpsslwp-conditional-fields {
+	margin-top: 20px;
+	padding: 0;
+	background: transparent;
+	border: none;
+}
+
+/* ==========================================================================
+   Buttons & Navigation Action Bar
+   ========================================================================== */
+.wpsslwp-button {
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	padding: 10px 20px !important;
+	font-size: 14px !important;
+	font-weight: 500 !important;
+	border-radius: 6px !important;
+	text-decoration: none !important;
+	transition: all 0.2s ease !important;
+	cursor: pointer !important;
+	border: 1px solid transparent !important;
+	line-height: 1.4 !important;
+	box-sizing: border-box !important;
+	font-family: 'Inter', sans-serif !important;
+}
+
+.wpsslwp-button-primary {
+	background-color: #2563eb !important;
+	border-color: #2563eb !important;
+	color: #ffffff !important;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05) !important;
+}
+
+.wpsslwp-button-primary:hover {
+	background-color: #1d4ed8 !important;
+	border-color: #1d4ed8 !important;
+	color: #ffffff !important;
+	box-shadow: 0 2px 4px rgba(37, 99, 235, 0.2) !important;
+}
+
+#wpwrap .wpsslwp-setup-wizard-container .wpsslwp-button-secondary:not(#selectnone),
+#wpwrap .wpsslwp-setup-wizard-overlay .wpsslwp-button-secondary:not(#selectnone),
+.wpsslwp-setup-wizard-container .wpsslwp-button-secondary:not(#selectnone),
+.wpsslwp-setup-wizard-overlay .wpsslwp-button-secondary:not(#selectnone),
+.wpsslwp-step-actions .wpsslwp-button-secondary,
+.wpsslwp-step-actions a.wpsslwp-button-secondary,
+.wpsslwp-empty-actions .wpsslwp-button-secondary,
+.wpsslwp-button-secondary:not(#selectnone) {
+	background-color: #ffffff !important;
+	color: #475569 !important;
+	border: 1px solid #cbd5e1 !important;
+	text-decoration: none !important;
+}
+
+#wpwrap .wpsslwp-setup-wizard-container .wpsslwp-button-secondary:not(#selectnone):hover,
+#wpwrap .wpsslwp-setup-wizard-container .wpsslwp-button-secondary:not(#selectnone):focus,
+#wpwrap .wpsslwp-setup-wizard-container .wpsslwp-button-secondary:hover,
+#wpwrap .wpsslwp-setup-wizard-container .wpsslwp-button-secondary:focus,
+#wpwrap .wpsslwp-setup-wizard-overlay .wpsslwp-button-secondary:not(#selectnone):hover,
+#wpwrap .wpsslwp-setup-wizard-overlay .wpsslwp-button-secondary:not(#selectnone):focus,
+#wpwrap .wpsslwp-setup-wizard-overlay .wpsslwp-button-secondary:hover,
+#wpwrap .wpsslwp-setup-wizard-overlay .wpsslwp-button-secondary:focus,
+.wpsslwp-setup-wizard-container .wpsslwp-button-secondary:not(#selectnone):hover,
+.wpsslwp-setup-wizard-container .wpsslwp-button-secondary:not(#selectnone):focus,
+.wpsslwp-setup-wizard-container .wpsslwp-button-secondary:hover,
+.wpsslwp-setup-wizard-container .wpsslwp-button-secondary:focus,
+.wpsslwp-setup-wizard-overlay .wpsslwp-button-secondary:not(#selectnone):hover,
+.wpsslwp-setup-wizard-overlay .wpsslwp-button-secondary:not(#selectnone):focus,
+.wpsslwp-setup-wizard-overlay .wpsslwp-button-secondary:hover,
+.wpsslwp-setup-wizard-overlay .wpsslwp-button-secondary:focus,
+.wpsslwp-step-actions .wpsslwp-button-secondary:not(#selectnone):hover,
+.wpsslwp-step-actions .wpsslwp-button-secondary:not(#selectnone):focus,
+.wpsslwp-step-actions .wpsslwp-button-secondary:hover,
+.wpsslwp-step-actions .wpsslwp-button-secondary:focus,
+.wpsslwp-step-actions a.wpsslwp-button-secondary:not(#selectnone):hover,
+.wpsslwp-step-actions a.wpsslwp-button-secondary:not(#selectnone):focus,
+.wpsslwp-empty-actions .wpsslwp-button-secondary:not(#selectnone):hover,
+.wpsslwp-empty-actions .wpsslwp-button-secondary:not(#selectnone):focus,
+.wpsslwp-empty-actions .wpsslwp-button-secondary:hover,
+.wpsslwp-empty-actions .wpsslwp-button-secondary:focus,
+.wpsslwp-button-secondary:hover,
+.wpsslwp-button-secondary:focus {
+	background-color: #f1f5f9 !important;
+	color: #1e293b !important;
+	border-color: #94a3b8 !important;
+	text-decoration: none !important;
+}
+
+.wpsslwp-button-large {
+	padding: 11px 24px !important;
+	font-size: 14px !important;
+	font-weight: 600 !important;
+}
+
+.wpsslwp-button-danger {
+	color: #dc2626 !important;
+	border: 1px solid #fca5a5 !important;
+	background-color: #fef2f2 !important;
+}
+
+.wpsslwp-button-danger:hover {
+	background-color: #fee2e2 !important;
+	border-color: #f87171 !important;
+}
+
+.wpsslwp-step-actions {
+	display: flex !important;
+	gap: 15px !important;
+	margin-top: 30px !important;
+	padding-top: 20px !important;
+	border-top: 1px solid #e2e8f0 !important;
+	justify-content: space-between !important;
+	align-items: center !important;
+}
+
+.wpsslwp-step-actions.centered {
+	justify-content: center !important;
+}
+
+.wpsslwp-step-actions-left {
+	margin-right: auto !important;
+	display: flex !important;
+	align-items: center !important;
+	gap: 12px !important;
+}
+
+.wpsslwp-step-actions-right {
+	display: flex !important;
+	gap: 12px !important;
+	align-items: center !important;
+}
+
+.wpsslwp-exit-link {
+	color: #64748b !important;
+	text-decoration: none !important;
+	font-size: 14px !important;
+	font-weight: 500 !important;
+	transition: color 0.2s !important;
+}
+
+.wpsslwp-exit-link:hover {
+	color: #0f172a !important;
+	text-decoration: underline !important;
+}
+
+/* ==========================================================================
+   Connection Status Card & API Step
+   ========================================================================== */
+.wpsslwp-api-section {
+	text-align: left;
+}
+
+.wpsslwp-connection-status {
+	display: inline-flex !important;
+	align-items: center !important;
+	gap: 8px !important;
+	padding: 6px 14px !important;
+	border-radius: 20px !important;
+	font-size: 13px !important;
+	margin-bottom: 20px !important;
+}
+
+.wpsslwp-connection-status.connected {
+	background: #ecfdf5 !important;
+	color: #065f46 !important;
+}
+
+.wpsslwp-connection-status.connected .status-indicator {
+	background: #10b981 !important;
+}
+
+.wpsslwp-connection-status.disconnected,
+.wpsslwp-connection-status.error {
+	background: #fef2f2 !important;
+	color: #991b1b !important;
+}
+
+.wpsslwp-connection-status.disconnected .status-indicator,
+.wpsslwp-connection-status.error .status-indicator {
+	background: #ef4444 !important;
+}
+
+.wpsslwp-connection-status.ready {
+	background: #eff6ff !important;
+	color: #1e40af !important;
+}
+
+.wpsslwp-connection-status.ready .status-indicator {
+	background: #3b82f6 !important;
+}
+
+.status-indicator {
+	width: 8px !important;
+	height: 8px !important;
+	border-radius: 50% !important;
+	display: inline-block !important;
+}
+
+.wpsslwp-connected-account-info {
+	margin-bottom: 20px !important;
+	font-size: 14px !important;
+	color: #475569 !important;
+	display: flex !important;
+	align-items: center !important;
+	gap: 6px !important;
+	line-height: 1.5 !important;
+}
+
+.wpsslwp-connected-account-info .wpsslwp-account-email-label {
+	color: #64748b !important;
+	font-weight: 600 !important;
+}
+
+.wpsslwp-connected-account-info .wpsslwp-account-email {
+	color: #0f172a !important;
+	font-weight: 500 !important;
+	word-break: break-all !important;
+}
+
+.wpsslwp-connected-account-info .wpsslwp-account-verified-icon {
+	display: inline-flex !important;
+	align-items: center !important;
+	color: #10b981 !important;
+	flex-shrink: 0 !important;
+}
+
+.wpsslwp-api-actions {
+	display: flex !important;
+	gap: 15px !important;
+	margin-top: 20px !important;
+	align-items: center !important;
+	justify-content: flex-start !important;
+}
+
+.wpsslwp-advanced-toggle-container {
+	margin-top: 26px !important;
+	border-top: 1px solid #e2e8f0 !important;
+	padding-top: 20px !important;
+	text-align: left !important;
+	width: 100% !important;
+}
+
+.wpsslwp-advanced-toggle-container h4 {
+	margin: 0 0 6px !important;
+	font-size: 16px !important;
+	color: #1e293b !important;
+	font-weight: 600 !important;
+}
+
+.wpsslwp-advanced-toggle-container p {
+	font-size: 13px !important;
+	color: #64748b !important;
+	margin-top: 0 !important;
+	margin-bottom: 14px !important;
+}
+
+.wpsslwp-step-help {
+	margin-top: 35px !important;
+	background-color: #f8fafc !important;
+	border-radius: 8px !important;
+	padding: 20px !important;
+	border: 1px solid #e2e8f0 !important;
+}
+
+#wpsslwp-step-api .wpsslwp-step-help {
+	margin-top: 22px !important;
+	padding: 16px 20px !important;
+}
+
+.wpsslwp-step-help h4 {
+	margin: 0 0 6px !important;
+	font-size: 15px !important;
+	color: #1e293b !important;
+	font-weight: 600 !important;
+}
+
+.wpsslwp-step-help p {
+	font-size: 13px !important;
+	color: #64748b !important;
+	margin: 0 !important;
+	line-height: 1.5 !important;
+}
+
+.wpsslwp-step-help a {
+	color: #2563eb !important;
+	text-decoration: none !important;
+}
+
+.wpsslwp-step-help a:hover {
+	text-decoration: underline !important;
+}
+
+/* Copy URL Table and Copy Icon styling in setup wizard */
+.copy-url-table {
+	background: transparent !important;
+	border: none !important;
+	border-radius: 0 !important;
+	padding: 0 !important;
+	margin-top: 20px !important;
+}
+
+.copy-url-table ul {
+	margin: 0 !important;
+	padding: 0 !important;
+	list-style: none !important;
+}
+
+.copy-url-table ul li {
+	margin-bottom: 14px !important;
+	font-size: 13px !important;
+	font-weight: 500 !important;
+	color: #383e46 !important;
+}
+
+.copy-url-table ul li:last-child {
+	margin-bottom: 0 !important;
+}
+
+.copy-url-table ul li label {
+	color: #64748b !important;
+	font-weight: 600 !important;
+	margin-bottom: 6px !important;
+	display: block !important;
+	font-size: 13px !important;
+}
+
+.copy-url-text {
+	display: flex !important;
+	align-items: center !important;
+	gap: 8px !important;
+	font-size: 14px !important;
+	color: #0f172a !important;
+}
+
+.copy-url-text span:first-child {
+	font-family: inherit !important;
+	font-size: 13.5px !important;
+	background: transparent !important;
+	border: none !important;
+	border-radius: 0 !important;
+	padding: 0 !important;
+	color: #0f172a !important;
+	word-break: break-all !important;
+	max-width: none !important;
+	flex: none !important;
+}
+
+.copy-url-text .copy-icon {
+	position: relative !important;
+	padding: 2px 8px !important;
+	cursor: pointer !important;
+	line-height: 1 !important;
+	display: inline-flex !important;
+	align-items: center !important;
+	background: transparent !important;
+	border: none !important;
+	box-shadow: none !important;
+}
+
+.copy-url-text .copy-icon:hover {
+	background: transparent !important;
+	border: none !important;
+}
+
+.copy-url-text .copy-icon svg {
+	display: block !important;
+}
+
+.copy-url-text .copy-icon .tooltip-text {
+	background: #2563eb !important;
+	border-radius: 5px !important;
+	color: #fff !important;
+	font-size: 11px !important;
+	font-weight: 500 !important;
+	left: 50% !important;
+	line-height: 16px !important;
+	opacity: 0 !important;
+	padding: 5px 12px !important;
+	position: absolute !important;
+	top: -38px !important;
+	transform: translateX(-50%) !important;
+	transition: opacity 0.3s ease, visibility 0.3s ease !important;
+	width: max-content !important;
+	z-index: 999 !important;
+	visibility: hidden !important;
+	pointer-events: none !important;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15) !important;
+}
+
+.copy-url-text .copy-icon .tooltip-text:before {
+	border-left: 5px solid transparent !important;
+	border-right: 5px solid transparent !important;
+	border-top: 5px solid #2563eb !important;
+	content: "" !important;
+	left: 50% !important;
+	position: absolute !important;
+	top: 100% !important;
+	transform: translateX(-50%) !important;
+}
+
+.copy-icon.tooltip-click .tooltip-text {
+	opacity: 1 !important;
+	visibility: visible !important;
+}
+
+/* ==========================================================================
+   Field Mapping (Step 4: Core specific)
+   ========================================================================== */
+.generalSetting-sheet-headers-row h2,
+.generalSetting-sheet-headers-row h4,
+#wpsslwp-step-mapping .generalSetting-left h2,
+#wpsslwp-step-mapping .generalSetting-left h4 {
+	font-family: 'Inter', sans-serif !important;
+	font-size: 22px !important;
+	font-weight: 500 !important;
+	color: #1e293b !important;
+	margin: 0 0 8px 0 !important;
+	line-height: 1.3 !important;
+}
+
+.generalSetting-sheet-headers-row p,
+#wpsslwp-step-mapping .generalSetting-left p {
+	font-family: 'Inter', sans-serif !important;
+	font-size: 14px !important;
+	color: #64748b !important;
+	line-height: 1.5 !important;
+	margin: 0 0 10px 0 !important;
+}
+
+.selectall-btnset {
+	width: 100% !important;
+	margin-bottom: 20px !important;
+	display: flex !important;
+	gap: 20px !important;
+	justify-content: flex-end !important;
+	padding-top: 12px !important;
+}
+
+.selectall-btnset button,
+.selectall-btnset .wpsslwp-button {
+	background: transparent !important;
+	border: 0 !important;
+	border-radius: 0 !important;
+	box-shadow: none !important;
+	padding: 5px 0 !important;
+	font-weight: 500 !important;
+	font-size: 14px !important;
+	cursor: pointer !important;
+	min-height: auto !important;
+	line-height: normal !important;
+	text-transform: capitalize !important;
+}
+
+#wpwrap .wpsslwp-setup-wizard-container .selectall-btnset button#selectall,
+#wpwrap .wpsslwp-setup-wizard-container .selectall-btnset .wpsslwp-button-primary,
+.selectall-btnset button#selectall,
+.selectall-btnset .wpsslwp-button-primary {
+	color: var(--primary-color, #4169E1) !important;
+	border: 0 !important;
+	border-bottom: 2px solid var(--primary-color, #4169E1) !important;
+	background: transparent !important;
+}
+
+#wpwrap .wpsslwp-setup-wizard-container .selectall-btnset button#selectall:hover,
+#wpwrap .wpsslwp-setup-wizard-container .selectall-btnset .wpsslwp-button-primary:hover,
+.selectall-btnset button#selectall:hover,
+.selectall-btnset .wpsslwp-button-primary:hover {
+	color: var(--hover-color, #547cf4) !important;
+	border: 0 !important;
+	border-bottom: 2px solid var(--hover-color, #547cf4) !important;
+	background: transparent !important;
+}
+
+#wpwrap .wpsslwp-setup-wizard-container .selectall-btnset button#selectnone,
+#wpwrap .wpsslwp-setup-wizard-container .selectall-btnset .wpsslwp-button-secondary,
+.selectall-btnset button#selectnone,
+.selectall-btnset .wpsslwp-button-secondary {
+	color: #64748b !important;
+	border: 0 !important;
+	border-bottom: 2px solid #64748b !important;
+	background: transparent !important;
+}
+
+#wpwrap .wpsslwp-setup-wizard-container .selectall-btnset button#selectnone:hover,
+#wpwrap .wpsslwp-setup-wizard-container .selectall-btnset .wpsslwp-button-secondary:hover,
+.selectall-btnset button#selectnone:hover,
+.selectall-btnset .wpsslwp-button-secondary:hover {
+	color: #475569 !important;
+	border: 0 !important;
+	border-bottom: 2px solid #475569 !important;
+	background: transparent !important;
+}
+
+ul.sheet-headers,
+ul.sheet-headers.wpsslwp-ui-sortable {
+	display: grid !important;
+	grid-template-columns: repeat(4, 1fr) !important;
+	gap: 15px !important;
+	list-style: none !important;
+	padding: 0 !important;
+	margin: 0 0 30px 0 !important;
+	width: 100% !important;
+	max-width: 100% !important;
+	box-sizing: border-box !important;
+	float: none !important;
+	border: none !important;
+}
+
+@media (max-width: 1200px) {
+	ul.sheet-headers,
+	ul.sheet-headers.wpsslwp-ui-sortable {
+		grid-template-columns: repeat(3, 1fr) !important;
+	}
+}
+
+@media (max-width: 860px) {
+	ul.sheet-headers,
+	ul.sheet-headers.wpsslwp-ui-sortable {
+		grid-template-columns: repeat(2, 1fr) !important;
+	}
+}
+
+@media (max-width: 640px) {
+	ul.sheet-headers,
+	ul.sheet-headers.wpsslwp-ui-sortable {
+		grid-template-columns: 1fr !important;
+	}
+}
+
+ul.sheet-headers li.default-form-sheet {
+	background: #ffffff !important;
+	border: 1px solid #dde2e8 !important;
+	border-radius: 5px !important;
+	padding: 14px 15px !important;
+	min-height: 52px !important;
+	height: auto !important;
+	display: flex !important;
+	flex-direction: row !important;
+	justify-content: space-between !important;
+	align-items: center !important;
+	gap: 10px !important;
+	box-shadow: 0px 1px 3px 0px rgba(23, 57, 97, 0.3) !important;
+	transition: all 0.2s ease !important;
+	box-sizing: border-box !important;
+	position: relative !important;
+	margin: 0 !important;
+	float: none !important;
+	width: auto !important;
+	color: #3C434A !important;
+}
+
+ul.sheet-headers li.default-form-sheet:hover,
+ul.sheet-headers li.default-form-sheet:focus-within {
+	border-color: #cbd5e1 !important;
+	box-shadow: 0 2px 5px rgba(23, 57, 97, 0.2) !important;
+	z-index: 100 !important;
+}
+
+ul.sheet-headers li.ui-sortable-placeholder {
+	border: 2px dashed #cbd5e1 !important;
+	background: #f8fafc !important;
+	visibility: visible !important;
+	border-radius: 5px !important;
+	min-height: 52px !important;
+	height: 52px !important;
+}
+
+.orderSheet-left {
+	display: flex !important;
+	flex-direction: column !important;
+	align-items: flex-start !important;
+	justify-content: center !important;
+	flex: 1 !important;
+	min-width: 0 !important;
+	padding-right: 6px !important;
+}
+
+.orderSheet-left .orderSheet-label {
+	cursor: pointer !important;
+	margin: 0 !important;
+	display: flex !important;
+	flex-direction: column !important;
+	align-items: flex-start !important;
+	gap: 1px !important;
+	width: 100% !important;
+}
+
+.orderSheet-left .contacttextfield {
+	font-family: Inter, sans-serif !important;
+	font-size: 13px !important;
+	font-weight: 500 !important;
+	color: #3C434A !important;
+	line-height: 1.3 !important;
+	white-space: nowrap !important;
+	overflow: hidden !important;
+	text-overflow: ellipsis !important;
+	display: flex !important;
+	align-items: center !important;
+	min-height: 24px !important;
+}
+
+.orderSheet-left .fieldsmap,
+#sortable span.fieldsmap {
+	display: block !important;
+	margin: 0 !important;
+	font-family: Inter, sans-serif !important;
+	font-size: 11px !important;
+	color: #64748b !important;
+	font-weight: 400 !important;
+	line-height: 1.2 !important;
+	white-space: nowrap !important;
+	overflow: hidden !important;
+	text-overflow: ellipsis !important;
+	margin-top: 1px !important;
+}
+
+.orderSheet-right {
+	display: flex !important;
+	align-items: center !important;
+	gap: 8px !important;
+	flex-shrink: 0 !important;
+	justify-content: flex-end !important;
+	position: relative !important;
+}
+
+/* Pencil Icon matching WooCommerce / WPForms */
+.orderSheet-right span.ui-icon.ui-icon-pencil {
+	border: 1px solid #dde2e8 !important;
+	width: 24px !important;
+	height: 24px !important;
+	border-radius: 100% !important;
+	min-height: 24px !important;
+	min-width: 24px !important;
+	background: #ffffff !important;
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	box-sizing: border-box !important;
+	line-height: 0 !important;
+	cursor: not-allowed !important;
+	transition: all 0.15s ease !important;
+	position: relative !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	text-indent: 0 !important;
+}
+
+.orderSheet-right span.ui-icon.ui-icon-pencil:hover {
+	border-color: var(--primary-color, #4169E1) !important;
+}
+
+.orderSheet-right span.ui-icon.ui-icon-pencil .pencil-icon {
+	display: flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	width: 12px !important;
+	height: 12px !important;
+	line-height: 0 !important;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+
+.orderSheet-right span.ui-icon.ui-icon-pencil .pencil-icon svg {
+	display: block !important;
+	width: 12px !important;
+	height: 12px !important;
+	flex-shrink: 0 !important;
+	transform: translate(0.5px, -0.5px) !important;
+}
+
+/* Drag Caret Icon matching WooCommerce */
+.orderSheet-right span.ui-icon-caret-2-n-s {
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	width: 14px !important;
+	min-width: 14px !important;
+	height: 24px !important;
+	background: none !important;
+	text-indent: 0 !important;
+	position: relative !important;
+	cursor: not-allowed !important;
+	opacity: 0.5 !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	transition: opacity 0.2s ease !important;
+}
+
+.orderSheet-right span.ui-icon-caret-2-n-s:hover {
+	opacity: 1 !important;
+}
+
+.orderSheet-right span.ui-icon-caret-2-n-s svg {
+	display: block !important;
+	width: 8px !important;
+	height: 12px !important;
+}
+
+/* Reset absolute positioning of UI icons from settings CSS */
+#sortable li span.ui-icon.ui-icon-pencil,
+#sortable li span.ui-icon.ui-icon-check,
+#sortable li span.ui-icon-caret-2-n-s {
+	position: relative !important;
+	left: auto !important;
+	top: auto !important;
+	right: auto !important;
+	margin: 0 !important;
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+}
+
+.wpss-tooltio-link {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.wpss-tooltio-link .tooltip-text {
+	background: #4169E1 !important;
+	border-radius: 5px !important;
+	color: #fff !important;
+	font-size: 11px !important;
+	font-weight: 500 !important;
+	left: 50% !important;
+	line-height: 16px !important;
+	opacity: 0;
+	padding: 5px 12px !important;
+	position: absolute !important;
+	top: -38px !important;
+	transform: translateX(-50%) !important;
+	transition: opacity 0.3s ease, visibility 0.3s ease !important;
+	width: max-content !important;
+	z-index: 999 !important;
+	visibility: hidden;
+	pointer-events: none !important;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15) !important;
+	text-shadow: none !important;
+	text-transform: none !important;
+	letter-spacing: normal !important;
+}
+
+.wpss-tooltio-link .tooltip-text:before {
+	border-left: 5px solid transparent !important;
+	border-right: 5px solid transparent !important;
+	border-top: 5px solid #4169E1 !important;
+	content: "" !important;
+	left: 50% !important;
+	position: absolute !important;
+	top: 100% !important;
+	transform: translateX(-50%) !important;
+}
+
+.wpss-tooltio-link:hover .tooltip-text {
+	opacity: 1 !important;
+	visibility: visible !important;
+}
+
+.disabled-pro-version {
+	opacity: 0.5 !important;
+	cursor: not-allowed !important;
+}
+
+.disabled-pro-version:hover {
+	opacity: 1 !important;
+}
+
+#sortable .checkbox-switch-new {
+	border-radius: 34px !important;
+	position: relative !important;
+	cursor: pointer !important;
+	background-color: #cbd5e1 !important;
+	transition: .4s !important;
+	width: 34px !important;
+	height: 14px !important;
+	display: inline-block !important;
+	margin-top: 0 !important;
+}
+
+#sortable input[type="checkbox"]+.checkbox-switch-new {
+	position: relative !important;
+	right: auto !important;
+	left: auto !important;
+	top: auto !important;
+}
+
+#sortable input[type="checkbox"]:checked+.checkbox-switch-new {
+	background-color: var(--secondary-color, #7B98EE) !important;
+}
+
+#sortable .checkbox-switch-new:before {
+	border-radius: 50% !important;
+	box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.15) !important;
+	position: absolute !important;
+	content: "" !important;
+	height: 18px !important;
+	width: 18px !important;
+	left: -1px !important;
+	bottom: -2px !important;
+	background-color: white !important;
+	transition: .4s !important;
+}
+
+#sortable input[type="checkbox"]:checked+.checkbox-switch-new:before {
+	transform: translateX(18px) !important;
+	background-color: #4169E1 !important;
+}
+
+/* ==========================================================================
+   Settings Card & Switch (Step 5: Settings)
+   ========================================================================== */
+.wpsslwp-settings-card {
+	border: 1px solid #e2e8f0;
+	border-radius: 8px;
+	overflow: hidden;
+	background: #ffffff;
+}
+
+.wpsslwp-setting-option {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 24px;
+	border-bottom: 1px solid #e2e8f0;
+}
+
+.wpsslwp-setting-option:last-child {
+	border-bottom: none;
+}
+
+.wpsslwp-setting-option .setting-desc {
+	flex: 1;
+	padding-right: 25px;
+}
+
+.wpsslwp-setting-option h3 {
+	margin: 0 0 6px 0;
+	font-size: 15px !important;
+	font-weight: 500 !important;
+	color: #334155 !important;
+	font-family: 'Inter', sans-serif !important;
+}
+
+.wpsslwp-setting-option p {
+	margin: 0;
+	font-size: 13.5px;
+	color: #64748b;
+	line-height: 1.5;
+	font-family: 'Inter', sans-serif !important;
+}
+
+.wpsslwp-switch {
+	position: relative;
+	display: inline-block;
+	width: 50px;
+	height: 26px;
+	flex-shrink: 0;
+}
+
+.wpsslwp-switch input {
+	opacity: 0;
+	width: 0;
+	height: 0;
+}
+
+.wpsslwp-slider {
+	position: absolute;
+	cursor: pointer;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background-color: #cbd5e1;
+	transition: .3s;
+	border-radius: 34px;
+}
+
+.wpsslwp-slider:before {
+	position: absolute;
+	content: "";
+	height: 18px;
+	width: 18px;
+	left: 4px;
+	bottom: 4px;
+	background-color: white;
+	transition: .3s;
+	border-radius: 50%;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+}
+
+.wpsslwp-switch input:checked+.wpsslwp-slider {
+	background-color: var(--primary-color, #4169E1);
+}
+
+.wpsslwp-switch input:checked+.wpsslwp-slider:before {
+	transform: translateX(24px);
+}
+
+/* ==========================================================================
+   Testing Step (Step 5: Testing)
+   ========================================================================== */
+.wpsslwp-test-card {
+	background: #f8fafc;
+	border: 1px solid #dbe4ee;
+	border-radius: 8px;
+	padding: 24px 28px;
+	margin: 26px 0 24px;
+	width: 100%;
+	box-sizing: border-box;
+	font-family: 'Inter', sans-serif !important;
+}
+
+.wpsslwp-test-card-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 20px;
+	width: 100%;
+	font-family: 'Inter', sans-serif !important;
+}
+
+.wpsslwp-target-config {
+	font-family: 'Inter', sans-serif !important;
+}
+
+.wpsslwp-target-config h4 {
+	margin: 0 0 6px !important;
+	font-family: 'Inter', sans-serif !important;
+	font-size: 16px !important;
+	font-weight: 600 !important;
+	color: #111827 !important;
+	line-height: 1.4 !important;
+}
+
+.wpsslwp-target-config span {
+	font-family: 'Inter', sans-serif !important;
+	font-size: 14px !important;
+	color: #64748b !important;
+	line-height: 22px !important;
+	display: block !important;
+}
+
+.wpsslwp-target-config span strong {
+	font-family: 'Inter', sans-serif !important;
+	color: #1e293b !important;
+	font-weight: 600 !important;
+}
+
+.wpsslwp-test-result {
+	margin-top: 20px;
+	width: 100%;
+	font-family: 'Inter', sans-serif !important;
+}
+
+.wpsslwp-test-result-card {
+	background: #ffffff !important;
+	border: 1px solid #e2e8f0 !important;
+	border-left: 4px solid #00a32a !important;
+	border-radius: 8px !important;
+	padding: 16px 20px !important;
+	text-align: left !important;
+	margin: 20px 0 0 !important;
+	width: 100% !important;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+	box-sizing: border-box !important;
+	font-family: 'Inter', sans-serif !important;
+}
+
+.wpsslwp-test-result-card.error {
+	border-left-color: #d63638 !important;
+}
+
+.wpsslwp-test-result-header {
+	display: flex !important;
+	align-items: center !important;
+	gap: 10px !important;
+	color: #1e293b !important;
+	font-family: 'Inter', sans-serif !important;
+	font-size: 14px !important;
+	line-height: 1.5 !important;
+}
+
+.wpsslwp-test-result-icon {
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	flex-shrink: 0 !important;
+}
+
+.wpsslwp-test-result-title {
+	flex: 1 !important;
+	color: #1e293b !important;
+	font-family: 'Inter', sans-serif !important;
+	font-size: 14px !important;
+}
+
+.wpsslwp-test-result-title strong {
+	color: #00a32a !important;
+	font-weight: 600 !important;
+}
+
+.wpsslwp-test-result-card.error .wpsslwp-test-result-title strong {
+	color: #d63638 !important;
+}
+
+.wpsslwp-test-result-links {
+	margin-top: 14px !important;
+	padding-top: 12px !important;
+	border-top: 1px solid #f1f5f9 !important;
+	display: flex !important;
+	flex-direction: column !important;
+	gap: 10px !important;
+}
+
+.wpsslwp-test-result-row {
+	display: flex !important;
+	justify-content: space-between !important;
+	align-items: center !important;
+	width: 100% !important;
+	gap: 15px !important;
+	font-size: 14px !important;
+}
+
+.wpsslwp-test-target-info {
+	color: #334155 !important;
+}
+
+.wpsslwp-test-sheet-name {
+	color: #64748b !important;
+	font-weight: normal !important;
+}
+
+.wpsslwp-test-sheet-link {
+	color: var(--primary-color, #4169E1) !important;
+	text-decoration: none !important;
+	font-weight: 600 !important;
+	font-size: 13px !important;
+	display: inline-flex !important;
+	align-items: center !important;
+	gap: 5px !important;
+	transition: color 0.15s ease !important;
+	flex-shrink: 0 !important;
+}
+
+.wpsslwp-test-sheet-link:hover {
+	color: #1d4ed8 !important;
+}
+
+@media (max-width: 768px) {
+	.wpsslwp-test-card-header {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+	.wpsslwp-test-card #wpsslwp-run-test-btn {
+		width: 100%;
+	}
+}
+
+/* ==========================================================================
+   Complete Step (Step 7: Complete)
+   ========================================================================== */
+.wpsslwp-success-animation {
+	display: flex;
+	justify-content: center;
+	margin-bottom: 25px;
+}
+
+.wpsslwp-checkmark-circle {
+	width: 72px;
+	height: 72px;
+	position: relative;
+	display: block;
+	border-radius: 50%;
+	border: 4px solid #10b981;
+	box-shadow: inset 0px 0px 0px #10b981;
+	animation: fill .4s ease-in-out .4s forwards, scale .3s ease-in-out .9s both;
+}
+
+.wpsslwp-checkmark {
+	display: block;
+}
+
+.wpsslwp-checkmark.draw:after {
+	animation-duration: 800ms;
+	animation-timing-function: ease;
+	animation-name: checkmark;
+	transform: scaleX(-1) rotate(135deg);
+}
+
+.wpsslwp-checkmark:after {
+	opacity: 1;
+	height: 35px;
+	width: 17px;
+	transform-origin: left top;
+	border-right: 4px solid #10b981;
+	border-top: 4px solid #10b981;
+	content: '';
+	left: 17px;
+	top: 35px;
+	position: absolute;
+}
+
+@keyframes checkmark {
+	0% { height: 0; width: 0; opacity: 1; }
+	20% { height: 0; width: 17px; opacity: 1; }
+	40% { height: 35px; width: 17px; opacity: 1; }
+	100% { height: 35px; width: 17px; opacity: 1; }
+}
+
+.wpsslwp-configured-summary {
+	background: #f8fafc;
+	border-radius: 8px;
+	padding: 24px;
+	margin-bottom: 30px;
+	border: 1px solid #e2e8f0;
+}
+
+.wpsslwp-configured-summary h3 {
+	margin-top: 0;
+	margin-bottom: 16px;
+	font-size: 16px;
+	font-weight: 600;
+	color: #1e293b;
+}
+
+.wpsslwp-configured-summary ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 12px;
+}
+
+.wpsslwp-configured-summary li {
+	color: #059669;
+	font-weight: 500;
+	font-size: 14px;
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.wpsslwp-success-badge {
+	width: 80px;
+	height: 80px;
+	background: #ecfdf5;
+	border: 3px solid #10b981;
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	margin: 0 auto 25px;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+@media (max-width: 1200px) {
+	.wpsslwp-setup-wizard-steps-wrapper {
+		max-width: 100%;
+		margin: 0 20px;
+	}
+
+	.wpsslwp-wizard-step .step-label {
+		font-size: 12px;
+	}
+}
+
+@media (max-width: 1024px) {
+	.wpsslwp-setup-wizard-header {
+		min-height: auto;
+		padding: 16px 20px;
+		flex-wrap: wrap;
+	}
+
+	.wpsslwp-setup-wizard-steps-wrapper {
+		width: 100%;
+		max-width: 100%;
+		order: 3;
+		margin: 16px 0 0;
+		padding: 0;
+	}
+}
+
+@media (max-width: 782px) {
+	.wpsslwp-setup-wizard-overlay {
+		padding: 12px;
+	}
+
+	.wpsslwp-setup-wizard-body {
+		padding: 24px 20px;
+	}
+
+	.wpsslwp-step-actions {
+		flex-direction: column;
+		align-items: stretch;
+		gap: 12px;
+	}
+
+	.wpsslwp-step-actions-left,
+	.wpsslwp-step-actions-right {
+		width: 100%;
+		justify-content: center;
+	}
+
+	.wpsslwp-configured-summary ul {
+		grid-template-columns: 1fr;
+	}
+}
+
+@media (max-width: 600px) {
+	.wpsslwp-setup-wizard-brand {
+		max-width: 140px;
+	}
+
+	.wpsslwp-wizard-step .step-label {
+		display: none;
+	}
+
+	.wpsslwp-setup-wizard-progress-bar-container {
+		top: 14px;
+	}
+}
+
+/* ==========================================================================
+   Suppress External Third-Party Admin Notices (e.g. Elementor, nags)
+   ========================================================================== */
+#wpbody-content > .notice:not(.iepap-core-wizard-alert):not(.wpsslwp-wizard-alert),
+#wpbody-content > .updated:not(.iepap-core-wizard-alert):not(.wpsslwp-wizard-alert),
+#wpbody-content > .error:not(.iepap-core-wizard-alert):not(.wpsslwp-wizard-alert),
+#wpbody-content > .update-nag,
+#wpbody-content > .elementor-message,
+#wpbody-content > .e-notice,
+#wpbody-content > [class*="notice"]:not(.iepap-core-setup-wizard-overlay):not(.wpsslwp-setup-wizard-overlay):not(.iepap-core-wizard-alert):not(.wpsslwp-wizard-alert),
+body.toplevel_page_wpsyncsheets-for-core #wpbody-content > .notice:not(.iepap-core-wizard-alert):not(.wpsslwp-wizard-alert),
+body.toplevel_page_wpsyncsheets-for-core #wpbody-content > .updated:not(.iepap-core-wizard-alert):not(.wpsslwp-wizard-alert),
+body.toplevel_page_wpsyncsheets-for-core #wpbody-content > .error:not(.iepap-core-wizard-alert):not(.wpsslwp-wizard-alert),
+body.toplevel_page_wpsyncsheets-for-core #wpbody-content > .update-nag,
+body.toplevel_page_wpsyncsheets-for-core #wpbody-content > .elementor-message,
+body.toplevel_page_wpsyncsheets-for-core #wpbody-content > .e-notice,
+body.toplevel_page_wpsyncsheets-for-core #wpbody-content > [class*="notice"]:not(.iepap-core-setup-wizard-overlay):not(.wpsslwp-setup-wizard-overlay):not(.iepap-core-wizard-alert):not(.wpsslwp-wizard-alert),
+body.admin_page_wpsyncsheets-for-core #wpbody-content > .notice:not(.iepap-core-wizard-alert):not(.wpsslwp-wizard-alert),
+body.admin_page_wpsyncsheets-for-core #wpbody-content > .updated:not(.iepap-core-wizard-alert):not(.wpsslwp-wizard-alert),
+body.admin_page_wpsyncsheets-for-core #wpbody-content > .error:not(.iepap-core-wizard-alert):not(.wpsslwp-wizard-alert),
+body.admin_page_wpsyncsheets-for-core #wpbody-content > .update-nag,
+body.admin_page_wpsyncsheets-for-core #wpbody-content > .elementor-message,
+body.admin_page_wpsyncsheets-for-core #wpbody-content > .e-notice,
+body.admin_page_wpsyncsheets-for-core #wpbody-content > [class*="notice"]:not(.iepap-core-setup-wizard-overlay):not(.wpsslwp-setup-wizard-overlay):not(.iepap-core-wizard-alert):not(.wpsslwp-wizard-alert) {
+	display: none !important;
+}
+
+/* WPForms-aligned wizard finish layer */
+#iepap-core-step-mapping .generalSetting-left h4 {
+	font-size: 18px !important;
+	font-weight: 600 !important;
+	color: #111827 !important;
+	margin: 0 0 10px 0 !important;
+}
+
+#iepap-core-step-mapping .generalSetting-left p {
+	line-height: 22px !important;
+	margin: 0 !important;
+}
+
+#iepap-core-step-mapping ul.sheet-headers li.default-form-sheet {
+	border: 1px solid #e2e8f0 !important;
+	border-radius: 8px !important;
+	padding: 16px 15px !important;
+	min-height: 48px !important;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03) !important;
+}
+
+#iepap-core-step-mapping .orderSheet-left {
+	align-items: center !important;
+	flex-direction: row !important;
+}
+
+#iepap-core-step-mapping .orderSheet-left .orderSheet-label {
+	display: block !important;
+	width: auto !important;
+}
+
+#iepap-core-step-mapping .orderSheet-left .contacttextfield {
+	display: block !important;
+	font-size: 14px !important;
+	min-height: 0 !important;
+}
+
+#iepap-core-step-mapping #sortable span.fieldsmap {
+	display: none !important;
+}
+
+#iepap-core-step-mapping .orderSheet-right {
+	gap: 10px !important;
+}
+
+#iepap-core-step-mapping .orderSheet-right label {
+	display: inline-flex !important;
+	align-items: center !important;
+	margin: 0 !important;
+	line-height: 1 !important;
+}
+
+#iepap-core-step-mapping .orderSheet-right input[type="checkbox"] {
+	appearance: none !important;
+	-webkit-appearance: none !important;
+	-moz-appearance: none !important;
+	opacity: 0 !important;
+	position: absolute !important;
+	width: 0 !important;
+	height: 0 !important;
+	min-width: 0 !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	border: 0 !important;
+	pointer-events: none !important;
+}
+
+#iepap-core-step-mapping .orderSheet-right .checkbox-switch-new {
+	position: relative !important;
+	cursor: pointer !important;
+	background-color: #cbd5e1 !important;
+	transition: 0.3s !important;
+	width: 34px !important;
+	height: 14px !important;
+	display: inline-block !important;
+	border-radius: 14px !important;
+	margin: 0 !important;
+	flex: 0 0 34px !important;
+}
+
+#iepap-core-step-mapping .orderSheet-right .checkbox-switch-new:before {
+	position: absolute !important;
+	content: "" !important;
+	height: 18px !important;
+	width: 18px !important;
+	left: -2px !important;
+	bottom: -2px !important;
+	background-color: #ffffff !important;
+	transition: 0.3s !important;
+	border-radius: 50% !important;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25) !important;
+}
+
+#iepap-core-step-mapping .orderSheet-right input[type="checkbox"]:checked + .checkbox-switch-new {
+	background-color: var(--secondary-color, #7B98EE) !important;
+}
+
+#iepap-core-step-mapping .orderSheet-right input[type="checkbox"]:checked + .checkbox-switch-new:before {
+	transform: translateX(18px) !important;
+	background-color: var(--primary-color, #4169E1) !important;
+}
+
+#iepap-core-step-mapping .orderSheet-right span.ui-icon.ui-icon-pencil {
+	border: 1px solid #e2e8f0 !important;
+	width: 26px !important;
+	height: 26px !important;
+	border-radius: 50% !important;
+	min-height: 26px !important;
+	min-width: 26px !important;
+}
+
+.iepap-core-setting-panel {
+	align-items: center;
+	background: #f8fafc;
+	border: 1px solid #dbe4ee;
+	border-radius: 8px;
+	box-sizing: border-box;
+	display: flex;
+	gap: 24px;
+	justify-content: space-between;
+	margin: 26px 0 24px;
+	padding: 22px 24px;
+	width: 100%;
+}
+
+.iepap-core-setting-copy {
+	flex: 1;
+	min-width: 0;
+}
+
+.iepap-core-setting-copy strong {
+	color: #111827 !important;
+	display: block;
+	font-size: 16px !important;
+	font-weight: 600 !important;
+	line-height: 1.4 !important;
+	margin: 0 0 6px !important;
+}
+
+.iepap-core-setting-copy p {
+	color: #64748b !important;
+	font-size: 14px !important;
+	line-height: 22px !important;
+	margin: 0 !important;
+}
+
+.iepap-core-setting-control {
+	align-items: center;
+	display: flex;
+	flex: 0 0 auto;
+	justify-content: flex-end;
+}
+
+#iepap-core-step-mapping ul.sheet-headers li.default-form-sheet {
+	justify-content: space-between !important;
+}
+
+#iepap-core-step-mapping .orderSheet-left {
+	align-items: center !important;
+	display: flex !important;
+	flex: 1 1 auto !important;
+	justify-content: flex-start !important;
+	min-width: 0 !important;
+	text-align: left !important;
+}
+
+#iepap-core-step-mapping .orderSheet-left .orderSheet-label,
+#iepap-core-step-mapping .orderSheet-left .contacttextfield {
+	text-align: left !important;
+	width: 100% !important;
+}
+
+#iepap-core-step-mapping .orderSheet-right {
+	flex: 0 0 auto !important;
+}
+
+#iepap-core-step-mapping .selectall-btnset {
+	display: none !important;
+}
+
+#iepap-core-step-mapping .orderSheet-right label,
+#iepap-core-step-mapping .orderSheet-right .checkbox-switch-new {
+	cursor: not-allowed !important;
+}
+
+#iepap-core-step-mapping .orderSheet-right input[type="checkbox"]:disabled + .checkbox-switch-new {
+	opacity: 1 !important;
+}
+
+@media (max-width: 782px) {
+	.iepap-core-setting-panel {
+		align-items: stretch;
+		flex-direction: column;
+	}
+}
+
+#wpwrap .iepap-core-setup-wizard-container #iepap-core-toggle-to-manual,
+#wpwrap .iepap-core-setup-wizard-container #iepap-core-toggle-to-direct,
+#wpwrap .iepap-core-setup-wizard-overlay #iepap-core-toggle-to-manual,
+#wpwrap .iepap-core-setup-wizard-overlay #iepap-core-toggle-to-direct {
+	-webkit-appearance: none !important;
+	align-items: center !important;
+	background: transparent !important;
+	border: 1px solid #2563eb !important;
+	border-radius: 5px !important;
+	box-shadow: none !important;
+	box-sizing: border-box !important;
+	color: #2563eb !important;
+	cursor: pointer !important;
+	display: inline-flex !important;
+	font-size: 14px !important;
+	font-weight: 500 !important;
+	justify-content: center !important;
+	line-height: 20px !important;
+	min-height: 38px !important;
+	padding: 8px 16px !important;
+	text-align: center !important;
+	text-decoration: none !important;
+	text-shadow: none !important;
+	transition: all 0.2s ease !important;
+	white-space: nowrap !important;
+}
+
+#wpwrap .iepap-core-setup-wizard-container #iepap-core-toggle-to-manual:hover,
+#wpwrap .iepap-core-setup-wizard-container #iepap-core-toggle-to-manual:focus,
+#wpwrap .iepap-core-setup-wizard-container #iepap-core-toggle-to-direct:hover,
+#wpwrap .iepap-core-setup-wizard-container #iepap-core-toggle-to-direct:focus,
+#wpwrap .iepap-core-setup-wizard-overlay #iepap-core-toggle-to-manual:hover,
+#wpwrap .iepap-core-setup-wizard-overlay #iepap-core-toggle-to-manual:focus,
+#wpwrap .iepap-core-setup-wizard-overlay #iepap-core-toggle-to-direct:hover,
+#wpwrap .iepap-core-setup-wizard-overlay #iepap-core-toggle-to-direct:focus {
+	background: #2563eb !important;
+	border-color: #2563eb !important;
+	color: #fff !important;
+	outline: none !important;
+}
+
+/* Field Mapping: responsive grid.
+   Columns follow the card width (not the viewport) and can shrink below the label length,
+   so the list never overflows the card. Maximum of 4 columns is kept on wide screens. */
+#iepap-core-step-mapping ul.sheet-headers,
+#iepap-core-step-mapping ul.sheet-headers.iepap-core-ui-sortable,
+#iepap-core-step-mapping ul.sheet-headers.wpsslwp-ui-sortable {
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, max(260px, calc((100% - 45px) / 4))), 1fr)) !important;
+	min-width: 0 !important;
+}
+
+#iepap-core-step-mapping ul.sheet-headers li.default-form-sheet {
+	min-width: 0 !important;
+	max-width: 100% !important;
+}
+
+#iepap-core-step-mapping .orderSheet-left .orderSheet-label,
+#iepap-core-step-mapping .orderSheet-left .contacttextfield {
+	min-width: 0 !important;
+	overflow-wrap: anywhere !important;
+	white-space: normal !important;
+}
+
+/* Keep the Pro tooltip of the right-most icon inside the card */
+#iepap-core-step-mapping .orderSheet-right span.ui-icon-caret-2-n-s .tooltip-text {
+	left: auto !important;
+	right: -6px !important;
+	transform: none !important;
+}
+
+#iepap-core-step-mapping .orderSheet-right span.ui-icon-caret-2-n-s .tooltip-text:before {
+	left: auto !important;
+	right: 8px !important;
+	transform: none !important;
+}
+
+@media (max-width: 640px) {
+	#iepap-core-step-mapping ul.sheet-headers li.default-form-sheet {
+		padding: 12px !important;
+	}
+}

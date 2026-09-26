@@ -2,16 +2,16 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Import Export Posts and Pages 1.0.0\n"
+"Project-Id-Version: Import Export Posts and Pages 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/import-export-posts-and-pages\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-04-17T07:41:16+00:00\n"
+"POT-Creation-Date: 2026-09-17T12:09:19+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
+"X-Generator: Custom extractor (wp i18n make-pot compatible)\n"
 "X-Domain: import-export-posts-and-pages\n"
 
 #. Plugin Name of the plugin
@@ -39,92 +39,188 @@ msgstr ""
 msgid "https://www.creativewerkdesigns.com/"
 msgstr ""
 
-#: feedback/class-iepap-core-usersfeedback.php:88
+#: feedback/class-iepap-core-usersfeedback.php:56
+msgid "We would appreciate further clarification."
+msgstr ""
+
+#: feedback/class-iepap-core-usersfeedback.php:57
+#: feedback/class-iepap-core-usersfeedback.php:180
+msgid "Please provide your consent to proceed."
+msgstr ""
+
+#: feedback/class-iepap-core-usersfeedback.php:58
+msgid "Deactivating..."
+msgstr ""
+
+#: feedback/class-iepap-core-usersfeedback.php:59
+msgid "Deactivated"
+msgstr ""
+
+#: feedback/class-iepap-core-usersfeedback.php:94
 msgid "Header Logo"
 msgstr ""
 
-#: feedback/class-iepap-core-usersfeedback.php:90
+#: feedback/class-iepap-core-usersfeedback.php:96
 msgid "Quick Feedback"
 msgstr ""
 
-#: feedback/class-iepap-core-usersfeedback.php:110
+#: feedback/class-iepap-core-usersfeedback.php:116
 msgid "If you have a moment, please share why you are deactivating this plugin."
 msgstr ""
 
-#: feedback/class-iepap-core-usersfeedback.php:141
+#: feedback/class-iepap-core-usersfeedback.php:147
 msgid "I consent to WPSyncSheets plugins collecting all the information I submit through this form and using it to respond to my inquiry."
 msgstr ""
 
-#: feedback/class-iepap-core-usersfeedback.php:143
-msgid "We value your feedback and do not collect personal data."
-msgstr ""
-
-#: feedback/class-iepap-core-usersfeedback.php:145
-msgid "Privacy Policy"
+#: feedback/class-iepap-core-usersfeedback.php:149
+msgid "Your feedback, admin email address and site URL will be sent to WPSyncSheets so we can respond."
 msgstr ""
 
 #: feedback/class-iepap-core-usersfeedback.php:151
+msgid "Privacy Policy"
+msgstr ""
+
+#: feedback/class-iepap-core-usersfeedback.php:157
 msgid "Submit and Deactivate"
 msgstr ""
 
-#: feedback/class-iepap-core-usersfeedback.php:153
+#: feedback/class-iepap-core-usersfeedback.php:159
 msgid "Skip and Deactivate"
 msgstr ""
 
-#: feedback/class-iepap-core-usersfeedback.php:166
+#: feedback/class-iepap-core-usersfeedback.php:172
+#: setup-wizard/class-iepap-core-setup-wizard-ajax.php:42
 msgid "Permission denied."
 msgstr ""
 
-#: feedback/class-iepap-core-usersfeedback.php:170
+#: feedback/class-iepap-core-usersfeedback.php:176
 msgid "Invalid nonce."
 msgstr ""
 
-#: feedback/class-iepap-core-usersfeedback.php:211
+#: feedback/class-iepap-core-usersfeedback.php:221
 msgid "The plugin didn't work as expected"
 msgstr ""
 
-#: feedback/class-iepap-core-usersfeedback.php:212
+#: feedback/class-iepap-core-usersfeedback.php:222
 msgid "What did you expect?"
 msgstr ""
 
-#: feedback/class-iepap-core-usersfeedback.php:215
+#: feedback/class-iepap-core-usersfeedback.php:225
 msgid "I found a better plugin"
 msgstr ""
 
-#: feedback/class-iepap-core-usersfeedback.php:216
-msgid "Please share which plugin"
+#: feedback/class-iepap-core-usersfeedback.php:226
+msgid "Please tell us which plugin"
 msgstr ""
 
-#: feedback/class-iepap-core-usersfeedback.php:219
+#: feedback/class-iepap-core-usersfeedback.php:229
 msgid "The plugin is not working"
 msgstr ""
 
-#: feedback/class-iepap-core-usersfeedback.php:220
-msgid "Please share your issue. So we can fix that for other users."
+#: feedback/class-iepap-core-usersfeedback.php:230
+msgid "Please describe the issue so we can fix it for other users."
 msgstr ""
 
-#: feedback/class-iepap-core-usersfeedback.php:223
+#: feedback/class-iepap-core-usersfeedback.php:233
 msgid "It's a temporary deactivation"
 msgstr ""
 
-#: feedback/class-iepap-core-usersfeedback.php:227
+#: feedback/class-iepap-core-usersfeedback.php:237
 msgid "Other"
 msgstr ""
 
-#: feedback/class-iepap-core-usersfeedback.php:228
+#: feedback/class-iepap-core-usersfeedback.php:238
 msgid "Please share the reason"
 msgstr ""
 
-#: includes/class-iepap-core-google-api-functions.php:325
-msgid "Select Google Spreeadsheet"
+#: import-export-posts-and-pages.php:98
+#: includes/class-iepap-core-plugin-settings.php:624
+#: setup-wizard/class-iepap-core-setup-wizard.php:62
+#: setup-wizard/views/wizard.php:25
+msgid "Settings"
+msgstr ""
+
+#: import-export-posts-and-pages.php:99
+#: includes/class-iepap-core-setting.php:1959
+#: includes/class-iepap-core-setting.php:1992
+#: includes/class-iepap-core-setting.php:2026
+#: includes/class-iepap-core-setting.php:2044
+#: setup-wizard/views/step-mapping.php:121
+#: setup-wizard/views/step-mapping.php:132
+msgid "Upgrade to Pro"
+msgstr ""
+
+#: import-export-posts-and-pages.php:127
+msgid "Import Export Posts and Pages is inactive because WPSyncSheets For Core was detected. If you removed WPSyncSheets For Core, deactivate and reactivate this plugin."
+msgstr ""
+
+#: includes/class-iepap-core-google-api-functions.php:190
+#: includes/class-iepap-core-google-api-functions.php:204
+msgid "Failed to refresh the Google access token."
+msgstr ""
+
+#: includes/class-iepap-core-google-api-functions.php:215
+#: includes/class-iepap-core-google-api-functions.php:223
+#: includes/class-iepap-core-google-api-functions.php:736
+msgid "Google API is not connected."
+msgstr ""
+
+#: includes/class-iepap-core-google-api-functions.php:517
+msgid "Failed to retrieve access token from central server."
+msgstr ""
+
+#: includes/class-iepap-core-google-api-functions.php:606
+msgid "Your Google authorization has expired. Please disconnect and connect again."
+msgstr ""
+
+#: includes/class-iepap-core-google-api-functions.php:696
+#: includes/class-iepap-core-google-api-functions.php:702
+msgid "Invalid response from central token server."
+msgstr ""
+
+#: includes/class-iepap-core-google-api-functions.php:746
+#: setup-wizard/views/step-database.php:95
+#: setup-wizard/views/step-database.php:108
+msgid "Select Google Spreadsheet"
+msgstr ""
+
+#. translators: %s: Link to the Google Sheets API Settings documentation
+#: includes/class-iepap-core-google-api-functions.php:1563
+#: includes/class-iepap-core-plugin-settings.php:474
+#, php-format
+msgid "Error: Access not configured. Please enable the Google Sheets API and Google Drive API. Follow the %s to enable the APIs."
+msgstr ""
+
+#. translators: %s: Link to the Google Sheets API Settings documentation
+#: includes/class-iepap-core-google-api-functions.php:1565
+#: includes/class-iepap-core-plugin-settings.php:475
+msgid "Google Sheets API Settings documentation"
+msgstr ""
+
+#. translators: %s: Error message
+#: includes/class-iepap-core-google-api-functions.php:1648
+#, php-format
+msgid "Connection error: %s"
+msgstr ""
+
+#. translators: %s: Server response
+#: includes/class-iepap-core-google-api-functions.php:1670
+#, php-format
+msgid "Registration was rejected by the server: %s"
+msgstr ""
+
+#: includes/class-iepap-core-notification.php:181
+#: includes/class-iepap-core-plugin-settings.php:558
+#: setup-wizard/views/wizard.php:49
+msgid "WPSyncSheets logo"
 msgstr ""
 
 #: includes/class-iepap-core-notification.php:184
-msgid "Leave A Review?"
+msgid "Leave a Review?"
 msgstr ""
 
 #: includes/class-iepap-core-notification.php:185
-msgid "We hope you've enjoyed using Inline WPSyncSheets Lite For Core! Would you consider leaving us a review on WordPress.org?"
+msgid "We hope you've enjoyed using Import Export Posts and Pages! Would you consider leaving us a review on WordPress.org?"
 msgstr ""
 
 #: includes/class-iepap-core-notification.php:187
@@ -136,7 +232,7 @@ msgid "I've already left a review"
 msgstr ""
 
 #: includes/class-iepap-core-notification.php:189
-msgid "Maybe Later"
+msgid "Maybe later"
 msgstr ""
 
 #: includes/class-iepap-core-notification.php:190
@@ -144,759 +240,1621 @@ msgid "Never show again"
 msgstr ""
 
 #: includes/class-iepap-core-plugin-settings.php:120
+#: includes/class-iepap-core-plugin-settings.php:121
 msgid "WPSyncSheets Lite"
 msgstr ""
 
+#: includes/class-iepap-core-plugin-settings.php:129
+msgid "WPSyncSheets Lite For Core"
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:129
+msgid "For Core"
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:173
+msgid "Connection security token is missing. Please reload the page and try again."
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:174
+#: setup-wizard/class-iepap-core-setup-wizard.php:588
+msgid "Connecting..."
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:175
+#: setup-wizard/class-iepap-core-setup-wizard.php:589
+msgid "Failed to connect with Google."
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:176
+msgid "Failed to initialize Google connection. Please try again."
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:177
+#: includes/class-iepap-core-plugin-settings.php:1117
+#: setup-wizard/class-iepap-core-setup-wizard.php:591
+#: setup-wizard/views/step-api.php:78
+msgid "Connect with Google"
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:178
+#: setup-wizard/class-iepap-core-setup-wizard.php:592
+msgid "Saving credentials..."
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:179
+#: setup-wizard/class-iepap-core-setup-wizard.php:593
+msgid "Failed to save credentials."
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:180
+msgid "Failed to save credentials. Please try again."
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:181
+#: includes/class-iepap-core-plugin-settings.php:1174
+#: setup-wizard/class-iepap-core-setup-wizard.php:595
+#: setup-wizard/views/step-api.php:137
+msgid "Authorize & Connect"
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:182
+#: setup-wizard/class-iepap-core-setup-wizard.php:596
+msgid "Are you sure you want to disconnect Google Sheets? This will remove the saved credentials and authentication tokens."
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:183
+#: setup-wizard/class-iepap-core-setup-wizard.php:597
+msgid "Disconnecting..."
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:184
+#: setup-wizard/class-iepap-core-setup-wizard.php:598
+msgid "Failed to disconnect."
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:185
+msgid "Failed to disconnect. Please try again."
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:186
+#: includes/class-iepap-core-plugin-settings.php:1114
+#: includes/class-iepap-core-plugin-settings.php:1168
+#: setup-wizard/class-iepap-core-setup-wizard.php:600
+#: setup-wizard/views/step-api.php:75
+#: setup-wizard/views/step-api.php:131
+msgid "Disconnect"
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:191
+msgid "Please enter a spreadsheet name."
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:192
+msgid "Please select a spreadsheet."
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:193
+msgid "Please select at least one sheet."
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:194
+msgid "Please select at least one sheet header."
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:195
+msgid "Please enable at least one of these options: Insert, Update, or Delete."
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:196
+msgid "Are you sure you want to reset settings?"
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:197
+msgid "Error"
+msgstr ""
+
 #: includes/class-iepap-core-plugin-settings.php:198
-msgid "View Documentation"
+#: setup-wizard/views/wizard.php:120
+msgid "Close"
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:199
+#: includes/class-iepap-core-setting.php:396
+#: includes/class-iepap-core-setting.php:949
+#: includes/class-iepap-core-setting.php:1082
+#: includes/class-iepap-core-setting.php:2455
+#: includes/modules/class-iepap-core-general.php:25
+msgid "Security check failed. Please reload the page and try again."
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:200
+msgid "You do not have permission to perform this action."
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:201
+msgid "Please save your settings first and try again."
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:202
+msgid "Your Google Sheets API limit has been reached. Please take a look at our FAQ."
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:203
+msgid "Synchronization failed. Please try again."
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:205
+msgid "From date and To date cannot be blank."
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:206
+msgid "From date cannot be later than To date."
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:207
+msgid "No posts found for synchronization."
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:208
+msgid "The sheet does not exist in your spreadsheet. To sync posts, save your settings first and try again."
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:209
+msgid "All posts were synchronized successfully."
+msgstr ""
+
+#. translators: 1: Number of posts synchronized so far, 2: Total number of posts, 3: Sheet name
+#: includes/class-iepap-core-plugin-settings.php:211
+#, php-format
+msgid "Synchronizing %3$s: %1$s / %2$s"
+msgstr ""
+
+#. translators: 1: Number of posts synchronized so far, 2: Total number of posts, 3: Sheet name
+#: includes/class-iepap-core-plugin-settings.php:212
+#: includes/class-iepap-core-plugin-settings.php:1761
+#: includes/class-iepap-core-setting.php:2217
+msgid "Synchronizing..."
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:214
+msgid "Are you sure you want to clear the spreadsheet? This will remove all your post data from the spreadsheet, and only the sheet headers will remain."
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:215
+msgid "Spreadsheet cleared successfully."
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:216
+msgid "The sheet does not exist in your spreadsheet. To clear the spreadsheet, save your settings first and try again."
 msgstr ""
 
 #: includes/class-iepap-core-plugin-settings.php:217
-#: includes/class-iepap-core-plugin-settings.php:277
-#: includes/class-iepap-core-plugin-settings.php:285
-msgid "Error: Sorry, your nonce did not verify."
+msgid "The selected spreadsheet does not match your post data and sheet headers. Please create a new spreadsheet or select a different one."
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:259
+#: includes/class-iepap-core-plugin-settings.php:219
+msgid "Are you sure?"
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:220
+#: includes/class-iepap-core-plugin-settings.php:1686
+#: includes/class-iepap-core-setting.php:2156
+msgid "Checking..."
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:221
+msgid "Importing..."
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:222
+msgid "Please check your Google API settings."
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:223
+msgid "The selected spreadsheet does not exist. Please save your settings first and try again."
+msgstr ""
+
+#. translators: %s: Number of posts
+#: includes/class-iepap-core-plugin-settings.php:225
+#, php-format
+msgid "Posts to insert: %s"
+msgstr ""
+
+#. translators: %s: Number of posts
+#: includes/class-iepap-core-plugin-settings.php:227
+#, php-format
+msgid "Posts to update: %s"
+msgstr ""
+
+#. translators: %s: Number of posts
+#: includes/class-iepap-core-plugin-settings.php:229
+#, php-format
+msgid "Posts to delete: %s"
+msgstr ""
+
+#. translators: %s: Number of posts
+#: includes/class-iepap-core-plugin-settings.php:230
+msgid "To perform the import function, make sure you have added 1 to the respective columns of the spreadsheet."
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:231
+msgid "All posts were imported successfully."
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:232
+msgid "Please save your settings and try again later."
+msgstr ""
+
+#. translators: %s: Post title header name
+#: includes/class-iepap-core-plugin-settings.php:234
+#, php-format
+msgid "Please add a %s to insert a post."
+msgstr ""
+
+#. translators: 1: Post title header name, 2: Post title header name in lowercase
+#: includes/class-iepap-core-plugin-settings.php:236
+#, php-format
+msgid "Please enable the %1$s header and add a %2$s to insert a post."
+msgstr ""
+
+#. translators: 1: Post title header name, 2: Post title header name in lowercase
+#: includes/class-iepap-core-plugin-settings.php:237
+msgid "post title"
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:238
+msgid "Post Title"
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:239
+msgid "Please make sure you have removed the Post ID from the first column of the spreadsheet."
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:240
+msgid "Please make sure you have added the Post ID to the first column of the spreadsheet."
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:241
+msgid "Post does not exist."
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:243
+msgid "View Spreadsheet"
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:244
+msgid "Clear Spreadsheet"
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:245
+msgid "Download Spreadsheet"
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:246
+#: includes/class-iepap-core-plugin-settings.php:1527
+#: includes/class-iepap-core-plugin-settings.php:1568
+msgid "Drag & Drop"
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:282
+msgid "View Documentation"
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:319
+#: includes/class-iepap-core-plugin-settings.php:379
+#: includes/class-iepap-core-plugin-settings.php:391
+msgid "Error: Security check failed. Please reload the page and try again."
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:361
 msgid "Error: The authorization request could not be validated."
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:298
-msgid "Error: Invalid Token - Revoke Token with below settings and try again."
+#: includes/class-iepap-core-plugin-settings.php:411
+msgid "Error: Invalid token. Disconnect and connect your Google account again."
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:413
+#: includes/class-iepap-core-plugin-settings.php:485
+msgid "Error: Could not connect to Google Sheets. Please disconnect and connect again."
 msgstr ""
 
 #. translators: %s: Error message
-#: includes/class-iepap-core-plugin-settings.php:301
+#: includes/class-iepap-core-plugin-settings.php:416
+#: includes/class-iepap-core-plugin-settings.php:2318
+#: includes/class-iepap-core-setting.php:649
+#: includes/class-iepap-core-setting.php:680
+#: includes/class-iepap-core-setting.php:758
+#: includes/class-iepap-core-setting.php:1108
+#: includes/class-iepap-core-setting.php:2680
+#: includes/class-iepap-core-setting.php:2728
+#: includes/posts/import/class-iepap-core-post-import.php:88
 #, php-format
 msgid "Error: %s"
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:331
-msgid "Error: Insufficient Permissions - Revoke Token with below settings and when generating access token select all the permissions."
+#: includes/class-iepap-core-plugin-settings.php:469
+msgid "Error: Insufficient permissions. Disconnect, then connect again and allow all requested permissions."
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:336
-msgid "Error: Access not Configured - Please enable Google Sheets API and Google Drive API. Follow the"
-msgstr ""
-
-#: includes/class-iepap-core-plugin-settings.php:338
-msgid "Google Sheets API Settings documentation"
-msgstr ""
-
-#: includes/class-iepap-core-plugin-settings.php:339
-msgid "to enable APIs."
-msgstr ""
-
-#: includes/class-iepap-core-plugin-settings.php:343
+#: includes/class-iepap-core-plugin-settings.php:479
 msgid "The connected Google account does not have access to the saved spreadsheet. Please use a different spreadsheet."
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:346
-msgid "Error: Invalid Credentials - Reset settings and try again."
+#: includes/class-iepap-core-plugin-settings.php:482
+msgid "Error: Invalid credentials. Disconnect and connect again."
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:379
-msgid "You're using our free version. To unlock more features,"
+#. translators: %s: Upgrade URL
+#: includes/class-iepap-core-plugin-settings.php:536
+#, php-format
+msgid "You're using our free version. To unlock more features, <a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">upgrade to Pro</a> &rarr;"
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:382
-msgid "upgrade to pro"
-msgstr ""
-
-#: includes/class-iepap-core-plugin-settings.php:394
-msgid "WPSyncSheets logo"
-msgstr ""
-
-#: includes/class-iepap-core-plugin-settings.php:426
+#: includes/class-iepap-core-plugin-settings.php:590
 msgid "Dashboard"
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:442
+#: includes/class-iepap-core-plugin-settings.php:606
+#: setup-wizard/class-iepap-core-setup-wizard.php:46
+#: setup-wizard/views/wizard.php:21
 msgid "API Integration"
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:457
-#: includes/class-iepap-core-plugin-settings.php:1072
-#: includes/class-iepap-core-plugin-settings.php:1095
-#: includes/class-iepap-core-plugin-settings.php:1119
-msgid "Settings"
-msgstr ""
-
-#: includes/class-iepap-core-plugin-settings.php:470
-#: includes/class-iepap-core-plugin-settings.php:1713
-#: includes/class-iepap-core-plugin-settings.php:2071
-msgid "Free vs Pro"
-msgstr ""
-
-#: includes/class-iepap-core-plugin-settings.php:489
-msgid "Documentation"
-msgstr ""
-
-#: includes/class-iepap-core-plugin-settings.php:503
-msgid "Support"
-msgstr ""
-
-#: includes/class-iepap-core-plugin-settings.php:515
-#: includes/class-iepap-core-plugin-settings.php:521
-msgid "Change Log"
-msgstr ""
-
-#: includes/class-iepap-core-plugin-settings.php:566
-msgid "Welcome To WPSyncSheets"
-msgstr ""
-
-#: includes/class-iepap-core-plugin-settings.php:569
-msgid "WPSyncSheets Lite For Core is designed to simplify your workflow by syncing your WordPress data, such as posts and pages, directly with Google Sheets. To explore all its features, check out the official documentation and video tutorials."
-msgstr ""
-
-#: includes/class-iepap-core-plugin-settings.php:575
-msgid "Let's Connect"
-msgstr ""
-
-#: includes/class-iepap-core-plugin-settings.php:586
-msgid "Set up Guide"
-msgstr ""
-
-#: includes/class-iepap-core-plugin-settings.php:589
-msgid "Sync WordPress data with Google Sheets in real-time - effortlessly and accurately."
-msgstr ""
-
-#: includes/class-iepap-core-plugin-settings.php:595
-msgid "Connecting Google Account"
-msgstr ""
-
-#: includes/class-iepap-core-plugin-settings.php:600
-msgid "Google API Settings Guide"
-msgstr ""
-
-#: includes/class-iepap-core-plugin-settings.php:604
-msgid "How to resolve 400 redirect_uri_mismatch?"
-msgstr ""
-
-#: includes/class-iepap-core-plugin-settings.php:608
-msgid "How to resolve \"This app isn't verified\"?"
-msgstr ""
-
-#: includes/class-iepap-core-plugin-settings.php:612
-msgid "How to resolve range exceeds grid limits?"
-msgstr ""
-
-#: includes/class-iepap-core-plugin-settings.php:617
-#: includes/class-iepap-core-plugin-settings.php:1536
-#: includes/class-iepap-core-setting.php:1998
-msgid "Export"
-msgstr ""
-
-#: includes/class-iepap-core-plugin-settings.php:621
-msgid "How to Export Posts?"
-msgstr ""
-
-#: includes/class-iepap-core-plugin-settings.php:625
-msgid "How to Export Pages?"
-msgstr ""
-
-#: includes/class-iepap-core-plugin-settings.php:629
-msgid "How to Export Users?"
-msgstr ""
-
-#: includes/class-iepap-core-plugin-settings.php:629
-#: includes/class-iepap-core-plugin-settings.php:648
-#: includes/class-iepap-core-plugin-settings.php:1096
-#: includes/class-iepap-core-plugin-settings.php:1203
-#: includes/class-iepap-core-plugin-settings.php:1645
-#: includes/class-iepap-core-plugin-settings.php:1734
-#: includes/class-iepap-core-setting.php:2036
-msgid "Pro"
-msgstr ""
-
-#: includes/class-iepap-core-plugin-settings.php:636
-#: includes/class-iepap-core-plugin-settings.php:1405
-#: includes/class-iepap-core-setting.php:1983
-msgid "Import"
+#: includes/class-iepap-core-plugin-settings.php:609
+msgid "Please connect the API integration first."
 msgstr ""
 
 #: includes/class-iepap-core-plugin-settings.php:640
-#: includes/class-iepap-core-setting.php:1786
-msgid "How to Import Posts?"
+#: includes/class-iepap-core-plugin-settings.php:1912
+#: includes/class-iepap-core-plugin-settings.php:2276
+msgid "Free vs Pro"
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:644
-msgid "How to Import Pages?"
+#. translators: %s: Plugin version
+#: includes/class-iepap-core-plugin-settings.php:650
+#, php-format
+msgid "V%s"
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:648
-#: includes/class-iepap-core-plugin-settings.php:1419
-msgid "How to Import Users?"
-msgstr ""
-
-#: includes/class-iepap-core-plugin-settings.php:665
-msgid "Automated Sync for WordPress Data with Google Sheets"
-msgstr ""
-
-#: includes/class-iepap-core-plugin-settings.php:671
-#: includes/class-iepap-core-plugin-settings.php:701
-#: includes/class-iepap-core-plugin-settings.php:731
-#: includes/class-iepap-core-plugin-settings.php:761
-#: includes/class-iepap-core-plugin-settings.php:1733
-msgid "Free"
+#: includes/class-iepap-core-plugin-settings.php:662
+#: setup-wizard/views/wizard.php:91
+#: setup-wizard/views/wizard.php:95
+msgid "Documentation"
 msgstr ""
 
 #: includes/class-iepap-core-plugin-settings.php:676
-msgid "WooCommerce icon"
+#: setup-wizard/views/wizard.php:99
+#: setup-wizard/views/wizard.php:103
+msgid "Support"
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:680
-msgid "WPSyncSheets For WooCommerce"
+#: includes/class-iepap-core-plugin-settings.php:688
+#: includes/class-iepap-core-plugin-settings.php:694
+#: setup-wizard/views/wizard.php:107
+#: setup-wizard/views/wizard.php:111
+#: setup-wizard/views/wizard.php:119
+msgid "Changelog"
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:684
-msgid "Sync WooCommerce submissions with Google Sheets. Automate data management through real-time imports and exports."
+#: includes/class-iepap-core-plugin-settings.php:739
+msgid "Welcome to WPSyncSheets"
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:691
-#: includes/class-iepap-core-plugin-settings.php:717
-#: includes/class-iepap-core-plugin-settings.php:751
-#: includes/class-iepap-core-plugin-settings.php:776
-msgid "Learn More"
+#: includes/class-iepap-core-plugin-settings.php:742
+msgid "WPSyncSheets Lite For Core is designed to simplify your workflow by syncing your WordPress data, such as posts and pages, directly with Google Sheets. To explore all its features, check out the official documentation and video tutorials."
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:706
-msgid "WPSyncSheets For Elementor"
+#: includes/class-iepap-core-plugin-settings.php:748
+msgid "Let's Connect"
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:710
-msgid "Sync Elementor Form submissions with Google Sheets. Automate data management through real-time imports and exports."
+#: includes/class-iepap-core-plugin-settings.php:759
+msgid "Setup Guide"
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:723
-msgid "Elementor icon"
+#: includes/class-iepap-core-plugin-settings.php:762
+msgid "Sync WordPress data with Google Sheets in real time, effortlessly and accurately."
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:736
-msgid "Gravity Forms icon"
+#: includes/class-iepap-core-plugin-settings.php:768
+msgid "Connecting Google Account"
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:740
-msgid "WPSyncSheets For GravityForms"
+#: includes/class-iepap-core-plugin-settings.php:773
+msgid "Google API Settings Guide"
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:744
-msgid "Sync Gravity Forms submissions with Google Sheets. Automate data management through real-time exports."
+#: includes/class-iepap-core-plugin-settings.php:777
+msgid "How to resolve 400 redirect_uri_mismatch?"
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:766
-msgid "WPSyncSheets For WPForms"
+#: includes/class-iepap-core-plugin-settings.php:781
+msgid "How to resolve \"This app isn't verified\"?"
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:770
-msgid "Sync WPForms submissions with Google Sheets. Automate data management through real-time exports."
+#: includes/class-iepap-core-plugin-settings.php:785
+msgid "How to resolve \"range exceeds grid limits\"?"
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:782
-msgid "WPForms icon"
+#: includes/class-iepap-core-plugin-settings.php:790
+#: includes/class-iepap-core-setting.php:2187
+#: includes/class-iepap-core-setting.php:2295
+msgid "Export"
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:794
+msgid "How to Export Posts?"
 msgstr ""
 
 #: includes/class-iepap-core-plugin-settings.php:798
-msgid "Video Tutorials"
+msgid "How to Export Pages?"
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:804
-msgid "WPSyncSheets introduction video thumbnail"
+#: includes/class-iepap-core-plugin-settings.php:802
+msgid "How to Export Users?"
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:810
-msgid "Client ID and client secret video thumbnail"
+#: includes/class-iepap-core-plugin-settings.php:802
+#: includes/class-iepap-core-plugin-settings.php:821
+#: includes/class-iepap-core-plugin-settings.php:1272
+#: includes/class-iepap-core-plugin-settings.php:1383
+#: includes/class-iepap-core-plugin-settings.php:1591
+#: includes/class-iepap-core-plugin-settings.php:1724
+#: includes/class-iepap-core-plugin-settings.php:1838
+#: includes/class-iepap-core-plugin-settings.php:1933
+#: includes/class-iepap-core-setting.php:1825
+#: includes/class-iepap-core-setting.php:2063
+#: includes/class-iepap-core-setting.php:2202
+#: includes/class-iepap-core-setting.php:2328
+msgid "Pro"
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:828
-msgid "Export Video Tutorials"
+#: includes/class-iepap-core-plugin-settings.php:809
+#: includes/class-iepap-core-setting.php:2088
+#: includes/class-iepap-core-setting.php:2280
+msgid "Import"
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:834
-msgid "Export WordPress posts video thumbnail"
+#: includes/class-iepap-core-plugin-settings.php:813
+#: includes/class-iepap-core-setting.php:2092
+msgid "How to Import Posts?"
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:840
-msgid "Export WordPress pages video thumbnail"
+#: includes/class-iepap-core-plugin-settings.php:817
+msgid "How to Import Pages?"
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:821
+#: includes/class-iepap-core-plugin-settings.php:1607
+msgid "How to Import Users?"
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:838
+msgid "Automated Sync for WordPress Data with Google Sheets"
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:844
+#: includes/class-iepap-core-plugin-settings.php:874
+#: includes/class-iepap-core-plugin-settings.php:904
+#: includes/class-iepap-core-plugin-settings.php:934
+#: includes/class-iepap-core-plugin-settings.php:1932
+msgid "Free"
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:849
+msgid "WooCommerce icon"
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:853
+msgid "WPSyncSheets For WooCommerce"
 msgstr ""
 
 #: includes/class-iepap-core-plugin-settings.php:857
-msgid "Import Video Tutorials"
+msgid "Sync WooCommerce orders, products, and customers with Google Sheets. Automate data management through real-time imports and exports."
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:863
-msgid "Import WordPress posts video thumbnail"
-msgstr ""
-
-#: includes/class-iepap-core-plugin-settings.php:891
-msgid "Google API Settings"
-msgstr ""
-
-#: includes/class-iepap-core-plugin-settings.php:892
-msgid "Google APIs allow you to embed Google Services in your online site. To connect Google Drive and Google Sheets with your WordPress website, you need to generate dedicated API keys. To begin the process, kindly log in to your Gmail Account and follow the link to initiate the setup "
-msgstr ""
-
-#: includes/class-iepap-core-plugin-settings.php:894
-msgid "click here"
-msgstr ""
-
-#: includes/class-iepap-core-plugin-settings.php:908
-msgid "Client ID"
-msgstr ""
-
-#: includes/class-iepap-core-plugin-settings.php:914
-msgid "Enter Client ID"
-msgstr ""
-
+#: includes/class-iepap-core-plugin-settings.php:864
+#: includes/class-iepap-core-plugin-settings.php:890
 #: includes/class-iepap-core-plugin-settings.php:924
-msgid "Client Secret Key"
+#: includes/class-iepap-core-plugin-settings.php:949
+msgid "Learn More"
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:930
-msgid "Enter Client Secret"
+#: includes/class-iepap-core-plugin-settings.php:879
+msgid "WPSyncSheets For Elementor"
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:883
+msgid "Sync Elementor Form submissions with Google Sheets. Automate data management through real-time imports and exports."
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:896
+msgid "Elementor icon"
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:909
+msgid "Gravity Forms icon"
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:913
+msgid "WPSyncSheets For Gravity Forms"
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:917
+msgid "Sync Gravity Forms submissions with Google Sheets. Automate data management through real-time exports."
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:939
+msgid "WPSyncSheets For WPForms"
 msgstr ""
 
 #: includes/class-iepap-core-plugin-settings.php:943
-msgid "Client Token"
+msgid "Sync WPForms submissions with Google Sheets. Automate data management through real-time exports."
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:953
-msgid "Click here to generate an Authentication Token"
+#: includes/class-iepap-core-plugin-settings.php:955
+msgid "WPForms icon"
 msgstr ""
 
 #: includes/class-iepap-core-plugin-settings.php:971
-msgid "Please enter authentication code"
+msgid "Video Tutorials"
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:984
-msgid "Revoke Token"
+#: includes/class-iepap-core-plugin-settings.php:977
+msgid "WPSyncSheets introduction video thumbnail"
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:998
-#: includes/class-iepap-core-plugin-settings.php:1139
-#: includes/class-iepap-core-plugin-settings.php:1594
-#: includes/class-iepap-core-plugin-settings.php:1698
-msgid "Save"
+#: includes/class-iepap-core-plugin-settings.php:983
+msgid "Client ID and client secret video thumbnail"
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:1003
-msgid "Reset"
+#: includes/class-iepap-core-plugin-settings.php:1001
+msgid "Export Video Tutorials"
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:1007
+msgid "Export WordPress posts video thumbnail"
 msgstr ""
 
 #: includes/class-iepap-core-plugin-settings.php:1013
-msgid "Authorized Domain : "
-msgstr ""
-
-#: includes/class-iepap-core-plugin-settings.php:1025
-#: includes/class-iepap-core-plugin-settings.php:1043
-#: includes/class-iepap-core-plugin-settings.php:1664
-msgid "Copied"
+msgid "Export WordPress pages video thumbnail"
 msgstr ""
 
 #: includes/class-iepap-core-plugin-settings.php:1030
-msgid "Authorised redirect URIs : "
+msgid "Import Video Tutorials"
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:1071
-msgid "Post"
+#: includes/class-iepap-core-plugin-settings.php:1036
+msgid "Import WordPress posts video thumbnail"
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:1094
-msgid "User"
+#: includes/class-iepap-core-plugin-settings.php:1081
+#: setup-wizard/views/step-api.php:34
+msgid "Connect Google Sheets API"
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:1118
-msgid "General"
+#: includes/class-iepap-core-plugin-settings.php:1082
+#: setup-wizard/views/step-api.php:35
+msgid "Connect your WordPress site to Google Sheets to enable automated post and page synchronization."
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:1149
-#: includes/class-iepap-core-plugin-settings.php:1601
-msgid "Please genearate authentication code from"
+#: includes/class-iepap-core-plugin-settings.php:1086
+#: setup-wizard/views/step-api.php:29
+msgid "Connection Error:"
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:1150
-msgid "Google API Setting"
+#: includes/class-iepap-core-plugin-settings.php:1095
+#: includes/class-iepap-core-plugin-settings.php:1138
+#: setup-wizard/views/step-api.php:55
+#: setup-wizard/views/step-api.php:100
+msgid "Google Sheets Connected"
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:1152
-#: includes/class-iepap-core-plugin-settings.php:1604
-msgid "Click"
+#: includes/class-iepap-core-plugin-settings.php:1097
+#: setup-wizard/views/step-api.php:57
+msgid "Ready to connect"
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:1202
-#: includes/class-iepap-core-plugin-settings.php:1951
-#: includes/class-iepap-core-plugin-settings.php:2053
-msgid "User Settings"
+#: includes/class-iepap-core-plugin-settings.php:1104
+#: includes/class-iepap-core-plugin-settings.php:1147
+#: setup-wizard/views/step-api.php:64
+#: setup-wizard/views/step-api.php:109
+msgid "Connected Account:"
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:1206
-msgid "Enable this option to automatically generate customized spreadsheets, including the essential \"All Users\" sheet."
+#: includes/class-iepap-core-plugin-settings.php:1124
+#: setup-wizard/views/step-api.php:85
+msgid "Advanced Setup"
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:1223
-#: includes/class-iepap-core-setting.php:1450
-msgid "Google Spreadsheet Settings"
+#: includes/class-iepap-core-plugin-settings.php:1125
+#: setup-wizard/views/step-api.php:86
+msgid "For users who already have their own Google OAuth credentials."
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:1225
-msgid "Upon assigning a Google Spreadsheet, it will automatically generate the \"All Users\" sheet, populated with specified sheet headers. Additionally, whenever new users are created, WPSyncSheets add new rows dynamically to keep everything up to date."
+#: includes/class-iepap-core-plugin-settings.php:1127
+#: setup-wizard/views/step-api.php:88
+msgid "Use Manual Setup"
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:1231
-#: includes/class-iepap-core-setting.php:1455
-msgid "Create New Spreadsheet"
+#: includes/class-iepap-core-plugin-settings.php:1140
+#: setup-wizard/views/step-api.php:102
+msgid "Not Connected"
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:1237
-#: includes/class-iepap-core-setting.php:1459
-msgid "Select Existing Spreadsheet"
+#: includes/class-iepap-core-plugin-settings.php:1157
+#: setup-wizard/views/step-api.php:119
+msgid "Google Client ID"
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:1259
-#: includes/class-iepap-core-setting.php:1476
-msgid "Enter Spreadsheet Name"
+#: includes/class-iepap-core-plugin-settings.php:1158
+#: setup-wizard/views/step-api.php:120
+msgid "Enter your Google Client ID"
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:1269
-#: includes/class-iepap-core-setting.php:1663
-msgid "Sheet Headers"
+#: includes/class-iepap-core-plugin-settings.php:1162
+#: setup-wizard/views/step-api.php:124
+msgid "Google Client Secret"
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:1163
+msgid "Saved (hidden)"
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:1163
+#: setup-wizard/views/step-api.php:125
+msgid "Enter your Google Client Secret"
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:1171
+#: setup-wizard/views/step-api.php:134
+msgid "← Use One-Click Setup"
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:1182
+#: setup-wizard/views/step-api.php:146
+msgid "Need help obtaining Google API credentials?"
+msgstr ""
+
+#. translators: %s: Google Sheets API Setup Documentation URL
+#: includes/class-iepap-core-plugin-settings.php:1185
+#: setup-wizard/views/step-api.php:149
+#, php-format
+msgid "Please follow our step-by-step <a href=\"%s\" target=\"_blank\">Google Sheets API Setup Documentation</a> to create your OAuth 2.0 Client Credentials in Google Cloud Console."
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:1192
+#: setup-wizard/views/step-api.php:158
+msgid "Authorized domain:"
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:1204
+#: includes/class-iepap-core-plugin-settings.php:1222
+#: includes/class-iepap-core-plugin-settings.php:1857
+#: setup-wizard/views/step-api.php:165
+#: setup-wizard/views/step-api.php:183
+msgid "Copied"
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:1209
+#: setup-wizard/views/step-api.php:170
+msgid "Authorized redirect URIs:"
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:1249
+msgid "Post<br>Settings"
 msgstr ""
 
 #: includes/class-iepap-core-plugin-settings.php:1271
+msgid "User<br>Settings"
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:1294
+msgid "General<br>Settings"
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:1314
+#: includes/class-iepap-core-plugin-settings.php:1782
+#: includes/class-iepap-core-plugin-settings.php:1891
+msgid "Save"
+msgstr ""
+
+#. translators: %s: API Integration tab URL
+#: includes/class-iepap-core-plugin-settings.php:1328
+#: includes/class-iepap-core-plugin-settings.php:1793
+#, php-format
+msgid "Please connect your Google account on the <a href=\"%s\">API Integration</a> tab."
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:1382
+#: includes/class-iepap-core-plugin-settings.php:2150
+#: includes/class-iepap-core-plugin-settings.php:2258
+msgid "User Settings"
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:1386
+msgid "Enable this option to automatically generate customized spreadsheets, including the essential \"All Users\" sheet."
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:1409
+#: includes/class-iepap-core-setting.php:1717
+msgid "Google Spreadsheet Settings"
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:1411
+msgid "When you assign a spreadsheet, the plugin automatically creates the \"All Users\" sheet with the selected sheet headers. Whenever new users are created, WPSyncSheets adds new rows to keep everything up to date."
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:1417
+#: includes/class-iepap-core-setting.php:1722
+#: setup-wizard/views/step-database.php:63
+msgid "Create New Spreadsheet"
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:1423
+#: includes/class-iepap-core-setting.php:1726
+#: setup-wizard/views/step-database.php:86
+msgid "Select Existing Spreadsheet"
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:1445
+#: includes/class-iepap-core-setting.php:1743
+#: setup-wizard/views/step-database.php:136
+msgid "Enter Spreadsheet Name"
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:1455
+#: includes/class-iepap-core-setting.php:1922
+#: setup-wizard/views/step-mapping.php:95
+msgid "Sheet Headers"
+msgstr ""
+
+#: includes/class-iepap-core-plugin-settings.php:1457
 msgid "Any disabled sheet headers will be automatically removed from the current spreadsheet. Re-enable the desired headers, save the settings, and your spreadsheet will be updated with the latest data with a single click of the \"Click to Sync\" button."
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:1277
+#: includes/class-iepap-core-plugin-settings.php:1463
 msgid "Select All"
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:1279
+#: includes/class-iepap-core-plugin-settings.php:1465
 msgid "Select None"
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:1341
-#: includes/class-iepap-core-plugin-settings.php:1382
-msgid "Drag & Drop"
-msgstr ""
-
-#: includes/class-iepap-core-plugin-settings.php:1403
-#: includes/class-iepap-core-plugin-settings.php:1683
+#: includes/class-iepap-core-plugin-settings.php:1589
+#: includes/class-iepap-core-plugin-settings.php:1689
+#: includes/class-iepap-core-plugin-settings.php:1876
 msgid "Import Users"
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:1410
-msgid "Easily import users from your spreadsheet to this site. Remember to take a database backup before clicking the import button as a precautionary measure. Also, use the \"m/d/Y\" date format while importing. Preview:-"
+#. translators: %s: Example date
+#: includes/class-iepap-core-plugin-settings.php:1600
+#, php-format
+msgid "Easily import users from your spreadsheet to this site. Remember to take a database backup before clicking the import button as a precautionary measure. Also, use the \"m/d/Y\" date format while importing. Preview: %s"
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:1440
-#: includes/class-iepap-core-setting.php:1802
+#: includes/class-iepap-core-plugin-settings.php:1628
+#: includes/class-iepap-core-setting.php:2108
 msgid "Insert"
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:1458
-#: includes/class-iepap-core-setting.php:1817
+#: includes/class-iepap-core-plugin-settings.php:1646
+#: includes/class-iepap-core-setting.php:1960
+#: includes/class-iepap-core-setting.php:2027
+#: includes/class-iepap-core-setting.php:2123
 msgid "Update"
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:1476
-#: includes/class-iepap-core-setting.php:1832
+#: includes/class-iepap-core-plugin-settings.php:1664
+#: includes/class-iepap-core-setting.php:2138
 msgid "Delete"
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:1498
-#: includes/class-iepap-core-setting.php:1850
-msgid "Checking..."
-msgstr ""
-
-#: includes/class-iepap-core-plugin-settings.php:1501
-msgid "Import User"
-msgstr ""
-
-#: includes/class-iepap-core-plugin-settings.php:1505
-#: includes/class-iepap-core-setting.php:1853
+#: includes/class-iepap-core-plugin-settings.php:1693
+#: includes/class-iepap-core-setting.php:2159
 msgid "Proceed"
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:1508
-#: includes/class-iepap-core-setting.php:1854
+#: includes/class-iepap-core-plugin-settings.php:1696
+#: includes/class-iepap-core-setting.php:2160
 msgid "Cancel"
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:1534
+#: includes/class-iepap-core-plugin-settings.php:1722
 msgid "Sync Users"
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:1539
+#: includes/class-iepap-core-plugin-settings.php:1727
 msgid "Add new users to your spreadsheet without modifying existing ones by clicking the \"Click to Sync\" button. This will automatically append all users in the selected date range not already in the sheet."
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:1547
+#: includes/class-iepap-core-plugin-settings.php:1735
 msgid "All Users"
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:1553
-#: includes/class-iepap-core-setting.php:1899
+#: includes/class-iepap-core-plugin-settings.php:1741
+#: includes/class-iepap-core-setting.php:2202
 msgid "Date Range"
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:1558
-#: includes/class-iepap-core-setting.php:1906
-msgid "From :"
+#: includes/class-iepap-core-plugin-settings.php:1746
+#: includes/class-iepap-core-setting.php:2209
+msgid "From:"
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:1563
-#: includes/class-iepap-core-setting.php:1909
-msgid "To :"
+#: includes/class-iepap-core-plugin-settings.php:1751
+#: includes/class-iepap-core-setting.php:2212
+msgid "To:"
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:1573
-#: includes/class-iepap-core-setting.php:1914
-msgid "Synchronizing..."
-msgstr ""
-
-#: includes/class-iepap-core-plugin-settings.php:1576
-#: includes/class-iepap-core-setting.php:1917
+#: includes/class-iepap-core-plugin-settings.php:1764
+#: includes/class-iepap-core-setting.php:2220
 msgid "Click to Sync"
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:1602
-msgid "Google API Setting "
+#: includes/class-iepap-core-plugin-settings.php:1817
+#: includes/class-iepap-core-plugin-settings.php:2014
+#: setup-wizard/views/step-settings.php:26
+msgid "Freeze Header Row"
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:1624
-msgid "Freeze Header"
-msgstr ""
-
-#: includes/class-iepap-core-plugin-settings.php:1625
+#: includes/class-iepap-core-plugin-settings.php:1818
 msgid "By enabling this feature, the first row containing the header (or title) information will remain fixed at the top of the sheet even while scrolling down, providing easy access to essential details."
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:1644
+#: includes/class-iepap-core-plugin-settings.php:1837
 msgid "Generate Cron URL"
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:1648
-msgid "Select a task type and click Generate to get a unique cron URL for adding into your cPanel or server cron manager."
+#: includes/class-iepap-core-plugin-settings.php:1841
+msgid "Select a task type and click Generate to get a unique cron URL to add to your cPanel or server cron manager."
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:1652
-msgid "Cron URL : "
+#: includes/class-iepap-core-plugin-settings.php:1845
+msgid "Cron URL:"
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:1674
+#: includes/class-iepap-core-plugin-settings.php:1867
 msgid "-- Please Select --"
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:1677
-#: includes/class-iepap-core-setting.php:1781
+#: includes/class-iepap-core-plugin-settings.php:1870
+#: includes/class-iepap-core-setting.php:2087
+#: includes/class-iepap-core-setting.php:2157
 msgid "Import Posts"
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:1680
+#: includes/class-iepap-core-plugin-settings.php:1873
 msgid "Export Users"
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:1690
+#: includes/class-iepap-core-plugin-settings.php:1883
 msgid "Generate"
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:1716
+#: includes/class-iepap-core-plugin-settings.php:1915
 msgid "Compare the features to find the best option for your website."
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:1722
-#: includes/class-iepap-core-plugin-settings.php:2067
+#: includes/class-iepap-core-plugin-settings.php:1921
+#: includes/class-iepap-core-plugin-settings.php:2272
 msgid "Upgrade Now"
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:1731
+#: includes/class-iepap-core-plugin-settings.php:1930
 msgid "General Features"
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:1740
+#: includes/class-iepap-core-plugin-settings.php:1939
 msgid "Automatically Create New Google Spreadsheet"
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:1759
+#: includes/class-iepap-core-plugin-settings.php:1958
 msgid "Automatically Create New Google Sheets"
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:1778
+#: includes/class-iepap-core-plugin-settings.php:1977
 msgid "Download Excel & CSV"
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:1796
+#: includes/class-iepap-core-plugin-settings.php:1995
 msgid "Automatically Clear Google Spreadsheet"
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:1815
-msgid "Freeze Headers (First Row of the Google Spreadsheet)"
-msgstr ""
-
-#: includes/class-iepap-core-plugin-settings.php:1835
+#: includes/class-iepap-core-plugin-settings.php:2034
 msgid "Enable/Disable Sheet Headers"
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:1854
-#: includes/class-iepap-core-plugin-settings.php:2039
+#: includes/class-iepap-core-plugin-settings.php:2053
+#: includes/class-iepap-core-plugin-settings.php:2244
 msgid "Reorder Sheet Headers (Spreadsheet Columns)"
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:1874
-#: includes/class-iepap-core-plugin-settings.php:2046
-#: includes/class-iepap-core-setting.php:1755
+#: includes/class-iepap-core-plugin-settings.php:2073
+#: includes/class-iepap-core-plugin-settings.php:2251
+#: includes/class-iepap-core-setting.php:2063
 msgid "Add Custom Headers from Metadata"
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:1894
+#: includes/class-iepap-core-plugin-settings.php:2093
+#: includes/class-iepap-core-setting.php:1825
 msgid "Custom Post Types as Sheets"
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:1913
+#: includes/class-iepap-core-plugin-settings.php:2112
 msgid "Schedule Auto Sync (Export)"
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:1932
-#: includes/class-iepap-core-setting.php:1982
+#: includes/class-iepap-core-plugin-settings.php:2131
+#: includes/class-iepap-core-setting.php:2279
 msgid "Schedule Auto Import"
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:1988
-msgid "Settings are saved successfully."
+#: includes/class-iepap-core-plugin-settings.php:2191
+msgid "Settings saved successfully."
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:2024
+#: includes/class-iepap-core-plugin-settings.php:2229
 msgid "Unlock Pro Features"
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:2026
-msgid "Supercharge Your Data Sync With WPSyncSheets Pro!"
+#: includes/class-iepap-core-plugin-settings.php:2231
+msgid "Supercharge Your Data Sync with WPSyncSheets Pro!"
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:2030
-msgid "Sync posts and pages data with Google Sheets in real-time - effortlessly and accurately."
+#: includes/class-iepap-core-plugin-settings.php:2235
+msgid "Sync post and page data with Google Sheets in real time, effortlessly and accurately."
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:2060
+#: includes/class-iepap-core-plugin-settings.php:2265
 msgid "And More..."
 msgstr ""
 
-#: includes/class-iepap-core-plugin-settings.php:2078
+#: includes/class-iepap-core-plugin-settings.php:2283
 msgid "WPSyncSheets Pro preview"
 msgstr ""
 
-#: includes/class-iepap-core-setting.php:337
-#: includes/class-iepap-core-setting.php:806
-#: includes/class-iepap-core-setting.php:936
-#: includes/class-iepap-core-setting.php:2169
-#: includes/modules/class-iepap-core-general.php:28
-msgid "Sorry, your nonce did not verify."
+#. translators: %s: Plugin version number
+#: includes/class-iepap-core-plugin-settings.php:2373
+#, php-format
+msgid "Version %s"
 msgstr ""
 
-#: includes/class-iepap-core-setting.php:342
-msgid "Spreadsheet id not found."
-msgstr ""
-
-#: includes/class-iepap-core-setting.php:801
+#: includes/class-iepap-core-setting.php:391
+#: includes/class-iepap-core-setting.php:944
+#: includes/class-iepap-core-setting.php:1078
 msgid "Sorry, you are not allowed to perform this action."
 msgstr ""
 
-#: includes/class-iepap-core-setting.php:1438
+#: includes/class-iepap-core-setting.php:401
+msgid "Spreadsheet ID not found."
+msgstr ""
+
+#: includes/class-iepap-core-setting.php:1705
 msgid "Post Settings"
 msgstr ""
 
-#: includes/class-iepap-core-setting.php:1439
-msgid "This settings will automatically create customized spreadsheet and sheet for efficient post management & seamless functionality."
+#: includes/class-iepap-core-setting.php:1706
+msgid "These settings will automatically create a customized spreadsheet and sheet for efficient post management and seamless functionality."
 msgstr ""
 
-#: includes/class-iepap-core-setting.php:1451
-msgid "Your chosen Google Spreadsheet automatically generates a sheet with customized headers based on the below-mentioned settings. Whenever a new post is placed, WPSyncSheets creates a new row to accommodate it with the spreadsheet."
+#: includes/class-iepap-core-setting.php:1718
+msgid "Your chosen Google Spreadsheet automatically generates a sheet with customized headers based on the settings below. Whenever a new post is created, WPSyncSheets adds a new row for it to the spreadsheet."
 msgstr ""
 
-#: includes/class-iepap-core-setting.php:1510
-msgid "Default Post Type as Sheets"
+#: includes/class-iepap-core-setting.php:1775
+#: setup-wizard/views/step-post-type.php:28
+msgid "Default Post Types as Sheets"
 msgstr ""
 
-#: includes/class-iepap-core-setting.php:1561
-msgid "Custom Post Type as Sheets"
+#: includes/class-iepap-core-setting.php:1780
+#: setup-wizard/views/step-post-type.php:23
+msgid "Posts"
 msgstr ""
 
-#: includes/class-iepap-core-setting.php:1564
-msgid "This option displays the list of custom post types created by the third-party plugin. Selected sheets will be created in your Google Spreadsheets, organizing post based on their types."
+#: includes/class-iepap-core-setting.php:1781
+#: setup-wizard/views/step-post-type.php:24
+msgid "Pages"
 msgstr ""
 
-#: includes/class-iepap-core-setting.php:1664
-msgid "If you disable any sheet headers, they will be automatically removed from the current spreadsheet. You can always re-enable the headers you need, save the settings, and update the spreadsheet with the latest data. Clear the existing spreadsheet and click the \"Click to Sync\" button to initiate the sync process."
+#: includes/class-iepap-core-setting.php:1828
+msgid "This option displays the list of custom post types created by third-party plugins. Selected sheets will be created in your Google Spreadsheet, organizing posts by type."
 msgstr ""
 
-#: includes/class-iepap-core-setting.php:1758
-msgid "You can enable this option to include your preferred custom headers for further customization. With the \"Add\" button, you can effortlessly add static header-value pairs to the list."
+#: includes/class-iepap-core-setting.php:1923
+msgid "All sheet headers are enabled by default and will stay enabled so your spreadsheet columns remain consistent. To refresh the spreadsheet with the latest data, clear the existing spreadsheet and click the \"Click to Sync\" button to initiate the sync process."
 msgstr ""
 
-#: includes/class-iepap-core-setting.php:1785
-msgid "Enable this option to import post from Google Sheets to your site. Before clicking the import button it's essential to take a database backup."
+#: includes/class-iepap-core-setting.php:2066
+msgid "You can enable this option to include your preferred custom headers from post metadata."
 msgstr ""
 
-#: includes/class-iepap-core-setting.php:1851
-msgid "Import Post"
+#: includes/class-iepap-core-setting.php:2091
+msgid "Enable this option to import posts from Google Sheets to your site. Before clicking the import button, it's essential to take a database backup."
 msgstr ""
 
-#: includes/class-iepap-core-setting.php:1883
+#: includes/class-iepap-core-setting.php:2186
 msgid "Sync Posts"
 msgstr ""
 
-#: includes/class-iepap-core-setting.php:1887
-msgid "By clicking the 'Click to Sync' button, all posts or posts within the custom date range that are not already present in the sheet will be appended. The existing posts in the sheet will not be updated, providing a seamless synchronization process."
+#: includes/class-iepap-core-setting.php:2190
+msgid "By clicking the \"Click to Sync\" button, all posts or posts within the custom date range that are not already present in the sheet will be appended. The existing posts in the sheet will not be updated, providing a seamless synchronization process."
 msgstr ""
 
-#: includes/class-iepap-core-setting.php:1888
-msgid "Note:"
+#: includes/class-iepap-core-setting.php:2191
+msgid "<strong>Note:</strong> Google Sheets limit: 50,000 characters per cell. Content beyond this will be truncated."
 msgstr ""
 
-#: includes/class-iepap-core-setting.php:1888
-msgid "Google Sheets limit: 50,000 characters per cell. Content beyond this will not be added to the sheet."
-msgstr ""
-
-#: includes/class-iepap-core-setting.php:1893
+#: includes/class-iepap-core-setting.php:2196
 msgid "All Posts"
 msgstr ""
 
-#: includes/class-iepap-core-setting.php:1984
+#: includes/class-iepap-core-setting.php:2281
 msgid "Enable this feature and allow automatic import at your preferred intervals."
 msgstr ""
 
-#: includes/class-iepap-core-setting.php:1997
+#: includes/class-iepap-core-setting.php:2294
 msgid "Schedule Auto Sync"
 msgstr ""
 
-#: includes/class-iepap-core-setting.php:1999
+#: includes/class-iepap-core-setting.php:2296
 msgid "Stay updated with automatic synchronization by setting specific intervals to sync the data effortlessly."
 msgstr ""
 
-#: includes/class-iepap-core-setting.php:2093
+#: includes/class-iepap-core-setting.php:2351
+msgid "Every Ten Minutes"
+msgstr ""
+
+#: includes/class-iepap-core-setting.php:2352
+msgid "Every Thirty Minutes"
+msgstr ""
+
+#: includes/class-iepap-core-setting.php:2353
+msgid "Once Daily"
+msgstr ""
+
+#: includes/class-iepap-core-setting.php:2354
+msgid "Twice Daily"
+msgstr ""
+
+#: includes/class-iepap-core-setting.php:2355
+msgid "Every Fifteen Days"
+msgstr ""
+
+#: includes/class-iepap-core-setting.php:2356
+msgid "Monthly"
+msgstr ""
+
+#: includes/class-iepap-core-setting.php:2359
+msgctxt "weekday abbreviation"
+msgid "Mon"
+msgstr ""
+
+#: includes/class-iepap-core-setting.php:2360
+msgctxt "weekday abbreviation"
+msgid "Tue"
+msgstr ""
+
+#: includes/class-iepap-core-setting.php:2361
+msgctxt "weekday abbreviation"
+msgid "Wed"
+msgstr ""
+
+#: includes/class-iepap-core-setting.php:2362
+msgctxt "weekday abbreviation"
+msgid "Thu"
+msgstr ""
+
+#: includes/class-iepap-core-setting.php:2363
+msgctxt "weekday abbreviation"
+msgid "Fri"
+msgstr ""
+
+#: includes/class-iepap-core-setting.php:2364
+msgctxt "weekday abbreviation"
+msgid "Sat"
+msgstr ""
+
+#: includes/class-iepap-core-setting.php:2365
+msgctxt "weekday abbreviation"
+msgid "Sun"
+msgstr ""
+
+#: includes/class-iepap-core-setting.php:2381
 msgid "Automatic Scheduling"
 msgstr ""
 
-#: includes/class-iepap-core-setting.php:2097
+#: includes/class-iepap-core-setting.php:2385
 msgid "Do Not Schedule"
 msgstr ""
 
-#: includes/class-iepap-core-setting.php:2104
+#: includes/class-iepap-core-setting.php:2392
 msgid "Schedule Recurrence"
 msgstr ""
 
-#: includes/class-iepap-core-setting.php:2121
-msgid "Every week on..."
+#: includes/class-iepap-core-setting.php:2409
+msgid "Every week on"
 msgstr ""
 
-#: includes/class-iepap-core-setting.php:2139
-msgid "One time run at"
+#: includes/class-iepap-core-setting.php:2427
+msgid "One-time run at"
 msgstr ""
 
-#: includes/class-iepap-core-setting.php:2681
+#: includes/class-iepap-core-setting.php:2473
+msgid "Error: Your spreadsheet settings could not be saved. Please try again."
+msgstr ""
+
+#: includes/class-iepap-core-setting.php:2554
+msgid "Error: The spreadsheet could not be created in Google Sheets. Please try again."
+msgstr ""
+
+#: includes/class-iepap-core-setting.php:2602
+#: includes/class-iepap-core-setting.php:2624
+msgid "Error: Unable to read the sheets of the selected Google Spreadsheet. Your settings were not saved. Please try again."
+msgstr ""
+
+#: includes/class-iepap-core-setting.php:3018
 msgid "Invalid attachment."
 msgstr ""
 
-#: includes/posts/import/class-iepap-core-post-import.php:429
-msgid "successful"
+#: setup-wizard/class-iepap-core-setup-wizard-ajax.php:97
+msgid "Client ID and Client Secret are required."
+msgstr ""
+
+#: setup-wizard/class-iepap-core-setup-wizard-ajax.php:130
+msgid "Failed to generate Google auth URL. Please check your credentials."
+msgstr ""
+
+#. translators: 1: Error message about the credentials, 2: Error returned by Google
+#: setup-wizard/class-iepap-core-setup-wizard-ajax.php:134
+#, php-format
+msgid "%1$s Error: %2$s"
+msgstr ""
+
+#: setup-wizard/class-iepap-core-setup-wizard-ajax.php:180
+msgid "Failed to generate Google direct auth URL."
+msgstr ""
+
+#: setup-wizard/class-iepap-core-setup-wizard-ajax.php:210
+msgid "Credentials reset successfully."
+msgstr ""
+
+#: setup-wizard/class-iepap-core-setup-wizard-ajax.php:232
+#: setup-wizard/class-iepap-core-setup-wizard.php:603
+msgid "Please enter a name for the new spreadsheet."
+msgstr ""
+
+#: setup-wizard/class-iepap-core-setup-wizard-ajax.php:240
+msgid "Failed to create spreadsheet on Google Drive."
+msgstr ""
+
+#: setup-wizard/class-iepap-core-setup-wizard-ajax.php:247
+msgid "Spreadsheet must be selected or created."
+msgstr ""
+
+#: setup-wizard/class-iepap-core-setup-wizard-ajax.php:260
+msgid "Spreadsheet configured successfully!"
+msgstr ""
+
+#: setup-wizard/class-iepap-core-setup-wizard-ajax.php:282
+msgid "Please select at least one post type to synchronize."
+msgstr ""
+
+#: setup-wizard/class-iepap-core-setup-wizard-ajax.php:307
+#: setup-wizard/class-iepap-core-setup-wizard-ajax.php:598
+msgid "Could not read the tabs of the selected spreadsheet."
+msgstr ""
+
+#: setup-wizard/class-iepap-core-setup-wizard-ajax.php:340
+msgid "Post type settings saved successfully!"
+msgstr ""
+
+#: setup-wizard/class-iepap-core-setup-wizard-ajax.php:426
+msgid "No sheet headers are available to map to your spreadsheet."
+msgstr ""
+
+#: setup-wizard/class-iepap-core-setup-wizard-ajax.php:447
+msgid "Could not read the header row of the sheet."
+msgstr ""
+
+#: setup-wizard/class-iepap-core-setup-wizard-ajax.php:463
+msgid "Could not read the rows of the sheet."
+msgstr ""
+
+#: setup-wizard/class-iepap-core-setup-wizard-ajax.php:498
+#: setup-wizard/class-iepap-core-setup-wizard-ajax.php:504
+msgid "Could not update the sheet headers."
+msgstr ""
+
+#: setup-wizard/class-iepap-core-setup-wizard-ajax.php:516
+msgid "Header mapping saved successfully!"
+msgstr ""
+
+#. translators: %s: Comma-separated list of sheet names
+#: setup-wizard/class-iepap-core-setup-wizard-ajax.php:521
+#, php-format
+msgid "The header row of these sheets was not changed because they already contain data: %s. Save the settings once from the Settings page to update the sheet columns."
+msgstr ""
+
+#: setup-wizard/class-iepap-core-setup-wizard-ajax.php:556
+msgid "Could not update the frozen header row."
+msgstr ""
+
+#: setup-wizard/class-iepap-core-setup-wizard-ajax.php:570
+msgid "Settings saved successfully!"
+msgstr ""
+
+#. translators: %s: Post type name (plural), e.g. Pages
+#: setup-wizard/class-iepap-core-setup-wizard-ajax.php:620
+#, php-format
+msgid "No %s found to test. Create one and run the test again."
+msgstr ""
+
+#. translators: %s: Sheet name
+#: setup-wizard/class-iepap-core-setup-wizard-ajax.php:632
+#, php-format
+msgid "The sheet \"%s\" does not exist in the selected spreadsheet. Go back to the Post Type Sync step and save it again."
+msgstr ""
+
+#: setup-wizard/class-iepap-core-setup-wizard-ajax.php:643
+msgid "Test synchronization failed."
+msgstr ""
+
+#. translators: 1: Post title, 2: Post ID, 3: Sheet name
+#: setup-wizard/class-iepap-core-setup-wizard-ajax.php:649
+#, php-format
+msgid "%1$s (ID: %2$d) [%3$s]"
+msgstr ""
+
+#: setup-wizard/class-iepap-core-setup-wizard-ajax.php:663
+msgid "Nothing could be tested."
+msgstr ""
+
+#: setup-wizard/class-iepap-core-setup-wizard-ajax.php:672
+msgid "Test synchronization completed successfully!"
+msgstr ""
+
+#: setup-wizard/class-iepap-core-setup-wizard-ajax.php:690
+msgid "Setup Wizard completed!"
+msgstr ""
+
+#: setup-wizard/class-iepap-core-setup-wizard.php:50
+#: setup-wizard/views/wizard.php:22
+msgid "Spreadsheet Setup"
+msgstr ""
+
+#: setup-wizard/class-iepap-core-setup-wizard.php:54
+#: setup-wizard/views/wizard.php:23
+msgid "Post Type Sync"
+msgstr ""
+
+#: setup-wizard/class-iepap-core-setup-wizard.php:58
+#: setup-wizard/views/wizard.php:24
+msgid "Field Mapping"
+msgstr ""
+
+#: setup-wizard/class-iepap-core-setup-wizard.php:66
+#: setup-wizard/views/wizard.php:26
+msgid "Testing"
+msgstr ""
+
+#: setup-wizard/class-iepap-core-setup-wizard.php:70
+#: setup-wizard/views/wizard.php:27
+msgid "Complete"
+msgstr ""
+
+#: setup-wizard/class-iepap-core-setup-wizard.php:181
+msgid "Google Sheets is not connected. Please complete the API Integration step first."
+msgstr ""
+
+#: setup-wizard/class-iepap-core-setup-wizard.php:185
+msgid "No spreadsheet is configured. Please complete the Spreadsheet Setup step first."
+msgstr ""
+
+#: setup-wizard/class-iepap-core-setup-wizard.php:191
+msgid "No post types are selected. Please complete the Post Type Sync step first."
+msgstr ""
+
+#: setup-wizard/class-iepap-core-setup-wizard.php:357
+#: setup-wizard/class-iepap-core-setup-wizard.php:367
+msgid "Exchange rejected by central server."
+msgstr ""
+
+#: setup-wizard/class-iepap-core-setup-wizard.php:509
+msgid "The Google Sheets connection was cancelled. Click \"Connect with Google\" to try again."
+msgstr ""
+
+#: setup-wizard/class-iepap-core-setup-wizard.php:511
+msgid "The authorization code is invalid or has expired. Please try connecting again."
+msgstr ""
+
+#: setup-wizard/class-iepap-core-setup-wizard.php:513
+msgid "The authorization request could not be validated. Please try connecting again."
+msgstr ""
+
+#: setup-wizard/class-iepap-core-setup-wizard.php:523
+msgid "Could not connect to Google. Please try again."
+msgstr ""
+
+#: setup-wizard/class-iepap-core-setup-wizard.php:590
+msgid "Server error during connection request."
+msgstr ""
+
+#: setup-wizard/class-iepap-core-setup-wizard.php:594
+msgid "An unexpected connection error occurred. Please try again."
+msgstr ""
+
+#: setup-wizard/class-iepap-core-setup-wizard.php:599
+msgid "Failed to reset credentials. Please try again."
+msgstr ""
+
+#: setup-wizard/class-iepap-core-setup-wizard.php:602
+msgid "Please select an existing spreadsheet from the list."
+msgstr ""
+
+#: setup-wizard/class-iepap-core-setup-wizard.php:604
+msgid "Saving spreadsheet..."
+msgstr ""
+
+#: setup-wizard/class-iepap-core-setup-wizard.php:605
+msgid "Failed to save spreadsheet."
+msgstr ""
+
+#: setup-wizard/class-iepap-core-setup-wizard.php:606
+msgid "Failed to communicate with server. Please try again."
+msgstr ""
+
+#: setup-wizard/class-iepap-core-setup-wizard.php:607
+#: setup-wizard/views/step-database.php:154
+msgid "Continue to Post Type Sync →"
+msgstr ""
+
+#: setup-wizard/class-iepap-core-setup-wizard.php:609
+msgid "Saving post type settings..."
+msgstr ""
+
+#: setup-wizard/class-iepap-core-setup-wizard.php:610
+msgid "Failed to save settings."
+msgstr ""
+
+#: setup-wizard/class-iepap-core-setup-wizard.php:611
+msgid "Server error while saving post type."
+msgstr ""
+
+#: setup-wizard/class-iepap-core-setup-wizard.php:612
+#: setup-wizard/views/step-post-type.php:69
+msgid "Continue to Field Mapping →"
+msgstr ""
+
+#: setup-wizard/class-iepap-core-setup-wizard.php:614
+msgid "Updating sheet headers..."
+msgstr ""
+
+#: setup-wizard/class-iepap-core-setup-wizard.php:615
+msgid "Failed to save mapping."
+msgstr ""
+
+#: setup-wizard/class-iepap-core-setup-wizard.php:616
+msgid "Server error while saving mapping."
+msgstr ""
+
+#: setup-wizard/class-iepap-core-setup-wizard.php:617
+#: setup-wizard/views/step-mapping.php:155
+msgid "Save & Continue to Settings"
+msgstr ""
+
+#: setup-wizard/class-iepap-core-setup-wizard.php:618
+msgid "Continue to Settings →"
+msgstr ""
+
+#: setup-wizard/class-iepap-core-setup-wizard.php:620
+msgid "Saving settings..."
+msgstr ""
+
+#: setup-wizard/class-iepap-core-setup-wizard.php:621
+msgid "Server error while saving settings."
+msgstr ""
+
+#: setup-wizard/class-iepap-core-setup-wizard.php:622
+#: setup-wizard/views/step-settings.php:50
+msgid "Save & Continue"
+msgstr ""
+
+#: setup-wizard/class-iepap-core-setup-wizard.php:624
+msgid "Sending test data to Google Sheets..."
+msgstr ""
+
+#: setup-wizard/class-iepap-core-setup-wizard.php:625
+#: setup-wizard/views/step-testing.php:36
+msgid "Run Test Sync"
+msgstr ""
+
+#: setup-wizard/class-iepap-core-setup-wizard.php:626
+msgid "Item Synced:"
+msgstr ""
+
+#: setup-wizard/class-iepap-core-setup-wizard.php:627
+msgid "Post Row"
+msgstr ""
+
+#: setup-wizard/class-iepap-core-setup-wizard.php:628
+msgid "Skipped:"
+msgstr ""
+
+#: setup-wizard/class-iepap-core-setup-wizard.php:629
+msgid "View in Google Sheets"
+msgstr ""
+
+#: setup-wizard/class-iepap-core-setup-wizard.php:630
+msgid "Success:"
+msgstr ""
+
+#: setup-wizard/class-iepap-core-setup-wizard.php:631
+msgid "Finish Setup"
+msgstr ""
+
+#: setup-wizard/class-iepap-core-setup-wizard.php:632
+msgid "Test Failed:"
+msgstr ""
+
+#: setup-wizard/class-iepap-core-setup-wizard.php:633
+msgid "Unknown error during test sync."
+msgstr ""
+
+#: setup-wizard/class-iepap-core-setup-wizard.php:634
+msgid "Error:"
+msgstr ""
+
+#: setup-wizard/class-iepap-core-setup-wizard.php:635
+msgid "Server connection failed while executing test sync."
+msgstr ""
+
+#: setup-wizard/class-iepap-core-setup-wizard.php:637
+msgid "Finalizing setup..."
+msgstr ""
+
+#: setup-wizard/class-iepap-core-setup-wizard.php:639
+#: setup-wizard/views/step-api.php:45
+msgid "Dismiss alert"
+msgstr ""
+
+#: setup-wizard/views/step-api.php:29
+msgid "Connection Cancelled:"
+msgstr ""
+
+#: setup-wizard/views/step-api.php:74
+#: setup-wizard/views/step-api.php:201
+msgid "Continue →"
+msgstr ""
+
+#: setup-wizard/views/step-api.php:130
+msgid "Skip / Continue →"
+msgstr ""
+
+#: setup-wizard/views/step-api.php:194
+#: setup-wizard/views/step-database.php:145
+#: setup-wizard/views/step-mapping.php:146
+#: setup-wizard/views/step-post-type.php:60
+#: setup-wizard/views/step-settings.php:41
+#: setup-wizard/views/step-testing.php:45
+msgid "Are you sure you want to exit the setup wizard?"
+msgstr ""
+
+#: setup-wizard/views/step-api.php:195
+#: setup-wizard/views/step-database.php:146
+#: setup-wizard/views/step-mapping.php:147
+#: setup-wizard/views/step-post-type.php:61
+#: setup-wizard/views/step-settings.php:42
+#: setup-wizard/views/step-testing.php:46
+msgid "Exit Setup Wizard"
+msgstr ""
+
+#: setup-wizard/views/step-complete.php:24
+msgid "You're All Set!"
+msgstr ""
+
+#: setup-wizard/views/step-complete.php:26
+msgid "WordPress post and page synchronization with Google Sheets is now set up and ready to run in real time."
+msgstr ""
+
+#: setup-wizard/views/step-complete.php:31
+msgid "View Settings Page"
+msgstr ""
+
+#. translators: %s: Documentation URL
+#: setup-wizard/views/step-complete.php:39
+#, php-format
+msgid "Need help or want to export existing posts in bulk? Visit our <a href=\"%s\" target=\"_blank\">Documentation</a>."
+msgstr ""
+
+#: setup-wizard/views/step-database.php:30
+msgid "Google Spreadsheet Configuration"
+msgstr ""
+
+#: setup-wizard/views/step-database.php:31
+msgid "Select an existing Google Spreadsheet from your Google Drive or create a brand-new one for synchronizing WordPress data."
+msgstr ""
+
+#: setup-wizard/views/step-database.php:35
+msgid "Google Sheets API is not connected yet. Please complete Step 1 first."
+msgstr ""
+
+#: setup-wizard/views/step-database.php:38
+msgid "← Go to Step 1"
+msgstr ""
+
+#: setup-wizard/views/step-database.php:43
+msgid "Choose Spreadsheet Option"
+msgstr ""
+
+#: setup-wizard/views/step-database.php:64
+msgid "Automatically create a new spreadsheet in your Google Drive"
+msgstr ""
+
+#: setup-wizard/views/step-database.php:87
+msgid "Sync posts and pages into an existing spreadsheet"
+msgstr ""
+
+#: setup-wizard/views/step-database.php:124
+msgid "New Spreadsheet Name"
+msgstr ""
+
+#: setup-wizard/views/step-database.php:139
+msgid "A new Google Spreadsheet will be generated in your Google Drive automatically."
+msgstr ""
+
+#: setup-wizard/views/step-database.php:151
+#: setup-wizard/views/step-mapping.php:152
+#: setup-wizard/views/step-post-type.php:66
+#: setup-wizard/views/step-settings.php:47
+#: setup-wizard/views/step-testing.php:51
+msgid "← Back"
+msgstr ""
+
+#: setup-wizard/views/step-mapping.php:96
+msgid "All core sheet headers are enabled by default and will stay enabled so your spreadsheet columns remain consistent."
+msgstr ""
+
+#: setup-wizard/views/step-post-type.php:29
+msgid "Enable this option to automatically create customized spreadsheets and sheets for efficient post/page synchronization & seamless functionality."
+msgstr ""
+
+#: setup-wizard/views/step-settings.php:20
+msgid "Spreadsheet Settings"
+msgstr ""
+
+#: setup-wizard/views/step-settings.php:21
+msgid "Configure spreadsheet appearance and formatting options for clean data organization."
+msgstr ""
+
+#: setup-wizard/views/step-settings.php:27
+msgid "Lock the top header row so column names remain visible when scrolling down large spreadsheets."
+msgstr ""
+
+#: setup-wizard/views/step-testing.php:23
+msgid "Test Integration & Live Sync"
+msgstr ""
+
+#: setup-wizard/views/step-testing.php:24
+msgid "Verify that your Google Sheets connection and column mappings are working perfectly by running an automated test synchronization."
+msgstr ""
+
+#: setup-wizard/views/step-testing.php:29
+msgid "Target Configuration"
+msgstr ""
+
+#. translators: 1: Post type name, 2: Sheet tab name
+#: setup-wizard/views/step-testing.php:32
+#, php-format
+msgid "Post Type: %1$s | Sheet Tab: %2$s"
+msgstr ""
+
+#: setup-wizard/views/step-testing.php:54
+msgid "Skip / Finish Setup"
+msgstr ""
+
+#: setup-wizard/views/wizard.php:143
+msgid "Invalid step view."
 msgstr ""
