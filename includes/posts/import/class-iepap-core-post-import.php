@@ -61,6 +61,9 @@ if ( ! class_exists( 'IEPAP_CORE_Post_Import' ) ) :
 				die;
 			}
 			$iepap_core_sheets = stripslashes_deep( self::iepap_core_option( 'iepap_core_sheets' ) );
+			$iepap_core_insert_enabled = 1 === (int) self::iepap_core_option( 'iepap_core_post_insert' );
+			$iepap_core_update_enabled = 1 === (int) self::iepap_core_option( 'iepap_core_post_update' );
+			$iepap_core_delete_enabled = 1 === (int) self::iepap_core_option( 'iepap_core_post_delete' );
 			if ( ! is_array( $iepap_core_sheets ) ) {
 				$iepap_core_sheets = array();
 			}
@@ -118,18 +121,20 @@ if ( ! class_exists( 'IEPAP_CORE_Post_Import' ) ) :
 				$iepap_core_update_posts                           = array();
 				$iepap_core_delete_posts                           = array();
 				$iepap_core_insert_posts                           = array();
-				if ( in_array( 'Insert', $iepap_core_headers, true ) ) {
+				if ( $iepap_core_insert_enabled && in_array( 'Insert', $iepap_core_headers, true ) ) {
 					$iepap_core_insert_key   = array_search( 'Insert', $iepap_core_headers, true );
 					$iepap_core_insert_posts = array_values( array_filter( array_column( $iepap_core_data, $iepap_core_insert_key ) ) );
 					$iepap_core_insert_posts = array_keys( parent::iepap_core_convert_int( $iepap_core_insert_posts ), 1, true );
 				}
-				if ( in_array( 'Update', $iepap_core_headers, true ) ) {
+				if ( $iepap_core_update_enabled && in_array( 'Update', $iepap_core_headers, true ) ) {
 					$iepap_core_update_key   = array_search( 'Update', $iepap_core_headers, true );
-					$iepap_core_update_posts = array_values( array_filter( array_column( $iepap_core_data, $iepap_core_update_key ) ) );
+					$iepap_core_update_values = array_column( $iepap_core_data, $iepap_core_update_key );
+					$iepap_core_update_posts  = array_keys( parent::iepap_core_convert_int( $iepap_core_update_values ), 1, true );
 				}
-				if ( in_array( 'Delete', $iepap_core_headers, true ) ) {
+				if ( $iepap_core_delete_enabled && in_array( 'Delete', $iepap_core_headers, true ) ) {
 					$iepap_core_delete_key   = array_search( 'Delete', $iepap_core_headers, true );
-					$iepap_core_delete_posts = array_values( array_filter( array_column( $iepap_core_data, $iepap_core_delete_key ) ) );
+					$iepap_core_delete_values = array_column( $iepap_core_data, $iepap_core_delete_key );
+					$iepap_core_delete_posts  = array_keys( parent::iepap_core_convert_int( $iepap_core_delete_values ), 1, true );
 				}
 				$iepap_core_result_array = array();
 				$totalimportposts       = 0;
@@ -179,6 +184,9 @@ if ( ! class_exists( 'IEPAP_CORE_Post_Import' ) ) :
 				$iepap_core_importpostlimit = 100;
 			}
 			$iepap_core_woo_selections  = stripslashes_deep( self::iepap_core_option( 'iepap_core_sheet_headers_list' ) );
+			$iepap_core_insert_enabled  = 1 === (int) self::iepap_core_option( 'iepap_core_post_insert' );
+			$iepap_core_update_enabled  = 1 === (int) self::iepap_core_option( 'iepap_core_post_update' );
+			$iepap_core_delete_enabled  = 1 === (int) self::iepap_core_option( 'iepap_core_post_delete' );
 			if ( ! $iepap_core_woo_selections || ! is_array( $iepap_core_woo_selections ) ) {
 				echo 'savesettings';
 				die();
@@ -217,6 +225,10 @@ if ( ! class_exists( 'IEPAP_CORE_Post_Import' ) ) :
 			// A sheetId of 0 is valid (first tab of a spreadsheet), so use null for "missing".
 			$iepap_core_sheetid             = ( is_array( $iepap_core_existingsheetsnames ) && isset( $iepap_core_existingsheetsnames[ $iepap_core_sheetname ] ) && '' !== (string) $iepap_core_existingsheetsnames[ $iepap_core_sheetname ] ) ? $iepap_core_existingsheetsnames[ $iepap_core_sheetname ] : null;
 			$iepap_core_has_sheetid         = null !== $iepap_core_sheetid;
+			if ( ! $iepap_core_has_sheetid ) {
+				echo 'sheeterror';
+				die;
+			}
 			$iepap_core_post_ids = array_map(
 				function( $iepap_core_element ) {
 					if ( isset( $iepap_core_element[0] ) ) {
@@ -234,7 +246,7 @@ if ( ! class_exists( 'IEPAP_CORE_Post_Import' ) ) :
 			if ( ! is_array( $iepap_core_sheetheaders ) ) {
 				$iepap_core_sheetheaders = array();
 			}
-			if ( in_array( 'Insert', $iepap_core_sheetheaders, true ) ) {
+			if ( $iepap_core_insert_enabled && in_array( 'Insert', $iepap_core_sheetheaders, true ) ) {
 				$iepap_core_insert_key   = array_search( 'Insert', $iepap_core_sheetheaders, true );
 				$iepap_core_insert_posts = array_map(
 					function( $iepap_core_element ) use ( $iepap_core_insert_key ) {
@@ -247,8 +259,14 @@ if ( ! class_exists( 'IEPAP_CORE_Post_Import' ) ) :
 					$iepap_core_data
 				);
 				$iepap_core_insert_posts = array_filter( $iepap_core_insert_posts );
+				$iepap_core_insert_posts = array_filter(
+					$iepap_core_insert_posts,
+					function( $value ) {
+						return 1 === (int) $value;
+					}
+				);
 			}
-			if ( in_array( 'Update', $iepap_core_sheetheaders, true ) ) {
+			if ( $iepap_core_update_enabled && in_array( 'Update', $iepap_core_sheetheaders, true ) ) {
 				$iepap_core_update_key   = array_search( 'Update', $iepap_core_sheetheaders, true );
 				$iepap_core_update_posts = array_map(
 					function( $iepap_core_element ) use ( $iepap_core_update_key ) {
@@ -261,8 +279,14 @@ if ( ! class_exists( 'IEPAP_CORE_Post_Import' ) ) :
 					$iepap_core_data
 				);
 				$iepap_core_update_posts = array_filter( $iepap_core_update_posts );
+				$iepap_core_update_posts = array_filter(
+					$iepap_core_update_posts,
+					function( $value ) {
+						return 1 === (int) $value;
+					}
+				);
 			}
-			if ( in_array( 'Delete', $iepap_core_sheetheaders, true ) ) {
+			if ( $iepap_core_delete_enabled && in_array( 'Delete', $iepap_core_sheetheaders, true ) ) {
 				$iepap_core_delete_key   = array_search( 'Delete', $iepap_core_sheetheaders, true );
 				$iepap_core_delete_posts = array_map(
 					function( $iepap_core_element ) use ( $iepap_core_delete_key ) {
@@ -275,6 +299,12 @@ if ( ! class_exists( 'IEPAP_CORE_Post_Import' ) ) :
 					$iepap_core_data
 				);
 				$iepap_core_delete_posts = array_filter( $iepap_core_delete_posts );
+				$iepap_core_delete_posts = array_filter(
+					$iepap_core_delete_posts,
+					function( $value ) {
+						return 1 === (int) $value;
+					}
+				);
 			}
 				$error_message      = array();
 				$deleterequestarray = array();
@@ -305,10 +335,15 @@ if ( ! class_exists( 'IEPAP_CORE_Post_Import' ) ) :
 						$post_id = (int) $iepap_core_post->ID;
 						// Skip rows whose post belongs to another post type or that the user cannot edit.
 						if ( (string) $post_type !== (string) $iepap_core_post->post_type || ! current_user_can( 'edit_post', $post_id ) ) {
+							$error_message[] = 'postNotEditable';
 							continue;
 						}
 						if ( 'trash' !== (string) $iepap_core_post->post_status ) {
-							self::iepap_core_update_post( $post_id, $iepap_core_data[ $iepap_core_postid ] );
+							$update_result = self::iepap_core_update_post( $post_id, $iepap_core_data[ $iepap_core_postid ] );
+							if ( ! $update_result ) {
+								$error_message[] = 'updatefailed';
+								continue;
+							}
 							$update_post_ids[] = $post_id;
 							if ( $iepap_core_has_sheetid ) {
 								$delete_row_indexes[] = $iepap_core_postid + 1;
@@ -350,7 +385,11 @@ if ( ! class_exists( 'IEPAP_CORE_Post_Import' ) ) :
 						}
 						if ( 'trash' !== (string) $iepap_core_post->post_status ) {
 							remove_action( 'wp_trash_post', 'IEPAP_CORE_Setting::iepap_core_wcgs_trash', 10 );
-							wp_trash_post( $post_id );
+							$trashed_post = wp_trash_post( $post_id );
+							if ( ! $trashed_post || is_wp_error( $trashed_post ) ) {
+								$error_message[] = 'trashfailed';
+								continue;
+							}
 							if ( $iepap_core_has_sheetid ) {
 								$delete_row_indexes[] = $iepap_core_postid + 1;
 							}
@@ -441,6 +480,14 @@ if ( ! class_exists( 'IEPAP_CORE_Post_Import' ) ) :
 					$param['spreadsheetid'] = $iepap_core_spreadsheetid;
 					$param['requestarray']  = $deleterequestarray;
 					$iepap_core_response     = self::$instance_api->updatebachrequests( $param );
+					if ( false === $iepap_core_response ) {
+						if ( defined( 'WP_DEBUG' ) && WP_DEBUG && '' !== (string) IEPAP_CORE_Google_API_Functions::$last_error ) {
+							// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
+							error_log( 'WPSyncSheets post import row deletion failed: ' . IEPAP_CORE_Google_API_Functions::$last_error );
+						}
+						echo 'googleerror';
+						die;
+					}
 				}
 			}
 			if ( ! empty( $update_post_ids ) ) {
@@ -639,7 +686,8 @@ if ( ! class_exists( 'IEPAP_CORE_Post_Import' ) ) :
 				IEPAP_CORE_GeoDirectory::iepap_core_import_gd_fields($iepap_core_postid, $post_type, $iepap_core_data );
 			}
 			$iepap_core_updated_array['ID'] = $iepap_core_postid;
-			wp_update_post( wp_slash( $iepap_core_updated_array ) );
+			$update_result = wp_update_post( wp_slash( $iepap_core_updated_array ) );
+			return is_wp_error( $update_result ) ? false : (int) $update_result;
 		}
 		/**
 		 * Set image data for product

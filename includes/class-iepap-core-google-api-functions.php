@@ -439,9 +439,7 @@ class IEPAP_CORE_Google_API_Functions extends \IEPAP_CORE_Google_API {
 	public static function iepap_core_database_update() {
 		$is_updated = get_option( 'iepap_core_database_updated' );
 		if ( ! $is_updated ) {
-			global $wpdb;
-			$table_name = $wpdb->prefix . 'options';
-			$old_keys   = self::iepap_core_old_option_keys();
+			$old_keys = self::iepap_core_old_option_keys();
 
 			foreach ( $old_keys as $newkey => $oldkey ) {
 				$new_val = get_option( $newkey, null );
@@ -449,23 +447,20 @@ class IEPAP_CORE_Google_API_Functions extends \IEPAP_CORE_Google_API {
 
 				if ( null !== $old_val && '' !== $old_val && false !== $old_val ) {
 					if ( null === $new_val || '' === $new_val || false === $new_val ) {
-						delete_option( $newkey );
-						$sql = $wpdb->prepare( "UPDATE `$table_name` SET `option_name`=%s WHERE `option_name`=%s", $newkey, $oldkey );
-						$wpdb->query( $sql );
+						update_option( $newkey, $old_val );
+						delete_option( $oldkey );
 					}
 				}
 			}
 
 			if ( is_multisite() ) {
-				$sitemeta_table = $wpdb->prefix . 'sitemeta';
 				foreach ( $old_keys as $newkey => $oldkey ) {
 					$new_val = get_site_option( $newkey, null );
 					$old_val = get_site_option( $oldkey, null );
 					if ( null !== $old_val && '' !== $old_val && false !== $old_val ) {
 						if ( null === $new_val || '' === $new_val || false === $new_val ) {
-							delete_site_option( $newkey );
-							$sql = $wpdb->prepare( "UPDATE `$sitemeta_table` SET `meta_key`=%s WHERE `meta_key`=%s", $newkey, $oldkey );
-							$wpdb->query( $sql );
+							update_site_option( $newkey, $old_val );
+							delete_site_option( $oldkey );
 						}
 					}
 				}

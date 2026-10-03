@@ -239,6 +239,13 @@ class IEPAP_Core_Plugin_Settings
 						'removePostId'              => __('Please make sure you have removed the Post ID from the first column of the spreadsheet.', 'import-export-posts-and-pages'),
 						'addPostId'                 => __('Please make sure you have added the Post ID to the first column of the spreadsheet.', 'import-export-posts-and-pages'),
 						'postNotExists'             => __('Post does not exist.', 'import-export-posts-and-pages'),
+						'postNotEditable'           => __('The selected post does not match this sheet’s post type, or your account cannot edit it. Check the Post ID and permissions.', 'import-export-posts-and-pages'),
+						'postUpdateFailed'          => __('WordPress could not update the selected post. Check the Post ID and imported field values.', 'import-export-posts-and-pages'),
+						'postTrashFailed'           => __('WordPress could not move the selected post to the Trash. Check the post permissions and try again.', 'import-export-posts-and-pages'),
+						'googleRowDeleteFailed'     => __('The post was moved to the Trash, but its row could not be removed from Google Sheets. Check the server error log and try again.', 'import-export-posts-and-pages'),
+						'importSheetUnavailable'    => __('The selected Google Sheets tab could not be verified. No posts were imported; check your connection and try again.', 'import-export-posts-and-pages'),
+						/* translators: %s: HTTP response status code */
+						'importRequestFailed'       => __('The import request failed (HTTP %s). Check the server error log for details.', 'import-export-posts-and-pages'),
 						// Tooltips.
 						'viewSpreadsheet'           => esc_html__('View Spreadsheet', 'import-export-posts-and-pages'),
 						'clearSpreadsheet'          => esc_html__('Clear Spreadsheet', 'import-export-posts-and-pages'),
@@ -1246,7 +1253,7 @@ class IEPAP_Core_Plugin_Settings
 									?>> <span class="tabicon">
 										<span class="wp-menu-image dashicons-before dashicons-admin-post"></span>
 									</span>
-									<?php echo wp_kses(__('Post<br>Settings', 'import-export-posts-and-pages'), array('br' => array())); ?></button>
+									<?php esc_html_e('Post Settings', 'import-export-posts-and-pages'); ?></button>
 
 								<button type="button" class="tablinks user-settings" onclick="iepapCoreTab(event, 'user-settings')"
 									<?php
@@ -1268,7 +1275,7 @@ class IEPAP_Core_Plugin_Settings
 										</svg>
 									</span>
 									<span class="iepap-core-tooltio-link tooltip-right">
-										<?php echo wp_kses(__('User<br>Settings', 'import-export-posts-and-pages'), array('br' => array())); ?><span
+											<?php esc_html_e('User Settings', 'import-export-posts-and-pages'); ?><span
 											class="tooltip-text"><?php esc_html_e('Pro', 'import-export-posts-and-pages'); ?></span>
 									</span>
 								</button>
@@ -1291,7 +1298,7 @@ class IEPAP_Core_Plugin_Settings
 											</g>
 										</svg>
 									</span>
-									<?php echo wp_kses(__('General<br>Settings', 'import-export-posts-and-pages'), array('br' => array())); ?></button>
+									<?php esc_html_e('General Settings', 'import-export-posts-and-pages'); ?></button>
 							</div>
 
 							<!-- Post Settings html start. -->

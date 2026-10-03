@@ -552,7 +552,8 @@ class IEPAP_CORE_Setup_Wizard {
 	 */
 	public function enqueue_assets( $hook ) {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		if ( isset( $_GET['page'] ) && 'wpsyncsheets-for-core' === $_GET['page'] ) {
+		if ( isset( $_GET['page'] ) && 'wpsyncsheets-for-core' === sanitize_key( wp_unslash( $_GET['page'] ) ) ) {
+			// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 			$is_wizard = ( ! IEPAP_CORE_Setup_Wizard_State::is_completed() || isset( $_GET['wizard'] ) );
 
 			if ( $is_wizard ) {
@@ -646,6 +647,7 @@ class IEPAP_CORE_Setup_Wizard {
 	public function suppress_external_admin_notices() {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		if ( isset( $_GET['page'] ) && 'wpsyncsheets-for-core' === sanitize_key( wp_unslash( $_GET['page'] ) ) ) {
+			// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 			if ( class_exists( 'IEPAP_CORE_Setup_Wizard_State' ) && ( ! IEPAP_CORE_Setup_Wizard_State::is_completed() || isset( $_GET['wizard'] ) ) ) {
 				remove_all_actions( 'admin_notices' );
 				remove_all_actions( 'all_admin_notices' );
@@ -664,6 +666,7 @@ class IEPAP_CORE_Setup_Wizard {
 	public function add_wizard_body_class( $classes ) {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		if ( isset( $_GET['page'] ) && 'wpsyncsheets-for-core' === sanitize_key( wp_unslash( $_GET['page'] ) ) ) {
+			// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 			if ( class_exists( 'IEPAP_CORE_Setup_Wizard_State' ) && ( ! IEPAP_CORE_Setup_Wizard_State::is_completed() || isset( $_GET['wizard'] ) ) ) {
 				$classes .= ' wpsyncsheets-wizard-active ';
 			}

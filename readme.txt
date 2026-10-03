@@ -4,7 +4,7 @@ Tags: google sheets, export posts, import posts, export pages, import pages
 Requires at least: 5.3
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -163,6 +163,9 @@ The plugin ships with readable JavaScript and CSS source in:
 * `assets/css/`
 
 == Changelog ==
+= 1.1.1 - Saturday, 3rd October 2026 =
+* Improved: Enhanced plugin security and overall stability.
+
 = 1.1.0 - Thursday, 17th September 2026 =
 * Added: Interactive Setup Wizard for guided onboarding and initial setup.
 * Added: One-Click direct connection to Google Sheets.
@@ -175,6 +178,9 @@ The plugin ships with readable JavaScript and CSS source in:
 * Added: Initial release.
 
 == Upgrade Notice ==
+
+= 1.1.1 =
+Enhanced plugin security and overall stability.
 
 = 1.1.0 =
 Adds a Setup Wizard and One-Click "Connect with Google", plus security, compatibility and translation fixes.

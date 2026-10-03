@@ -11,7 +11,7 @@
  * Requires PHP: 7.4
  * License: GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
- * Version: 1.1.0
+ * Version: 1.1.1
  * 
  *
  * @package wpsyncsheets-import-export-posts-and-pages
@@ -31,7 +31,7 @@ if ( null === $iepap_core_is_active ) {
 }
 
 if ( ! $iepap_core_is_active && ! IEPAP_CORE_Dependencies::iepap_core_is_plugin_active( 'wpsyncsheets-for-core/wpsyncsheets-for-core.php' ) ) {
-	define('IEPAP_CORE_VERSION', '1.1.0');
+	define('IEPAP_CORE_VERSION', '1.1.1');
 
 	// Central Google OAuth Server endpoints
 	if ( ! defined( 'WPS_CENTRAL_OAUTH_URL' ) ) {

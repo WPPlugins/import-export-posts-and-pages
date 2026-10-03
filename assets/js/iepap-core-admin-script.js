@@ -1218,6 +1218,16 @@
 									);
 								} else if (response == "notexists") {
 									alert( i18n.postNotExists );
+								} else if (response == "postNotEditable") {
+									alert( i18n.postNotEditable );
+								} else if (response == "updatefailed") {
+									alert( i18n.postUpdateFailed );
+								} else if (response == "trashfailed") {
+									alert( i18n.postTrashFailed );
+								} else if (response == "googleerror") {
+									alert( i18n.googleRowDeleteFailed );
+								} else if (response == "sheeterror") {
+									alert( i18n.importSheetUnavailable );
 								} else if (response == "error") {
 									// Google API failure (e.g. rate limit).
 									alert(
@@ -1281,8 +1291,8 @@
 						},
 					}
 				).fail(
-					function () {
-						alert( i18n.error );
+					function (xhr) {
+						alert( iepapCoreSprintf( i18n.importRequestFailed, xhr.status || 0 ) );
 						displayimportbtn();
 						resetimportparams();
 						return false;
