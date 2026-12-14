@@ -2,9 +2,9 @@
 Contributors: creativewerkdesigns, arpitgshah
 Tags: google sheets, export posts, import posts, export pages, import pages
 Requires at least: 5.3
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.1
+Stable tag: 1.1.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -163,6 +163,10 @@ The plugin ships with readable JavaScript and CSS source in:
 * `assets/css/`
 
 == Changelog ==
+
+= 1.1.2 - Monday, 2nd November 2026 =
+* New: Google Drive file picker for selecting existing spreadsheets with One-Click Connection.
+
 = 1.1.1 - Saturday, 3rd October 2026 =
 * Improved: Enhanced plugin security and overall stability.
 
@@ -178,6 +182,9 @@ The plugin ships with readable JavaScript and CSS source in:
 * Added: Initial release.
 
 == Upgrade Notice ==
+
+= 1.1.2 =
+Easily select your existing Google Spreadsheets directly from Google Drive with the new file picker, available with One-Click Connection.
 
 = 1.1.1 =
 Enhanced plugin security and overall stability.

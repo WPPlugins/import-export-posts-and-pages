@@ -329,65 +329,9 @@ class IEPAP_CORE_Setup_Wizard {
 			if ( is_string( $saved_state ) && '' !== $saved_state && '' !== $incoming_secret && hash_equals( $saved_state, $incoming_secret ) ) {
 				delete_transient( 'iepap_core_oauth_state' );
 
-				// Perform one-time exchange POST call
-				$response = wp_remote_post( add_query_arg( 'action', 'exchange', WPS_CENTRAL_OAUTH_URL ), array(
-					'timeout' => 15,
-					'body'    => array(
-						'plugin_id'       => 'wpsyncsheets-core-lite',
-						'installation_id' => $google_api->get_installation_id(),
-						'code'            => $code,
-					),
-				) );
-
-				if ( is_wp_error( $response ) ) {
-					self::redirect_connection_error( 'connection_failed', $response->get_error_message() );
-				}
-
-				$body = wp_remote_retrieve_body( $response );
-				
-				// Clean and decode JSON safely (bypassing any whitespace/PHP warnings)
-				$data = null;
-				$start = strpos( $body, '{' );
-				$end   = strrpos( $body, '}' );
-				if ( false !== $start && false !== $end ) {
-					$data = json_decode( substr( $body, $start, $end - $start + 1 ), true );
-				}
-
-				if ( ! is_array( $data ) || ! isset( $data['success'] ) || ! $data['success'] ) {
-					$error_msg = ( is_array( $data ) && isset( $data['data']['message'] ) && is_scalar( $data['data']['message'] ) ) ? (string) $data['data']['message'] : __( 'Exchange rejected by central server.', 'import-export-posts-and-pages' );
-					self::redirect_connection_error( 'connection_failed', $error_msg );
-				}
-
-				// Validate the relay token types before saving anything.
-				$relay_data    = ( isset( $data['data'] ) && is_array( $data['data'] ) ) ? $data['data'] : array();
-				$access_token  = ( isset( $relay_data['access_token'] ) && is_string( $relay_data['access_token'] ) ) ? $relay_data['access_token'] : '';
-				$refresh_token = ( isset( $relay_data['refresh_token'] ) && is_string( $relay_data['refresh_token'] ) ) ? $relay_data['refresh_token'] : '';
-				$expires_in    = ( isset( $relay_data['expires_in'] ) && is_numeric( $relay_data['expires_in'] ) && (int) $relay_data['expires_in'] > 0 ) ? (int) $relay_data['expires_in'] : 3600;
-				if ( '' === $access_token ) {
-					self::redirect_connection_error( 'connection_failed', __( 'Exchange rejected by central server.', 'import-export-posts-and-pages' ) );
-				}
-
-				// Save success connection details
-				$google_email = ( isset( $relay_data['google_email'] ) && is_string( $relay_data['google_email'] ) ) ? sanitize_email( $relay_data['google_email'] ) : '';
-				update_option( 'iepap_core_google_account_email', $google_email );
-
-				// Keep manual credentials and populate the direct access token cache
-				update_option( 'iepap_core_oauth_mode', 'direct' );
-				
-				// Save stateless tokens received from the exchange response
-				$token_array = array(
-					'access_token'  => $access_token,
-					'refresh_token' => $refresh_token,
-					'expires_in'    => $expires_in,
-					'created'       => time(),
-				);
-				$google_api->iepap_core_update_option( 'iepap_core_google_accessToken', wp_json_encode( $token_array ) );
-
-				// Triggers local option pre-fetch
-				$result = $google_api->getClient( 1 );
-
-				if ( is_string( $result ) && ! empty( $result ) ) {
-					self::redirect_connection_error( 'connection_failed', $result );
+				$error = self::complete_direct_exchange( $code );
+				if ( '' !== $error ) {
+					self::redirect_connection_error( 'connection_failed', $error );
 				}
 
 				self::redirect_after_connection();
@@ -524,12 +468,96 @@ class IEPAP_CORE_Setup_Wizard {
 	}
 
 	/**
+	 * Swap a One-Click exchange code for the connection and save it (the relay's action=exchange). Used by the
+	 * return from Google and by the Live Preview, whose code arrives by polling (IEPAP_CORE_Live_Preview).
+	 *
+	 * @param string $code One-time exchange code from the relay.
+	 * @return string '' when connected, otherwise the error message.
+	 */
+	public static function complete_direct_exchange( $code ) {
+		$google_api = IEPAP_Core_Plugin_Settings::iepap_core_google_api();
+
+		// Perform one-time exchange POST call
+		$response = wp_remote_post( add_query_arg( 'action', 'exchange', WPS_CENTRAL_OAUTH_URL ), array(
+			'timeout' => 15,
+			'body'    => array(
+				'plugin_id'       => 'wpsyncsheets-core-lite',
+				'installation_id' => $google_api->get_installation_id(),
+				'code'            => $code,
+			),
+		) );
+
+		if ( is_wp_error( $response ) ) {
+			return $response->get_error_message();
+		}
+
+		$body = wp_remote_retrieve_body( $response );
+		
+		// Clean and decode JSON safely (bypassing any whitespace/PHP warnings)
+		$data = null;
+		$start = strpos( $body, '{' );
+		$end   = strrpos( $body, '}' );
+		if ( false !== $start && false !== $end ) {
+			$data = json_decode( substr( $body, $start, $end - $start + 1 ), true );
+		}
+
+		if ( ! is_array( $data ) || ! isset( $data['success'] ) || ! $data['success'] ) {
+			$error_msg = ( is_array( $data ) && isset( $data['data']['message'] ) && is_scalar( $data['data']['message'] ) ) ? (string) $data['data']['message'] : __( 'Exchange rejected by central server.', 'import-export-posts-and-pages' );
+			return $error_msg;
+		}
+
+		// Validate the relay token types before saving anything.
+		$relay_data    = ( isset( $data['data'] ) && is_array( $data['data'] ) ) ? $data['data'] : array();
+		$access_token  = ( isset( $relay_data['access_token'] ) && is_string( $relay_data['access_token'] ) ) ? $relay_data['access_token'] : '';
+		$refresh_token = ( isset( $relay_data['refresh_token'] ) && is_string( $relay_data['refresh_token'] ) ) ? $relay_data['refresh_token'] : '';
+		$expires_in    = ( isset( $relay_data['expires_in'] ) && is_numeric( $relay_data['expires_in'] ) && (int) $relay_data['expires_in'] > 0 ) ? (int) $relay_data['expires_in'] : 3600;
+		if ( '' === $access_token ) {
+			return __( 'Exchange rejected by central server.', 'import-export-posts-and-pages' );
+		}
+
+		// Save success connection details
+		$google_email = ( isset( $relay_data['google_email'] ) && is_string( $relay_data['google_email'] ) ) ? sanitize_email( $relay_data['google_email'] ) : '';
+		update_option( 'iepap_core_google_account_email', $google_email );
+
+		// Keep manual credentials and populate the direct access token cache
+		update_option( 'iepap_core_oauth_mode', 'direct' );
+		
+		// Save stateless tokens received from the exchange response
+		$token_array = array(
+			'access_token'  => $access_token,
+			'refresh_token' => $refresh_token,
+			'expires_in'    => $expires_in,
+			'created'       => time(),
+		);
+		$google_api->iepap_core_update_option( 'iepap_core_google_accessToken', wp_json_encode( $token_array ) );
+
+		// Triggers local option pre-fetch
+		$result = $google_api->getClient( 1 );
+
+		if ( is_string( $result ) && ! empty( $result ) ) {
+			return $result;
+		}
+
+		return '';
+	}
+
+	/**
 	 * Redirect after a successful Google connection.
 	 *
 	 * Connections started in the Setup Wizard (or before the wizard is completed) continue at Step 2.
 	 * Connections started from the Settings page API Integration tab return to that tab.
 	 */
 	private static function redirect_after_connection() {
+		wp_safe_redirect( self::after_connection_url() );
+		exit;
+	}
+
+	/**
+	 * Where to go once Google is connected: the wizard's next step, or API Integration (and the wizard state moves on).
+	 *
+	 * @return string
+	 */
+	public static function after_connection_url() {
 		$from_wizard = (bool) get_transient( 'iepap_core_oauth_from_wizard' );
 		delete_transient( 'iepap_core_oauth_from_wizard' );
 
@@ -537,12 +565,10 @@ class IEPAP_CORE_Setup_Wizard {
 			IEPAP_CORE_Setup_Wizard_State::update_state( array(
 				'current_step' => 'database',
 			) );
-			wp_safe_redirect( admin_url( 'admin.php?page=wpsyncsheets-for-core&step=database&wizard=1' ) );
-			exit;
+			return admin_url( 'admin.php?page=wpsyncsheets-for-core&step=database&wizard=1' );
 		}
 
-		wp_safe_redirect( admin_url( 'admin.php?page=wpsyncsheets-for-core&tab=googleapi' ) );
-		exit;
+		return admin_url( 'admin.php?page=wpsyncsheets-for-core&tab=googleapi' );
 	}
 
 	/**
@@ -564,6 +590,9 @@ class IEPAP_CORE_Setup_Wizard {
 				wp_enqueue_script( 'jquery' );
 				wp_enqueue_script( 'jquery-ui-sortable' );
 				wp_enqueue_script( 'iepap-core-setup-wizard-js', plugins_url( 'assets/js/iepap-core-setup-wizard.js', __FILE__ ), array( 'jquery', 'jquery-ui-sortable' ), IEPAP_CORE_VERSION . '-' . filemtime( dirname( __FILE__ ) . '/assets/js/iepap-core-setup-wizard.js' ), true );
+				if ( class_exists( 'IEPAP_CORE_Sheet_Picker' ) && IEPAP_CORE_Sheet_Picker::available() ) {
+					IEPAP_CORE_Sheet_Picker::enqueue(); // "Choose from Google Drive" on the spreadsheet step (One-Click only).
+				}
 
 				wp_localize_script( 'iepap-core-setup-wizard-js', 'iepap_core_wizard_params', array(
 					'ajax_url'   => admin_url( 'admin-ajax.php' ),

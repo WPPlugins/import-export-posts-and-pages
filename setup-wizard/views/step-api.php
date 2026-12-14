@@ -80,7 +80,7 @@ $show_direct = ( ! $is_connected || 'direct' === $oauth_mode );
 			<?php endif; ?>
 		</div>
 
-		<?php if ( ! $is_connected ) : ?>
+		<?php if ( ! $is_connected && ! ( class_exists( 'IEPAP_CORE_Live_Preview' ) && IEPAP_CORE_Live_Preview::active() ) ) : // Not in a Live Preview: own credentials cannot return to a preview site. ?>
 			<div class="iepap-core-advanced-toggle-container wpsslwp-advanced-toggle-container">
 				<h4><?php esc_html_e( 'Advanced Setup', 'import-export-posts-and-pages' ); ?></h4>
 				<p><?php esc_html_e( 'For users who already have their own Google OAuth credentials.', 'import-export-posts-and-pages' ); ?></p>

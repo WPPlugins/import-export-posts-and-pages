@@ -138,6 +138,60 @@ class IEPAP_Core_Plugin_Settings
 		remove_submenu_page('wpsyncsheets_lite', 'wpsyncsheets_lite');
 	}
 	/**
+	 * The Pro popup (iepap-core-pro-popup.js and .css) on the plugin's settings and setup wizard.
+	 */
+	public static function iepap_core_enqueue_pro_popup()
+	{
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only picks the screen.
+		$page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '';
+		if ( 'wpsyncsheets-for-core' !== $page ) {
+			return;
+		}
+		// Pro features (the settings and the setup wizard) open the Pro popup, whose "Buy Pro" opens the pricing in a
+		// new tab. Its own files, versioned by their modification time, so a browser never keeps an older copy.
+		$js     = IEPAP_CORE_PLUGIN_PATH . '/assets/js/iepap-core-pro-popup.js';
+		$css    = IEPAP_CORE_PLUGIN_PATH . '/assets/css/iepap-core-pro-popup.css';
+		$symbol = IEPAP_CORE_PLUGIN_PATH . '/assets/images/iepap-core-sync-symbol.svg';
+		wp_enqueue_style( 'iepap-core-pro-popup', IEPAP_CORE_URL . 'assets/css/iepap-core-pro-popup.css', array(), IEPAP_CORE_VERSION . '-' . ( file_exists( $css ) ? filemtime( $css ) : '0' ) );
+		wp_enqueue_script( 'iepap-core-pro-popup', IEPAP_CORE_URL . 'assets/js/iepap-core-pro-popup.js', array(), IEPAP_CORE_VERSION . '-' . ( file_exists( $js ) ? filemtime( $js ) : '0' ), true );
+		wp_localize_script(
+			'iepap-core-pro-popup',
+			'iepapCoreProTag',
+			array(
+				'url'    => IEPAP_CORE_PRO_PRICING_URL,
+				// The sync symbol of the WPSyncSheets logo, at the top of the popup; versioned like the script.
+				'symbol' => add_query_arg( 'ver', (string) ( file_exists( $symbol ) ? filemtime( $symbol ) : IEPAP_CORE_VERSION ), IEPAP_CORE_URL . 'assets/images/iepap-core-sync-symbol.svg' ),
+				'i18n'   => array(
+					'brand'      => __( 'WPSyncSheets', 'import-export-posts-and-pages' ),
+					'tag'        => __( 'Pro', 'import-export-posts-and-pages' ),
+					'hint'       => __( 'Available in Pro', 'import-export-posts-and-pages' ),
+					'pill'       => __( 'PRO FEATURE', 'import-export-posts-and-pages' ),
+					/* translators: %s: feature name, e.g. Custom Post Types as Sheets */
+					'titleNamed' => __( 'Unlock %s with Pro', 'import-export-posts-and-pages' ),
+					'title'      => __( 'Unlock this feature with Pro', 'import-export-posts-and-pages' ),
+					/* translators: 1: feature name, e.g. Custom Post Types as Sheets, 2: the plugin name, WPSyncSheets For Core Pro */
+					'leadNamed'  => __( '%1$s is available in %2$s. Upgrade to use it, along with every other Pro feature.', 'import-export-posts-and-pages' ),
+					/* translators: %2$s: the plugin name, WPSyncSheets For Core Pro */
+					'lead'       => __( 'This feature is available in %2$s. Upgrade to use it, along with every other Pro feature.', 'import-export-posts-and-pages' ),
+					'product'    => __( 'WPSyncSheets For Core Pro', 'import-export-posts-and-pages' ),
+					'listTitle'  => __( 'Also included in Pro:', 'import-export-posts-and-pages' ),
+					'features'   => array(
+						__( 'Export and import users with Google Sheets', 'import-export-posts-and-pages' ),
+						__( 'Scheduled auto sync, auto import and a cron URL', 'import-export-posts-and-pages' ),
+						__( 'Custom post types and custom headers from metadata', 'import-export-posts-and-pages' ),
+						__( 'Rename, reorder and switch sheet columns', 'import-export-posts-and-pages' ),
+						__( 'Connection status, Test connection and data clean-up on uninstall', 'import-export-posts-and-pages' ),
+					),
+					'buy'        => __( 'Buy Pro', 'import-export-posts-and-pages' ),
+					'later'      => __( 'Maybe later', 'import-export-posts-and-pages' ),
+					'close'      => __( 'Close', 'import-export-posts-and-pages' ),
+					'note'       => __( 'Opens the pricing in a new tab. Your settings here stay as they are.', 'import-export-posts-and-pages' ),
+				),
+			)
+		);
+	}
+
+	/**
 	 * Enqueue css and js files
 	 */
 	public static function iepap_core_load_wp_admin_style()
@@ -255,6 +309,9 @@ class IEPAP_Core_Plugin_Settings
 				)
 			);
 			wp_enqueue_script('iepap-core-wp-admin-script');
+			if ( IEPAP_CORE_Sheet_Picker::available() ) {
+				IEPAP_CORE_Sheet_Picker::enqueue(); // "Choose from Google Drive" (One-Click only).
+			}
 		}
 		wp_register_script('iepap-core-general-script', IEPAP_CORE_URL . 'assets/js/iepap-core-general.js', array(), IEPAP_CORE_VERSION, true);
 		wp_enqueue_script('iepap-core-general-script');
@@ -806,7 +863,7 @@ class IEPAP_Core_Plugin_Settings
 													</li>
 													<li><a href="<?php echo esc_url('https://docs.wpsyncsheets.com/how-to-export-users/'); ?>"
 															target="_blank"
-															rel="noopener noreferrer"><?php esc_html_e('How to Export Users?', 'import-export-posts-and-pages'); ?><span><?php esc_html_e('Pro', 'import-export-posts-and-pages'); ?></span></a>
+															rel="noopener noreferrer"><?php esc_html_e('How to Export Users?', 'import-export-posts-and-pages'); ?><span class="iepap-core-pro-tag" data-iepap-core-pro-feature="<?php esc_attr_e( 'Export Users', 'import-export-posts-and-pages' ); ?>"><?php esc_html_e('Pro', 'import-export-posts-and-pages'); ?></span></a>
 													</li>
 												</ul>
 											</div>
@@ -825,7 +882,7 @@ class IEPAP_Core_Plugin_Settings
 													</li>
 													<li><a href="<?php echo esc_url('https://docs.wpsyncsheets.com/how-to-import-users/'); ?>"
 															target="_blank"
-															rel="noopener noreferrer"><?php esc_html_e('How to Import Users?', 'import-export-posts-and-pages'); ?><span><?php esc_html_e('Pro', 'import-export-posts-and-pages'); ?></span></a>
+															rel="noopener noreferrer"><?php esc_html_e('How to Import Users?', 'import-export-posts-and-pages'); ?><span class="iepap-core-pro-tag" data-iepap-core-pro-feature="<?php esc_attr_e( 'Import Users', 'import-export-posts-and-pages' ); ?>"><?php esc_html_e('Pro', 'import-export-posts-and-pages'); ?></span></a>
 													</li>
 												</ul>
 											</div>
@@ -1126,7 +1183,7 @@ class IEPAP_Core_Plugin_Settings
 									<?php endif; ?>
 								</div>
 
-								<?php if ( ! $is_connected ) : ?>
+								<?php if ( ! $is_connected && ! ( class_exists( 'IEPAP_CORE_Live_Preview' ) && IEPAP_CORE_Live_Preview::active() ) ) : // Not in a Live Preview: own credentials cannot return to a preview site. ?>
 									<div class="wpsslwp-advanced-toggle-container">
 										<h4><?php esc_html_e( 'Advanced Setup', 'import-export-posts-and-pages' ); ?></h4>
 										<p><?php esc_html_e( 'For users who already have their own Google OAuth credentials.', 'import-export-posts-and-pages' ); ?></p>
@@ -1183,6 +1240,21 @@ class IEPAP_Core_Plugin_Settings
 										<?php endif; ?>
 									</div>
 								</form>
+							</div>
+
+							<!-- Pro: connection status and Test connection (a teaser). -->
+							<div class="generalSetting-section iepap-core-pro-teaser" data-iepap-core-pro-feature="<?php esc_attr_e( 'Connection Status & Test Connection', 'import-export-posts-and-pages' ); ?>">
+								<div class="generalSetting-left">
+									<h4>
+										<span class="iepap-core-tooltio-link tooltip-right">
+											<?php esc_html_e( 'Connection Status & Test Connection', 'import-export-posts-and-pages' ); ?><span class="tooltip-text iepap-core-pro-tag"><?php esc_html_e( 'Pro', 'import-export-posts-and-pages' ); ?></span>
+										</span>
+									</h4>
+									<p><?php esc_html_e( 'See the connected Google account and every spreadsheet in use, and test that each one opens and can be edited. Nothing is written.', 'import-export-posts-and-pages' ); ?></p>
+								</div>
+								<div class="generalSetting-right disabled-pro-version">
+									<button type="button" class="iepap-core-button iepap-core-button-secondary" tabindex="-1" aria-disabled="true"><?php esc_html_e( 'Test connection', 'import-export-posts-and-pages' ); ?></button>
+								</div>
 							</div>
 
 							<div class="wpsslwp-step-help">
@@ -1276,7 +1348,7 @@ class IEPAP_Core_Plugin_Settings
 									</span>
 									<span class="iepap-core-tooltio-link tooltip-right">
 											<?php esc_html_e('User Settings', 'import-export-posts-and-pages'); ?><span
-											class="tooltip-text"><?php esc_html_e('Pro', 'import-export-posts-and-pages'); ?></span>
+											class="tooltip-text iepap-core-pro-tag"><?php esc_html_e('Pro', 'import-export-posts-and-pages'); ?></span>
 									</span>
 								</button>
 								<button type="button" class="tablinks general-settings"
@@ -1387,7 +1459,7 @@ class IEPAP_Core_Plugin_Settings
 												<h4>
 													<span class="iepap-core-tooltio-link tooltip-right">
 														<?php echo esc_html__('User Settings', 'import-export-posts-and-pages'); ?><span
-															class="tooltip-text"><?php esc_html_e('Pro', 'import-export-posts-and-pages'); ?></span>
+															class="tooltip-text iepap-core-pro-tag"><?php esc_html_e('Pro', 'import-export-posts-and-pages'); ?></span>
 													</span>
 												</h4>
 												<p><?php echo esc_html__('Enable this option to automatically generate customized spreadsheets, including the essential "All Users" sheet.', 'import-export-posts-and-pages'); ?>
@@ -1595,7 +1667,7 @@ class IEPAP_Core_Plugin_Settings
 															<span class="iepap-core-tooltio-link tooltip-right">
 																<?php esc_html_e('Import Users', 'import-export-posts-and-pages'); ?>
 																<span
-																	class="tooltip-text"><?php esc_html_e('Pro', 'import-export-posts-and-pages'); ?></span>
+																	class="tooltip-text iepap-core-pro-tag"><?php esc_html_e('Pro', 'import-export-posts-and-pages'); ?></span>
 															</span>
 														</h4>
 														<p>
@@ -1728,7 +1800,7 @@ class IEPAP_Core_Plugin_Settings
 														<span class="iepap-core-tooltio-link tooltip-right">
 															<?php echo esc_html__('Sync Users', 'import-export-posts-and-pages'); ?>
 															<span
-																class="tooltip-text"><?php esc_html_e('Pro', 'import-export-posts-and-pages'); ?></span>
+																class="tooltip-text iepap-core-pro-tag"><?php esc_html_e('Pro', 'import-export-posts-and-pages'); ?></span>
 														</span>
 													</h4>
 													<p><?php echo esc_html__('Add new users to your spreadsheet without modifying existing ones by clicking the "Click to Sync" button. This will automatically append all users in the selected date range not already in the sheet.', 'import-export-posts-and-pages'); ?>
@@ -1837,12 +1909,29 @@ class IEPAP_Core_Plugin_Settings
 											</label>
 										</div>
 									</div>
+									<!-- Pro: delete data on uninstall (a teaser; nothing here is saved). -->
+									<div class="generalSetting-section">
+										<div class="generalSetting-left">
+											<h4>
+												<span class="iepap-core-tooltio-link tooltip-right">
+													<?php echo esc_html__('Delete Data on Uninstall', 'import-export-posts-and-pages'); ?><span
+														class="tooltip-text iepap-core-pro-tag"><?php esc_html_e('Pro', 'import-export-posts-and-pages'); ?></span>
+												</span>
+											</h4>
+											<p><?php echo esc_html__('Choose whether deleting the plugin also deletes all its data (settings, the Google connection and schedules), or keeps it for a reinstall.', 'import-export-posts-and-pages'); ?></p>
+										</div>
+										<div class="generalSetting-right disabled-pro-version">
+											<label>
+												<input type="checkbox" tabindex="-1" aria-disabled="true"><span class="checkbox-switch"></span>
+											</label>
+										</div>
+									</div>
 									<div class="generalSetting-section copy-url-table crongenerate-generalSetting-section">
 										<div class="generalSetting-left">
 											<h4 for="custom_post_header_action">
 												<span class="iepap-core-tooltio-link tooltip-right">
 													<?php echo esc_html__('Generate Cron URL', 'import-export-posts-and-pages'); ?><span
-														class="tooltip-text"><?php esc_html_e('Pro', 'import-export-posts-and-pages'); ?></span>
+														class="tooltip-text iepap-core-pro-tag"><?php esc_html_e('Pro', 'import-export-posts-and-pages'); ?></span>
 												</span>
 											</h4>
 											<p><?php echo esc_html__('Select a task type and click Generate to get a unique cron URL to add to your cPanel or server cron manager.', 'import-export-posts-and-pages'); ?>
@@ -1875,6 +1964,9 @@ class IEPAP_Core_Plugin_Settings
 													</option>
 													<option value="import_posts">
 														<?php echo esc_html__('Import Posts', 'import-export-posts-and-pages'); ?>
+													</option>
+													<option value="export_posts">
+														<?php echo esc_html__('Export Posts', 'import-export-posts-and-pages'); ?>
 													</option>
 													<option value="export_users">
 														<?php echo esc_html__('Export Users', 'import-export-posts-and-pages'); ?>

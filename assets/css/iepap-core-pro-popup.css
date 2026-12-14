@@ -1,0 +1,350 @@
+/**
+ * The Pro popup (iepap-core-pro-popup.js): opened from a "Pro" tag or a Pro feature's locked control. The sync symbol
+ * of the WPSyncSheets logo at the top, in the plugin's own colours (#4169E1) and font (Inter). Stands alone: no other
+ * stylesheet of this or another plugin is needed.
+ *
+ * @package import-export-posts-and-pages
+ */
+
+/* Pro features open the popup: the "Pro" tags (even inside a locked block) and the locked controls themselves. */
+body .iepap-core-pro-tag,
+body .tooltip-right .tooltip-text.iepap-core-pro-tag {
+	cursor: pointer !important;
+	pointer-events: auto !important;
+}
+
+body .disabled-pro-version,
+body .disabled-pro-version * {
+	cursor: pointer !important;
+}
+
+.iepap-core-pro-tag:focus-visible {
+	outline: 2px solid #4169e1;
+	outline-offset: 2px;
+}
+
+/* The Connection Status teaser lines up with the rest of the connection card (API Integration). */
+.generalSetting-section.iepap-core-pro-teaser {
+	padding-right: 0;
+	padding-left: 0;
+}
+
+/* A small "Pro" badge (setup wizard cards). */
+.iepap-core-pro-badge {
+	display: inline-flex;
+	align-items: center;
+	padding: 2px 8px;
+	border-radius: 999px;
+	background: #4169e1;
+	color: #fff;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	line-height: 1.6;
+}
+
+/* The locked pencil beside Posts / Pages (renaming the sheet is a Pro feature), on the label's line. */
+.iepap-core-has-pro-pencil {
+	display: flex;
+	align-items: center;
+}
+
+.iepap-core-has-pro-pencil label {
+	margin: 0;
+}
+
+/* The pencil itself. */
+.iepap-core-pro-pencil {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 22px;
+	height: 22px;
+	margin-left: 6px;
+	border-radius: 4px;
+	vertical-align: middle;
+}
+
+.iepap-core-pro-pencil:hover {
+	background: #f1f5f9;
+}
+
+.rtl .iepap-core-pro-pencil {
+	margin-right: 6px;
+	margin-left: 0;
+}
+
+html.iepap-core-pro-popup-open {
+	overflow: hidden;
+}
+
+.iepap-core-pro-popup {
+	position: fixed;
+	inset: 0;
+	z-index: 100000;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	padding: 16px;
+	background: rgba(15, 23, 42, 0.55);
+	font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+	opacity: 0;
+	transition: opacity 0.18s ease;
+}
+
+.iepap-core-pro-popup[hidden] {
+	display: none;
+}
+
+.iepap-core-pro-popup.is-open {
+	opacity: 1;
+}
+
+.iepap-core-pro-popup *,
+.iepap-core-pro-popup *::before,
+.iepap-core-pro-popup *::after {
+	box-sizing: border-box;
+}
+
+.iepap-core-pro-popup__dialog {
+	position: relative;
+	width: 100%;
+	max-width: 460px;
+	max-height: calc(100vh - 32px);
+	overflow-y: auto;
+	padding: 32px 32px 24px;
+	border-radius: 16px;
+	background: #fff;
+	box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.35);
+	color: #1e293b;
+	text-align: left;
+	transform: translateY(8px) scale(0.98);
+	transition: transform 0.18s ease;
+}
+
+.iepap-core-pro-popup.is-open .iepap-core-pro-popup__dialog {
+	transform: none;
+}
+
+.iepap-core-pro-popup__svg {
+	display: inline-flex;
+	line-height: 0;
+}
+
+.iepap-core-pro-popup__close {
+	position: absolute;
+	top: 14px;
+	right: 14px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 34px;
+	height: 34px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 8px;
+	background: transparent;
+	color: #64748b;
+	cursor: pointer;
+}
+
+.iepap-core-pro-popup__close:hover {
+	background: #f1f5f9;
+	color: #1e293b;
+}
+
+.iepap-core-pro-popup__head {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 12px;
+	margin: 0 0 16px;
+}
+
+/* The sync symbol of the WPSyncSheets logo. */
+.iepap-core-pro-popup__icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 72px;
+	height: 72px;
+	border: 1px solid #dbe3fb;
+	border-radius: 50%;
+	background: linear-gradient(135deg, #f5f7ff 0%, #e6ecfd 100%);
+	box-shadow: 0 0 0 6px #f5f7ff;
+}
+
+.iepap-core-pro-popup__icon img {
+	display: block;
+	width: 44px;
+	height: 44px;
+}
+
+.iepap-core-pro-popup__pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 4px 12px;
+	border-radius: 999px;
+	background: #4169e1;
+	color: #fff;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	line-height: 1.5;
+}
+
+.iepap-core-pro-popup__title {
+	margin: 0 0 8px;
+	padding: 0;
+	color: #0f172a;
+	font-family: inherit;
+	font-size: 20px;
+	font-weight: 600;
+	line-height: 1.35;
+	text-align: center;
+}
+
+.iepap-core-pro-popup__text {
+	margin: 0 0 20px;
+	padding: 0;
+	color: #475569;
+	font-size: 14px;
+	line-height: 1.6;
+	text-align: center;
+}
+
+.iepap-core-pro-popup__product {
+	color: #4169e1;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.iepap-core-pro-popup__list-title {
+	margin: 0 0 10px;
+	padding: 0;
+	color: #0f172a;
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.iepap-core-pro-popup__list {
+	margin: 0 0 24px;
+	padding: 14px 16px;
+	border: 1px solid #e2e8f0;
+	border-radius: 12px;
+	background: #f8fafc;
+	list-style: none;
+}
+
+.iepap-core-pro-popup__list li {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	margin: 0;
+	padding: 4px 0;
+	color: #334155;
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+.iepap-core-pro-popup__list li .iepap-core-pro-popup__svg {
+	flex: none;
+	margin-top: 2px;
+	color: #4169e1;
+}
+
+.iepap-core-pro-popup__actions {
+	display: flex;
+	gap: 12px;
+}
+
+.iepap-core-pro-popup__button {
+	display: inline-flex;
+	flex: 1 1 0;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-height: 44px;
+	margin: 0;
+	padding: 10px 18px;
+	border: 1px solid transparent;
+	border-radius: 8px;
+	font-family: inherit;
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.2;
+	text-decoration: none;
+	cursor: pointer;
+	transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.iepap-core-pro-popup__button--primary {
+	background: #4169e1;
+	box-shadow: 0 1px 2px rgba(65, 105, 225, 0.35);
+	color: #fff;
+}
+
+.iepap-core-pro-popup__button--primary:hover,
+.iepap-core-pro-popup__button--primary:focus {
+	background: #547cf4;
+	color: #fff;
+}
+
+.iepap-core-pro-popup__button--ghost {
+	border-color: #e2e8f0;
+	background: #fff;
+	color: #334155;
+}
+
+.iepap-core-pro-popup__button--ghost:hover {
+	border-color: #cbd5e1;
+	background: #f8fafc;
+	color: #1e293b;
+}
+
+.iepap-core-pro-popup__button:focus-visible,
+.iepap-core-pro-popup__close:focus-visible {
+	outline: none;
+	box-shadow: 0 0 0 3px rgba(65, 105, 225, 0.3);
+}
+
+.iepap-core-pro-popup__note {
+	margin: 14px 0 0;
+	padding: 0;
+	color: #94a3b8;
+	font-size: 12px;
+	line-height: 1.5;
+	text-align: center;
+}
+
+@media (max-width: 480px) {
+
+	.iepap-core-pro-popup__dialog {
+		padding: 28px 20px 20px;
+	}
+
+	.iepap-core-pro-popup__actions {
+		flex-direction: column-reverse;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.iepap-core-pro-popup,
+	.iepap-core-pro-popup__dialog {
+		transition: none;
+	}
+}
+
+/* Right-to-left. */
+.rtl .iepap-core-pro-popup__dialog {
+	text-align: right;
+}
+
+.rtl .iepap-core-pro-popup__close {
+	right: auto;
+	left: 14px;
+}

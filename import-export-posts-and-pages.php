@@ -11,7 +11,7 @@
  * Requires PHP: 7.4
  * License: GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
- * Version: 1.1.1
+ * Version: 1.1.2
  * 
  *
  * @package wpsyncsheets-import-export-posts-and-pages
@@ -31,7 +31,7 @@ if ( null === $iepap_core_is_active ) {
 }
 
 if ( ! $iepap_core_is_active && ! IEPAP_CORE_Dependencies::iepap_core_is_plugin_active( 'wpsyncsheets-for-core/wpsyncsheets-for-core.php' ) ) {
-	define('IEPAP_CORE_VERSION', '1.1.1');
+	define('IEPAP_CORE_VERSION', '1.1.2');
 
 	// Central Google OAuth Server endpoints
 	if ( ! defined( 'WPS_CENTRAL_OAUTH_URL' ) ) {
@@ -60,6 +60,8 @@ if ( ! $iepap_core_is_active && ! IEPAP_CORE_Dependencies::iepap_core_is_plugin_
 	define('IEPAP_CORE_DOC_MENU_URL', 'https://docs.wpsyncsheets.com');
 	define('IEPAP_CORE_SUPPORT_MENU_URL', 'https://www.wpsyncsheets.com/support-tickets/');
 	define('IEPAP_CORE_PRO_VERSION_URL', 'https://www.wpsyncsheets.com/wpsyncsheets-for-core');
+	// Where the Pro popup's "Buy Pro" goes.
+	define('IEPAP_CORE_PRO_PRICING_URL', 'https://www.wpsyncsheets.com/wpsyncsheets-for-core/#pricing_section');
 	define('IEPAP_CORE_PRO_VERSION_BUY_URL', 'https://www.wpsyncsheets.com/wpsyncsheets-for-core/?utm_source=liteplugin&utm_medium=admindescription&utm_campaign=wpsyncsheets_lite_for_core');
 
 

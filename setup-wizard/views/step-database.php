@@ -104,9 +104,13 @@ $selected_mode = ( ! empty( $saved_spreadsheet ) || ! empty( $spreadsheets_list 
 							<path d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 28h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/>
 						</svg>
 					</span>
+					<?php
+					// The saved spreadsheet stays selectable when the list leaves it out (One-Click cannot open it).
+					list( $iepap_core_wizard_options, $iepap_core_wizard_missing ) = IEPAP_CORE_Sheet_Picker::options( $spreadsheets_list, (string) $saved_spreadsheet );
+					?>
 					<select id="spreadsheet_id" name="spreadsheet_id" class="iepap-core-custom-select wpsslwp-custom-select">
 						<option value=""><?php esc_html_e( 'Select Google Spreadsheet', 'import-export-posts-and-pages' ); ?></option>
-						<?php foreach ( $spreadsheets_list as $s_id => $s_name ) : ?>
+						<?php foreach ( $iepap_core_wizard_options as $s_id => $s_name ) : ?>
 							<?php if ( empty( $s_id ) || 0 === $s_id || '0' === (string) $s_id || 'new' === $s_id ) continue; ?>
 							<option value="<?php echo esc_attr( $s_id ); ?>" <?php selected( $saved_spreadsheet, $s_id ); ?>>
 								<?php echo esc_html( $s_name ); ?>
@@ -117,6 +121,16 @@ $selected_mode = ( ! empty( $saved_spreadsheet ) || ! empty( $spreadsheets_list 
 						<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
 					</span>
 				</div>
+				<?php
+				if ( $iepap_core_wizard_missing ) {
+					IEPAP_CORE_Sheet_Picker::notice( IEPAP_CORE_Sheet_Picker::missing_message( $saved_spreadsheet, IEPAP_CORE_Sheet_Picker::title( $saved_spreadsheet ) ) );
+				}
+				IEPAP_CORE_Sheet_Picker::button(
+					'spreadsheet_id',
+					/* translators: %s: label of the setup wizard's next button. */
+					sprintf( __( 'Click "%s" to use it.', 'import-export-posts-and-pages' ), __( 'Continue to Post Type Sync →', 'import-export-posts-and-pages' ) )
+				);
+				?>
 			</div>
 
 			<!-- Create New Spreadsheet section -->

@@ -74,6 +74,7 @@ class IEPAP_CORE_Include_Action {
 	public function iepap_core_include_plugin_hook() {
 		add_action( 'admin_menu', 'IEPAP_Core_Plugin_Settings::iepap_core_menu_page', 20 );
 		add_action( 'admin_enqueue_scripts', 'IEPAP_Core_Plugin_Settings::iepap_core_load_wp_admin_style', 30 );
+		add_action( 'admin_enqueue_scripts', 'IEPAP_Core_Plugin_Settings::iepap_core_enqueue_pro_popup', 30 );
 		add_filter( 'plugin_row_meta', 'IEPAP_Core_Plugin_Settings::iepap_core_plugin_row_meta', 10, 2 );
 		add_action( 'wp_ajax_iepap_core_reset_settings', 'IEPAP_Core_Plugin_Settings::iepap_core_reset_settings' );
 		register_activation_hook( IEPAP_CORE_BASE_FILE, 'IEPAP_Core_Plugin_Settings::iepap_core_activation' );

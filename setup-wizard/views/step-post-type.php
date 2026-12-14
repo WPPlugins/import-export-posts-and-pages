@@ -53,6 +53,13 @@ $default_types = array(
 					</div>
 				</div>
 			<?php } ?>
+			<!-- Pro: custom post types as sheets (a teaser). -->
+			<div class="default-post-sheet disabled-pro-version" data-iepap-core-pro-feature="<?php esc_attr_e( 'Custom Post Types as Sheets', 'import-export-posts-and-pages' ); ?>" style="width: 225px; padding: 10px 15px; box-shadow: 0px 1px 3px 0px rgba(23, 57, 97, 0.3); border-radius: 5px; display: flex; justify-content: space-between; align-items: center; background: #ffffff; box-sizing: border-box;">
+				<div class="postSheet-left">
+					<span class="wootextfield" style="font-weight: 500; font-size: 15px; color: #334155;"><?php esc_html_e( 'Custom Post Types', 'import-export-posts-and-pages' ); ?></span>
+				</div>
+				<span class="iepap-core-pro-badge iepap-core-pro-tag"><?php esc_html_e( 'Pro', 'import-export-posts-and-pages' ); ?></span>
+			</div>
 		</div>
 
 		<div class="iepap-core-step-actions wpsslwp-step-actions">

@@ -309,6 +309,33 @@ class IEPAP_CORE_Google_API_Functions extends \IEPAP_CORE_Google_API {
 		}
 	}
 	/**
+	 * In a Live Preview (WordPress Playground), send Google requests through PHP streams.
+	 *
+	 * Playground's curl cannot reuse a connection for a POST after a GET: the request never completes, and the
+	 * preview's PHP dies with it (the wizard's Settings step reads the sheet list, then posts the frozen header
+	 * row on the same client). PHP streams have no such problem there. Real sites keep the Google client's default.
+	 *
+	 * @param \Google_Client $client Google client.
+	 */
+	private static function iepap_core_live_preview_http( \Google_Client $client ) {
+		if ( ! class_exists( 'IEPAP_CORE_Live_Preview' ) || ! IEPAP_CORE_Live_Preview::active() ) {
+			return;
+		}
+		if ( ! class_exists( 'GuzzleHttp\Client' ) || ! class_exists( 'GuzzleHttp\Handler\StreamHandler' ) ) {
+			return;
+		}
+		$client->setHttpClient(
+			new \GuzzleHttp\Client(
+				array(
+					'base_uri'    => $client->getConfig( 'base_path' ),
+					'http_errors' => false,
+					'handler'     => \GuzzleHttp\HandlerStack::create( new \GuzzleHttp\Handler\StreamHandler() ),
+					'timeout'     => 30,
+				)
+			)
+		);
+	}
+	/**
 	 * Generate Google Sheet Object.
 	 *
 	 * @since 1.0.0
@@ -525,6 +552,7 @@ class IEPAP_CORE_Google_API_Functions extends \IEPAP_CORE_Google_API {
 			// Initialize Google_Client using retrieved access token
 			try {
 				$client = new \Google_Client();
+				self::iepap_core_live_preview_http( $client );
 				$client->setAccessToken( $cached_token );
 				return $client;
 			} catch ( \Throwable $e ) {
@@ -541,6 +569,7 @@ class IEPAP_CORE_Google_API_Functions extends \IEPAP_CORE_Google_API {
 		$clientsecert                    = isset( $iepap_core_google_settings_value[1] ) ? $iepap_core_google_settings_value[1] : '';
 		$auth_token                      = isset( $iepap_core_google_settings_value[2] ) ? $iepap_core_google_settings_value[2] : '';
 		$client = new \Google_Client();
+		self::iepap_core_live_preview_http( $client );
 		$client->setApplicationName( 'WPSyncSheets Lite For Core - WordPress Google Spreadsheet Addon' );
 		$client->setScopes( \Google_Service_Sheets::SPREADSHEETS_READONLY );
 		$client->setScopes( \Google_Service_Drive::DRIVE_METADATA_READONLY );
@@ -755,7 +784,8 @@ class IEPAP_CORE_Google_API_Functions extends \IEPAP_CORE_Google_API {
 				$page_token = $results->getNextPageToken();
 				$max_pages--;
 			} while ( ! empty( $page_token ) && $max_pages > 0 );
-			return $sheetarray;
+			// One-Click: spreadsheets picked in Google Drive stay listed even when Drive's answer leaves them out.
+			return class_exists( 'IEPAP_CORE_Sheet_Picker' ) ? IEPAP_CORE_Sheet_Picker::with_picked( $sheetarray ) : $sheetarray;
 		} catch ( \Throwable $e ) {
 			self::$last_error = $e->getMessage();
 			return false;

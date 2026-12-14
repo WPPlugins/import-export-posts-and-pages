@@ -1727,17 +1727,27 @@ if ( ! class_exists( 'IEPAP_CORE_Setting' ) ) :
 						</div>
 					</div>
 					<div id="iepap_core_spreadsheet_container" class="spreadsheet-form">
+						<?php
+						// The saved spreadsheet stays selectable when the list leaves it out (One-Click cannot open it).
+						list( $iepap_core_options, $iepap_core_missing ) = IEPAP_CORE_Sheet_Picker::options( $spreadsheets_list, (string) $iepap_core_spreadsheet_id );
+						?>
 						<select name="iepap_core_spreadsheet" id="iepap_core_spreadsheet"  class="">
 							<?php
 							$selected = '';
-							foreach ( $spreadsheets_list as $spreadsheetid => $spreadsheetname ) {
-								if ( (string) $iepap_core_spreadsheet_id === $spreadsheetid ) {
+							foreach ( $iepap_core_options as $spreadsheetid => $spreadsheetname ) {
+								if ( (string) $iepap_core_spreadsheet_id === (string) $spreadsheetid ) {
 									$selected = 'selected="selected"';
 								}
 								?>
 								<option value="<?php echo esc_attr( $spreadsheetid ); ?>" <?php selected( ! empty( $selected ) ); ?>><?php echo esc_html( $spreadsheetname ); ?></option>
 							<?php $selected = ''; } ?>
 						</select>
+						<?php
+						if ( $iepap_core_missing ) {
+							IEPAP_CORE_Sheet_Picker::notice( IEPAP_CORE_Sheet_Picker::missing_message( $iepap_core_spreadsheet_id, IEPAP_CORE_Sheet_Picker::title( $iepap_core_spreadsheet_id ) ) );
+						}
+						IEPAP_CORE_Sheet_Picker::button( 'iepap_core_spreadsheet' );
+						?>
 					</div>
 					<div valign="top" id="newsheet" class="newsheetinput spreadsheet-form post_spreadsheet_inputrow">
 						<input class="input-text" name="spreadsheetname" id="spreadsheetname" type="text" placeholder="<?php echo esc_attr__( 'Enter Spreadsheet Name', 'import-export-posts-and-pages' ); ?>">
@@ -1791,10 +1801,13 @@ if ( ! class_exists( 'IEPAP_CORE_Setting' ) ) :
 								}
 								?>
 								<div class="default-post-sheet">
-									<div class="postSheet-left">
+									<div class="postSheet-left iepap-core-has-pro-pencil">
 										<label for="<?php echo esc_attr( $iepap_core_labelid ); ?>">
 											<span class="wootextfield"><?php echo esc_html( isset( $iepap_core_default_sheet_labels[ $iepap_core_customval ] ) ? $iepap_core_default_sheet_labels[ $iepap_core_customval ] : $iepap_core_customval ); ?></span>
 										</label>
+										<span class="iepap-core-pro-pencil disabled-pro-version" data-iepap-core-pro-feature="<?php esc_attr_e( 'Rename Post Type Sheets', 'import-export-posts-and-pages' ); ?>" title="<?php esc_attr_e( 'Available in Pro', 'import-export-posts-and-pages' ); ?>">
+											<svg width="12" height="12" viewBox="0 0 13 13" fill="none" aria-hidden="true" focusable="false"><path d="M1.33333 11.6668H2.26667L8.01667 5.91677L7.08333 4.98343L1.33333 10.7334V11.6668ZM10.8667 4.9501L8.03333 2.1501L8.96667 1.21677C9.22222 0.961213 9.53611 0.833435 9.90833 0.833435C10.2806 0.833435 10.5944 0.961213 10.85 1.21677L11.7833 2.1501C12.0389 2.40566 12.1722 2.71399 12.1833 3.0751C12.1944 3.43621 12.0722 3.74455 11.8167 4.0001L10.8667 4.9501ZM9.9 5.93343L2.83333 13.0001H0V10.1668L7.06667 3.1001L9.9 5.93343Z" fill="#64748B"/></svg>
+										</span>
 									</div>
 									<div class="postSheet-right forminp forminp-checkbox inside-checkbox">
 										<fieldset>
@@ -1822,7 +1835,7 @@ if ( ! class_exists( 'IEPAP_CORE_Setting' ) ) :
 				<div class="generalSetting-left">
 					<h4>
 						<span class="iepap-core-tooltio-link tooltip-right">
-							<?php echo esc_html__( 'Custom Post Types as Sheets', 'import-export-posts-and-pages' ); ?><span class="tooltip-text"><?php esc_html_e( 'Pro', 'import-export-posts-and-pages' ); ?></span>
+							<?php echo esc_html__( 'Custom Post Types as Sheets', 'import-export-posts-and-pages' ); ?><span class="tooltip-text iepap-core-pro-tag"><?php esc_html_e( 'Pro', 'import-export-posts-and-pages' ); ?></span>
 						</span>
 					</h4>
 					<p><?php echo esc_html__( 'This option displays the list of custom post types created by third-party plugins. Selected sheets will be created in your Google Spreadsheet, organizing posts by type.', 'import-export-posts-and-pages' ); ?></p>
@@ -1923,7 +1936,9 @@ if ( ! class_exists( 'IEPAP_CORE_Setting' ) ) :
 								<p><?php echo esc_html__( 'All sheet headers are enabled by default and will stay enabled so your spreadsheet columns remain consistent. To refresh the spreadsheet with the latest data, clear the existing spreadsheet and click the "Click to Sync" button to initiate the sync process.', 'import-export-posts-and-pages' ); ?></p>
 							</div>
 						</div>
-						<div class="selectall-btnset">
+						<div class="selectall-btnset disabled-pro-version" data-iepap-core-pro-feature="<?php esc_attr_e( 'Select All / Select None', 'import-export-posts-and-pages' ); ?>">
+							<button type="button" class="iepap-core-button iepap-core-button-secondary" tabindex="-1" aria-disabled="true"><?php esc_html_e( 'Select All', 'import-export-posts-and-pages' ); ?></button>
+							<button type="button" class="iepap-core-button iepap-core-button-secondary" tabindex="-1" aria-disabled="true"><?php esc_html_e( 'Select None', 'import-export-posts-and-pages' ); ?></button>
 						</div>
 						<div class="sheetHeaders-main" >
 							<ul id="iepap-core-sortable" class="sheetHeaders-box">
@@ -1946,7 +1961,7 @@ if ( ! class_exists( 'IEPAP_CORE_Setting' ) ) :
 												<span class="postSheet-left">
 													<span class="wootextfield"><?php echo isset( $iepap_core_selections_custom[ $iepap_core_key ] ) ? esc_html( $iepap_core_selections_custom[ $iepap_core_key ] ) : esc_html( $iepap_core_val ); ?></span>
 													<?php if ( $iepap_core_display ) { ?>
-													<span class="ui-icon ui-icon-pencil wpss-tooltio-link disabled-pro-version">
+													<span class="ui-icon ui-icon-pencil wpss-tooltio-link disabled-pro-version" data-iepap-core-pro-feature="<?php esc_attr_e( 'Rename Sheet Headers', 'import-export-posts-and-pages' ); ?>">
 														<span class="pencil-icon">
 															<svg width="12" height="12" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
 															<path d="M1.33333 11.6668H2.26667L8.01667 5.91677L7.08333 4.98343L1.33333 10.7334V11.6668ZM10.8667 4.9501L8.03333 2.1501L8.96667 1.21677C9.22222 0.961213 9.53611 0.833435 9.90833 0.833435C10.2806 0.833435 10.5944 0.961213 10.85 1.21677L11.7833 2.1501C12.0389 2.40566 12.1722 2.71399 12.1833 3.0751C12.1944 3.43621 12.0722 3.74455 11.8167 4.0001L10.8667 4.9501ZM9.9 5.93343L2.83333 13.0001H0V10.1668L7.06667 3.1001L9.9 5.93343Z" fill="#64748B"/>
@@ -1979,8 +1994,8 @@ if ( ! class_exists( 'IEPAP_CORE_Setting' ) ) :
 													} ?>
 													<input type="checkbox" name="header_fields[]" value="<?php echo esc_attr( $iepap_core_val ); ?>" id="<?php echo esc_attr( $iepap_core_labelid ); ?>" class="headers_chk" <?php checked( 'checked', $iepap_core_is_check ); ?>>
 													<?php if ( $iepap_core_display ) { ?>
-													<span class="checkbox-switch-new  disabled-pro-version"></span>
-													<span class="ui-icon ui-icon-caret-2-n-s wpss-tooltio-link disabled-pro-version">
+													<span class="checkbox-switch-new  disabled-pro-version" data-iepap-core-pro-feature="<?php esc_attr_e( 'Enable/Disable Sheet Headers', 'import-export-posts-and-pages' ); ?>"></span>
+													<span class="ui-icon ui-icon-caret-2-n-s wpss-tooltio-link disabled-pro-version" data-iepap-core-pro-feature="<?php esc_attr_e( 'Reorder Sheet Headers', 'import-export-posts-and-pages' ); ?>">
 														<svg width="17" height="16" viewBox="0 0 17 16" fill="none" xmlns="http://www.w3.org/2000/svg">
 														<mask id="mask0_384_3228" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="17" height="16">
 														<rect x="0.5" width="16" height="16" fill="#D9D9D9"/>
@@ -2013,7 +2028,7 @@ if ( ! class_exists( 'IEPAP_CORE_Setting' ) ) :
 												<span class="postSheet-left">
 													<span class="wootextfield"><?php echo esc_html( $iepap_core_val ); ?></span>
 													<?php if ( $iepap_core_display ) { ?>
-													<span class="ui-icon ui-icon-pencil wpss-tooltio-link disabled-pro-version">
+													<span class="ui-icon ui-icon-pencil wpss-tooltio-link disabled-pro-version" data-iepap-core-pro-feature="<?php esc_attr_e( 'Rename Sheet Headers', 'import-export-posts-and-pages' ); ?>">
 														<span class="pencil-icon">
 															<svg width="12" height="12" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
 															<path d="M1.33333 11.6668H2.26667L8.01667 5.91677L7.08333 4.98343L1.33333 10.7334V11.6668ZM10.8667 4.9501L8.03333 2.1501L8.96667 1.21677C9.22222 0.961213 9.53611 0.833435 9.90833 0.833435C10.2806 0.833435 10.5944 0.961213 10.85 1.21677L11.7833 2.1501C12.0389 2.40566 12.1722 2.71399 12.1833 3.0751C12.1944 3.43621 12.0722 3.74455 11.8167 4.0001L10.8667 4.9501ZM9.9 5.93343L2.83333 13.0001H0V10.1668L7.06667 3.1001L9.9 5.93343Z" fill="#64748B"/>
@@ -2031,8 +2046,8 @@ if ( ! class_exists( 'IEPAP_CORE_Setting' ) ) :
 												<span class="postSheet-right">
 													<input type="checkbox" name="header_fields_custom[]" value="<?php echo esc_attr( $iepap_core_val ); ?>" class="headers_chk1" <?php checked( 'checked', $iepap_core_is_check ); ?> hidden="true"><input type="checkbox" name="header_fields[]" value="<?php echo esc_attr( $iepap_core_val ); ?>" id="<?php echo esc_attr( $iepap_core_labelid ); ?>" class="headers_chk" <?php checked( 'checked', $iepap_core_is_check ); ?>>
 													<?php if ( $iepap_core_display ) { ?>
-													<span class="checkbox-switch-new disabled-pro-version"></span>
-													<span class="ui-icon ui-icon-caret-2-n-s wpss-tooltio-link disabled-pro-version">
+													<span class="checkbox-switch-new disabled-pro-version" data-iepap-core-pro-feature="<?php esc_attr_e( 'Enable/Disable Sheet Headers', 'import-export-posts-and-pages' ); ?>"></span>
+													<span class="ui-icon ui-icon-caret-2-n-s wpss-tooltio-link disabled-pro-version" data-iepap-core-pro-feature="<?php esc_attr_e( 'Reorder Sheet Headers', 'import-export-posts-and-pages' ); ?>">
 														<svg width="17" height="16" viewBox="0 0 17 16" fill="none" xmlns="http://www.w3.org/2000/svg">
 														<mask id="mask0_384_3228" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="17" height="16">
 														<rect x="0.5" width="16" height="16" fill="#D9D9D9"/>
@@ -2060,7 +2075,7 @@ if ( ! class_exists( 'IEPAP_CORE_Setting' ) ) :
 				<div scope="row" class="titledesc generalSetting-left">
 					<h4 for="custom_post_header_action">
 						<span class="iepap-core-tooltio-link tooltip-right">
-							<?php echo esc_html__( 'Add Custom Headers from Metadata', 'import-export-posts-and-pages' ); ?><span class="tooltip-text"><?php esc_html_e( 'Pro', 'import-export-posts-and-pages' ); ?></span>
+							<?php echo esc_html__( 'Add Custom Headers from Metadata', 'import-export-posts-and-pages' ); ?><span class="tooltip-text iepap-core-pro-tag"><?php esc_html_e( 'Pro', 'import-export-posts-and-pages' ); ?></span>
 						</span>
 					</h4>
 					<p><?php echo esc_html__( 'You can enable this option to include your preferred custom headers from post metadata.', 'import-export-posts-and-pages' ); ?></p>
@@ -2195,11 +2210,11 @@ if ( ! class_exists( 'IEPAP_CORE_Setting' ) ) :
 								<input type="radio" name="sync_range" value="1" id="sync_all" checked="checked">
 								<label for="sync_all"><?php echo esc_html__( 'All Posts', 'import-export-posts-and-pages' ); ?></label>
 							</div>
-							<div class="syncall-radio-box  disabled-pro-version">
+							<div class="syncall-radio-box  disabled-pro-version" data-iepap-core-pro-feature="<?php esc_attr_e( 'Sync Posts by Date Range', 'import-export-posts-and-pages' ); ?>">
 								<input type="radio" name="sync_range" value="0" id="sync_daterange">
 								<label for="sync_daterange" class="disabled-pro-version">
 									<span class="iepap-core-tooltio-link tooltip-right">
-										<?php echo esc_html__( 'Date Range', 'import-export-posts-and-pages' ); ?><span class="tooltip-text"><?php esc_html_e( 'Pro', 'import-export-posts-and-pages' ); ?></span>
+										<?php echo esc_html__( 'Date Range', 'import-export-posts-and-pages' ); ?><span class="tooltip-text iepap-core-pro-tag"><?php esc_html_e( 'Pro', 'import-export-posts-and-pages' ); ?></span>
 									</span>
 								</label>
 							</div>
@@ -2224,6 +2239,15 @@ if ( ! class_exists( 'IEPAP_CORE_Setting' ) ) :
 					</div>
 				</div>
 				<?php
+				// Pro: Schedule Auto Sync (a teaser; Lite never saves or schedules it).
+				IEPAP_CORE_Setting::iepap_core_auto_sync_setting(
+					'post',
+					array(
+						'id'    => 'postautosynctr',
+						'class' => 'post_spreadsheet_row',
+					),
+					'sync'
+				);
 			}
 		}
 		/**
@@ -2370,7 +2394,7 @@ if ( ! class_exists( 'IEPAP_CORE_Setting' ) ) :
 					<h4>
 						<span class="iepap-core-tooltio-link tooltip-right">
 							<?php echo esc_html( $label ); ?>
-							<span class="tooltip-text"><?php echo esc_html( $tooltip ); ?></span>
+							<span class="tooltip-text<?php echo 'post' === (string) $setting ? ' iepap-core-pro-tag' : ''; ?>"><?php echo esc_html( $tooltip ); ?></span>
 						</span>
 					</h4>
 					<p><?php echo esc_html( $description ); ?></p>

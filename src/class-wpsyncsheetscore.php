@@ -76,11 +76,13 @@ final class WPSyncSheetsCore
 		require_once IEPAP_CORE_PLUGIN_PATH . '/includes/class-iepap-core-include-action.php';
 		require_once IEPAP_CORE_PLUGIN_PATH . '/includes/class-iepap-core-google-api.php';
 		require_once IEPAP_CORE_PLUGIN_PATH . '/includes/class-iepap-core-google-api-functions.php';
+		require_once IEPAP_CORE_PLUGIN_PATH . '/includes/class-iepap-core-sheet-picker.php';
 		require_once IEPAP_CORE_PLUGIN_PATH . '/includes/class-iepap-core-setting.php';
 		require_once IEPAP_CORE_PLUGIN_PATH . '/includes/class-iepap-core-plugin-settings.php';
 		require_once IEPAP_CORE_PLUGIN_PATH . '/includes/class-iepap-core-notification.php';
 		require_once IEPAP_CORE_PLUGIN_PATH . '/feedback/class-iepap-core-usersfeedback.php';
 		require_once IEPAP_CORE_PLUGIN_PATH . '/setup-wizard/class-iepap-core-setup-wizard.php';
+		require_once IEPAP_CORE_PLUGIN_PATH . '/includes/class-iepap-core-live-preview.php';
 		$this->iepap_include_module_files();
 		$this->iepap_core_include_import_files();
 	}
