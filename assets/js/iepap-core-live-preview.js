@@ -180,12 +180,6 @@
 
 	// Before the buttons' own handlers (delegated on the document, bubbling), so they never start a redirect sign-in.
 	document.addEventListener( 'click', function ( e ) {
-		var link = e.target && e.target.closest ? e.target.closest( 'a[href^="javascript:"]' ) : null;
-		if ( link ) {
-			// Playground treats a javascript: address as an outside link and gives it target="_blank", so the browser
-			// would open an empty tab. The address does nothing anyway; the link's own handlers still run.
-			e.preventDefault();
-		}
 		var button = e.target && e.target.closest ? e.target.closest( BUTTONS ) : null;
 		if ( ! button ) {
 			return;
